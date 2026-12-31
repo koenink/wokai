@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171a18">
+  <title>Video Affiliate & Product Promotion | WOKAI</title>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="video-generator.css">
+</head>
+<body class="tool-page">
+
+<div class="tool-layout">
+
+  <aside class="tool-sidebar">
+    <a href="../../home.html" class="brand">
+      <span class="brand-mark">W</span>
+      <span>WOKAI</span>
+    </a>
+
+    <div class="sidebar-label">CREATIVE STUDIO</div>
+    <a href="../../home.html" class="tool-nav">← Dashboard</a>
+    <a href="#" class="tool-nav active">Video Generator</a>
+    <a href="#" class="tool-nav">Image Generator</a>
+    <a href="#" class="tool-nav">Audio Generator</a>
+    <a href="#" class="tool-nav">Video Editing</a>
+    <a href="#" class="tool-nav">Content Intelligence</a>
+    <a href="#" class="tool-nav">Content Automation</a>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-label">WORKSPACE</div>
+      <a href="../../home.html" class="tool-nav">My Projects</a>
+      <a href="../../home.html" class="tool-nav">My Library</a>
+    </div>
+  </aside>
+
+  <main class="tool-main">
+
+    <header class="tool-topbar">
+      <div>
+        <div class="breadcrumb">Creative Studio / Video Generator</div>
+        <h2>Video Affiliate & Product Promotion</h2>
+      </div>
+      <a href="../../home.html" class="back-link">Back to Dashboard</a>
+    </header>
+
+    <section class="tool-intro">
+      <div>
+        <span class="eyebrow">VIDEO GENERATOR · TOOL 01</span>
+        <h1>Create product videos<br>with <span>AI Director</span></h1>
+        <p>
+          Rancang video promosi produk, mulai dari konsep, script,
+          storyboard, voice-over hingga prompt siap digunakan.
+        </p>
+      </div>
+      <div class="intro-tag">
+        <span>✦</span>
+        AI CREATIVE WORKFLOW
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+
+      <!-- FORM AREA -->
+      <section class="form-column">
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">PROJECT SETUP</span>
+            <h2>Video Configuration</h2>
+          </div>
+          <span class="step-count">01 — 06</span>
+        </div>
+
+        <form id="videoForm">
+
+          <!-- 01 PRODUCT -->
+          <section class="form-section">
+            <div class="form-section-title">
+              <span class="number">01</span>
+              <div>
+                <h3>Product Information</h3>
+                <p>Informasi produk yang akan dipromosikan.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="productName">Product Name <span>*</span></label>
+              <input id="productName" name="productName" required
+                placeholder="Contoh: HydroJug Traveler Tumbler">
+            </div>
+
+            <div class="field">
+              <label for="productUrl">Product URL</label>
+              <input id="productUrl" name="productUrl" type="url"
+                placeholder="https://...">
+            </div>
+
+            <div class="field">
+              <label for="productDescription">Product Description / Key Information <span>*</span></label>
+              <textarea id="productDescription" name="productDescription"
+                rows="4" required
+                placeholder="Masukkan deskripsi, manfaat, fitur, spesifikasi, dan informasi produk yang sudah terverifikasi."></textarea>
+              <small>Gunakan informasi produk yang tersedia. Jangan menambahkan klaim yang belum terverifikasi.</small>
+            </div>
+
+            <div class="field">
+              <label for="productImages">Product Reference Images</label>
+              <input id="productImages" type="file" accept="image/*" multiple>
+              <small id="imageStatus">Pilih hingga 6 gambar referensi. Gambar hanya dipratinjau di browser.</small>
+              <div id="imagePreview" class="image-preview"></div>
+            </div>
+          </section>
+
+          <!-- 02 OBJECTIVE -->
+          <section class="form-section">
+            <div class="form-section-title">
+              <span class="number">02</span>
+              <div>
+                <h3>Video Objective</h3>
+                <p>Tentukan tujuan utama video.</p>
+              </div>
+            </div>
+
+            <div class="choice-grid objective-grid">
+              <label class="choice-card">
+                <input type="radio" name="objective" value="Product Showcase" checked>
+                <span class="choice-icon">◈</span>
+                <strong>Product Showcase</strong>
+                <small>Menampilkan produk dan fitur.</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="objective" value="Problem to Solution">
+                <span class="choice-icon">↗</span>
+                <strong>Problem → Solution</strong>
+                <small>Masalah dan solusi produk.</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="objective" value="Product Review">
+                <span class="choice-icon">☆</span>
+                <strong>Product Review</strong>
+                <small>Review dan pengalaman.</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="objective" value="Unboxing">
+                <span class="choice-icon">▣</span>
+                <strong>Unboxing</strong>
+                <small>Pengalaman membuka produk.</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="objective" value="UGC Testimonial">
+                <span class="choice-icon">◎</span>
+                <strong>UGC Testimonial</strong>
+                <small>Gaya konten pengguna.</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="objective" value="Soft Selling">
+                <span class="choice-icon">♡</span>
+                <strong>Soft Selling</strong>
+                <small>Promosi secara natural.</small>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="objective" value="Direct Selling">
+                <span class="choice-icon">↗</span>
+                <strong>Direct Selling</strong>
+                <small>Ajakan membeli secara langsung.</small>
+              </label>
+            </div>
+          </section>
+
+          <!-- 03 CONFIGURATION -->
+          <section class="form-section">
+            <div class="form-section-title">
+              <span class="number">03</span>
+              <div>
+                <h3>Video Configuration</h3>
+                <p>Atur platform dan format output.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="platform">Target Platform</label>
+                <select id="platform">
+                  <option>TikTok</option>
+                  <option>Instagram Reels</option>
+                  <option>YouTube Shorts</option>
+                  <option>YouTube</option>
+                  <option>Facebook Reels</option>
+                  <option>Other / General</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="duration">Video Duration</label>
+                <select id="duration">
+                  <option value="15">15 seconds</option>
+                  <option value="30" selected>30 seconds</option>
+                  <option value="45">45 seconds</option>
+                  <option value="60">60 seconds</option>
+                  <option value="90">90 seconds</option>
+                  <option value="120">120 seconds</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" id="customDurationWrap" hidden>
+              <label for="customDuration">Custom Duration (seconds)</label>
+              <input type="number" id="customDuration" min="5" max="600" value="30">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="aspectRatio">Aspect Ratio</label>
+                <select id="aspectRatio">
+                  <option value="9:16">9:16 — Vertical</option>
+                  <option value="16:9">16:9 — Landscape</option>
+                  <option value="1:1">1:1 — Square</option>
+                  <option value="4:5">4:5 — Portrait</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="language">Video Language</label>
+                <select id="language">
+                  <option value="Indonesian">Indonesian</option>
+                  <option value="English (US)">English (US)</option>
+                  <option value="English (UK)">English (UK)</option>
+                  <option value="Malay">Malay</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04 CREATIVE DIRECTION -->
+          <section class="form-section">
+            <div class="form-section-title">
+              <span class="number">04</span>
+              <div>
+                <h3>Creative Direction</h3>
+                <p>Pilih pendekatan visual dan karakter video.</p>
+              </div>
+            </div>
+
+            <label class="field-label">Story Template</label>
+            <div class="template-grid">
+              <label class="template-card">
+                <input type="radio" name="template" value="Hero Product" checked>
+                <div class="template-art art-hero"><span>HERO</span></div>
+                <strong>Hero Product</strong>
+                <small>Produk menjadi fokus utama.</small>
+              </label>
+
+              <label class="template-card">
+                <input type="radio" name="template" value="UGC Experience">
+                <div class="template-art art-ugc"><span>UGC</span></div>
+                <strong>UGC Experience</strong>
+                <small>Gaya pengalaman pengguna.</small>
+              </label>
+
+              <label class="template-card">
+                <input type="radio" name="template" value="Problem Solver">
+                <div class="template-art art-problem"><span>FIX IT</span></div>
+                <strong>Problem Solver</strong>
+                <small>Masalah menuju solusi.</small>
+              </label>
+
+              <label class="template-card">
+                <input type="radio" name="template" value="Unboxing Story">
+                <div class="template-art art-unboxing"><span>OPEN</span></div>
+                <strong>Unboxing Story</strong>
+                <small>Alur membuka dan mengenal produk.</small>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="character">Character / Presenter</label>
+              <select id="character">
+                <option value="No presenter — product only">No Presenter — Product Only</option>
+                <option value="UGC Presenter">UGC Presenter</option>
+                <option value="Professional Presenter">Professional Presenter</option>
+                <option value="Custom Character">Custom Character</option>
+                <option value="AI Avatar">AI Avatar</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="visualStyle">Visual Style</label>
+              <select id="visualStyle">
+                <option value="Realistic Commercial">Realistic Commercial</option>
+                <option value="UGC Natural">UGC Natural</option>
+                <option value="Cinematic">Cinematic</option>
+                <option value="Minimalist">Minimalist</option>
+                <option value="Luxury Product Advertisement">Luxury Product Advertisement</option>
+                <option value="Lifestyle Photography">Lifestyle</option>
+                <option value="Dynamic Social Media">Dynamic Social Media</option>
+                <option value="3D Animation">3D Animation</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="creativeNotes">Additional Creative Direction</label>
+              <textarea id="creativeNotes" rows="3"
+                placeholder="Contoh: gunakan suasana dapur modern, pencahayaan pagi, gerakan kamera dinamis..."></textarea>
+            </div>
+          </section>
+
+          <!-- 05 AUDIO -->
+          <section class="form-section">
+            <div class="form-section-title">
+              <span class="number">05</span>
+              <div>
+                <h3>Audio & Subtitle</h3>
+                <p>Atur voice-over, musik, dan subtitle.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="voStyle">Voice-over Style</label>
+                <select id="voStyle">
+                  <option value="Friendly and conversational">Friendly & Conversational</option>
+                  <option value="Energetic sales">Energetic Sales</option>
+                  <option value="Professional">Professional</option>
+                  <option value="Calm storytelling">Calm Storytelling</option>
+                  <option value="Persuasive">Persuasive</option>
+                  <option value="No voice-over">No Voice-over</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="voiceGender">Voice Character</label>
+                <select id="voiceGender">
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Neutral">Neutral</option>
+                  <option value="Auto">AI Director decides</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="subtitleStyle">Subtitle Style</label>
+                <select id="subtitleStyle">
+                  <option value="Bold social captions">Bold Social Captions</option>
+                  <option value="Minimal clean">Minimal Clean</option>
+                  <option value="Karaoke highlight">Karaoke Highlight</option>
+                  <option value="Cinematic">Cinematic</option>
+                  <option value="No subtitles">No Subtitles</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="musicStyle">Background Music</label>
+                <select id="musicStyle">
+                  <option value="AI Director decides">Auto — AI Director</option>
+                  <option value="Upbeat commercial">Upbeat Commercial</option>
+                  <option value="Soft lifestyle">Soft Lifestyle</option>
+                  <option value="Cinematic">Cinematic</option>
+                  <option value="Minimal ambient">Minimal Ambient</option>
+                  <option value="No music">No Music</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06 PRODUCTION -->
+          <section class="form-section">
+            <div class="form-section-title">
+              <span class="number">06</span>
+              <div>
+                <h3>Production Mode</h3>
+                <p>Tentukan cara video akan diproduksi.</p>
+              </div>
+            </div>
+
+            <div class="mode-grid">
+              <label class="mode-card">
+                <input type="radio" name="productionMode" value="Scene-Based" checked>
+                <span class="mode-icon">▤</span>
+                <strong>Scene-Based</strong>
+                <small>Video dibagi menjadi beberapa scene. Setiap scene memiliki prompt dan aset sendiri.</small>
+              </label>
+
+              <label class="mode-card">
+                <input type="radio" name="productionMode" value="Single Video">
+                <span class="mode-icon">▶</span>
+                <strong>Single Video</strong>
+                <small>Satu brief dan satu prompt utama untuk menghasilkan video utuh.</small>
+              </label>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button type="reset" class="btn-secondary" id="resetForm">Reset Form</button>
+            <button type="submit" class="btn-primary">
+              ✦ Generate with AI Director
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- AI DIRECTOR OUTPUT -->
+      <aside class="director-column" id="directorWorkspace">
+        <div class="director-header">
+          <div class="director-avatar">✦</div>
+          <div>
+            <span class="eyebrow">WOKAI INTELLIGENCE</span>
+            <h2>AI Director</h2>
+            <p>Creative planning workspace</p>
+          </div>
+          <span class="status-dot"></span>
+        </div>
+
+        <div class="director-empty" id="directorEmpty">
+          <div class="empty-symbol">✦</div>
+          <h3>Your creative workspace</h3>
+          <p>
+            Lengkapi konfigurasi video, kemudian jalankan AI Director.
+            Rencana produksi akan ditampilkan di area ini.
+          </p>
+          <div class="empty-checklist">
+            <div>01 <span>Creative Concept</span></div>
+            <div>02 <span>Hook & Script</span></div>
+            <div>03 <span>Storyboard & Scenes</span></div>
+            <div>04 <span>Voice-over</span></div>
+            <div>05 <span>Generation Prompts</span></div>
+          </div>
+        </div>
+
+        <div id="directorResult" hidden>
+          <div class="result-topline">
+            <span class="eyebrow">DRAFT PRODUCTION PLAN</span>
+            <span class="draft-badge">LOCAL PREVIEW</span>
+          </div>
+
+          <div class="result-section">
+            <h3>Creative Concept</h3>
+            <div id="conceptOutput"></div>
+          </div>
+
+          <div class="result-section">
+            <h3>Opening Hook</h3>
+            <div id="hookOutput"></div>
+          </div>
+
+          <div class="result-section">
+            <h3>Video Script</h3>
+            <div id="scriptOutput"></div>
+          </div>
+
+          <div class="result-section">
+            <div class="result-heading-row">
+              <h3>Storyboard & Scene Editor</h3>
+              <button type="button" class="small-btn" id="addSceneBtn">+ Add Scene</button>
+            </div>
+            <div id="sceneList"></div>
+          </div>
+
+          <div class="result-section">
+            <h3>Final Generation Prompt</h3>
+            <textarea id="finalPrompt" rows="12" readonly></textarea>
+            <div class="output-actions">
+              <button type="button" class="btn-secondary" id="copyPromptBtn">Copy Prompt</button>
+              <button type="button" class="btn-secondary" id="downloadTxtBtn">Export TXT</button>
+            </div>
+          </div>
+
+          <div class="result-note">
+            Ini adalah draft lokal berbasis template, bukan hasil AI generatif.
+            Periksa seluruh informasi dan klaim produk sebelum digunakan.
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+</div>
+
+<script src="video-generator.js"></script>
+</body>
+</html>
