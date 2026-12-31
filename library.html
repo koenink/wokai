@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11130f">
+  <title>Creative Library | WOKAI</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/library.css">
+</head>
+<body>
+
+<div class="library-app">
+
+  <aside class="sidebar">
+    <a href="home.html" class="brand">
+      <span class="brand-icon">W</span>
+      <span>WOKAI</span>
+    </a>
+
+    <div class="sidebar-label">WORKSPACE</div>
+    <a href="home.html" class="nav-link">⌂ Dashboard</a>
+    <a href="library.html" class="nav-link active">▦ Creative Library</a>
+    <a href="modules/video-generator/index.html" class="nav-link">▶ Video Generator</a>
+
+    <div class="sidebar-label">LIBRARY COLLECTIONS</div>
+    <button class="nav-link category-nav" data-category="characters">♙ Characters</button>
+    <button class="nav-link category-nav" data-category="environments">▧ Environments</button>
+    <button class="nav-link category-nav" data-category="stories">▤ Story Templates</button>
+    <button class="nav-link category-nav" data-category="visual-templates">◈ Visual Templates</button>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-version">WOKAI Creative Studio<br>Library Prototype v1.0</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb">WORKSPACE / LIBRARY</div>
+        <h1>Creative Library</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" id="importBtn">↑ Import</button>
+        <button class="btn btn-secondary" id="exportBtn">↓ Export</button>
+        <button class="btn btn-primary" id="addBtn">＋ Add Collection</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <div class="eyebrow">YOUR CREATIVE ASSETS</div>
+        <h2>Build once. Use everywhere.</h2>
+        <p>
+          Manage characters, environments, story structures, and visual
+          styles in one reusable creative library.
+        </p>
+      </div>
+      <div class="selection-counter">
+        <span class="counter-number" id="selectedCount">0</span>
+        <span>Selected for project</span>
+        <button class="text-button" id="viewSelectedBtn">View selection →</button>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-icon">♙</span>
+        <span class="stat-label">Characters</span>
+        <strong id="countCharacters">0</strong>
+        <small>Character collection</small>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">▧</span>
+        <span class="stat-label">Environments</span>
+        <strong id="countEnvironments">0</strong>
+        <small>Location and background</small>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">▤</span>
+        <span class="stat-label">Story Templates</span>
+        <strong id="countStories">0</strong>
+        <small>Narrative structures</small>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">◈</span>
+        <span class="stat-label">Visual Templates</span>
+        <strong id="countVisuals">0</strong>
+        <small>Visual direction</small>
+      </div>
+    </section>
+
+    <section class="collection-section">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">COLLECTION EXPLORER</div>
+          <h2>Explore your library</h2>
+        </div>
+        <span class="result-count" id="resultCount">0 items</span>
+      </div>
+
+      <div class="category-grid">
+        <button class="category-card active" data-category="all">
+          <span class="category-symbol">✦</span>
+          <span class="category-name">All Collections</span>
+          <strong id="allCategoryCount">0</strong>
+        </button>
+        <button class="category-card" data-category="characters">
+          <span class="category-symbol">♙</span>
+          <span class="category-name">Characters</span>
+          <strong id="cardCharactersCount">0</strong>
+        </button>
+        <button class="category-card" data-category="environments">
+          <span class="category-symbol">▧</span>
+          <span class="category-name">Environments</span>
+          <strong id="cardEnvironmentsCount">0</strong>
+        </button>
+        <button class="category-card" data-category="stories">
+          <span class="category-symbol">▤</span>
+          <span class="category-name">Story Templates</span>
+          <strong id="cardStoriesCount">0</strong>
+        </button>
+        <button class="category-card" data-category="visual-templates">
+          <span class="category-symbol">◈</span>
+          <span class="category-name">Visual Templates</span>
+          <strong id="cardVisualsCount">0</strong>
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search"
+            placeholder="Search name, description, or tags...">
+        </div>
+
+        <select id="subcategoryFilter">
+          <option value="all">All subcategories</option>
+        </select>
+
+        <select id="sourceFilter">
+          <option value="all">All sources</option>
+          <option value="builtin">Built-in</option>
+          <option value="custom">Custom</option>
+        </select>
+
+        <select id="sortFilter">
+          <option value="name">Name A–Z</option>
+          <option value="newest">Recently added</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+
+      <div class="library-grid" id="libraryGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3>No collection found</h3>
+        <p>Try another keyword or change your filters.</p>
+        <button class="btn btn-secondary" id="resetFilterBtn">Reset filters</button>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal modal-detail">
+    <button class="modal-close" data-close="detailModal">×</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- EDIT / CREATE MODAL -->
+<div class="modal-overlay" id="editorModal">
+  <div class="modal modal-editor">
+    <button class="modal-close" data-close="editorModal">×</button>
+    <div class="modal-heading">
+      <div class="eyebrow">LIBRARY MANAGEMENT</div>
+      <h2 id="editorTitle">Add Collection</h2>
+      <p>Create a reusable creative asset for your projects.</p>
+    </div>
+
+    <form id="collectionForm">
+
+      <input type="hidden" id="itemId">
+
+      <div class="form-grid">
+        <label>
+          Collection Type *
+          <select id="itemType" required>
+            <option value="characters">Character</option>
+            <option value="environments">Environment</option>
+            <option value="stories">Story Template</option>
+            <option value="visual-templates">Visual Template</option>
+          </select>
+        </label>
+
+        <label>
+          Subcategory *
+          <input id="itemCategory" required placeholder="e.g. UGC Presenter">
+        </label>
+
+        <label class="full-width">
+          Name *
+          <input id="itemName" required placeholder="Collection name">
+        </label>
+
+        <label class="full-width">
+          Description *
+          <textarea id="itemDescription" required rows="3"
+            placeholder="Describe this collection..."></textarea>
+        </label>
+
+        <label>
+          Tags
+          <input id="itemTags" placeholder="cinematic, modern, lifestyle">
+        </label>
+
+        <label>
+          Preview Image URL
+          <input id="itemPreview" placeholder="https://... or assets/library/...">
+        </label>
+
+        <label class="full-width">
+          Prompt Guidance
+          <textarea id="itemPrompt" rows="4"
+            placeholder="Instructions for using this collection in AI prompts..."></textarea>
+        </label>
+
+        <div class="full-width metadata-heading">
+          Additional Metadata
+          <span>Key-value information specific to this collection</span>
+        </div>
+
+        <div class="full-width metadata-editor" id="metadataEditor"></div>
+
+        <button type="button" class="btn btn-secondary full-width"
+          id="addMetadataBtn">＋ Add Metadata Field</button>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary"
+          data-close="editorModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Collection</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SELECTION MODAL -->
+<div class="modal-overlay" id="selectionModal">
+  <div class="modal modal-editor">
+    <button class="modal-close" data-close="selectionModal">×</button>
+    <div class="modal-heading">
+      <div class="eyebrow">PROJECT ASSETS</div>
+      <h2>Selected Collections</h2>
+      <p>These collections are ready to be used in your project.</p>
+    </div>
+    <div id="selectionContent"></div>
+    <div class="form-actions">
+      <button class="btn btn-secondary" id="clearSelectionBtn">Clear Selection</button>
+      <button class="btn btn-primary" id="exportSelectionBtn">Export Selection JSON</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/library.js"></script>
+</body>
+</html>
