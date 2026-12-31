@@ -98,7 +98,7 @@ Parameter fields are reusable building blocks, not additional modules. Each subm
 
 ## File saat ini
 
-- `index.htm` — landing page responsif dengan pencarian tool.
+- `index.htm` — landing page responsif dengan pencarian tool dan visual icon tile pada setiap card. Icon dibuat secara lokal dengan emoji, dekorasi CSS, dan palet warna; tidak memerlukan image hosting atau aset eksternal.
 - `README.md` — dokumentasi struktur dan prinsip arsitektur.
 
 ## Status tahap awal
