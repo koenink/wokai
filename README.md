@@ -112,3 +112,8 @@ Parameter fields are reusable building blocks, not additional modules. Each subm
 - [ ] Workflow dan automation
 
 **Catatan:** Kartu tool pada landing page saat ini belum memiliki aksi navigasi. Ini disengaja untuk tahap fondasi.
+
+
+## Landing page v0.3
+
+Card tool menggunakan komposisi visual seperti kartu iklan: area gambar/icon besar di bagian atas (sekitar 78% tinggi card), lalu nama tool dan deskripsi singkat di bawahnya. Nomor urut, badge status, dan label dekoratif di dalam gambar dihilangkan. Palet warna dark + lime tetap dipertahankan. Semua card masih bersifat katalog dan belum membuka tool.

@@ -29,19 +29,19 @@ h1 span{color:var(--lime)}.hero-copy{color:var(--muted);font-size:15px;line-heig
 .module-head .eyebrow{margin:0 0 5px;font-size:9px}.module-head h2{font-size:clamp(18px,2.2vw,25px);letter-spacing:-.6px;margin:0}.module-desc{font-size:12px;color:var(--muted);margin:6px 0 0}
 .module-count{font-size:23px;font-weight:800;text-align:right;color:var(--lime)}.module-count small{display:block;font-size:8px;letter-spacing:1.5px;color:var(--muted)}
 .tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.tool-card{height:274px;min-height:0;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#1b1f19,#171a15);transition:border-color .2s,transform .2s,background .2s;display:flex;flex-direction:column}
+.tool-card{height:286px;min-height:0;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#1b1f19,#171a15);transition:border-color .2s,transform .2s,background .2s;display:flex;flex-direction:column}
 .tool-card:hover{border-color:#829d3c;transform:translateY(-3px);background:linear-gradient(145deg,#22291a,#191d16)}
-.tool-visual{height:214px;flex:0 0 214px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,var(--glow,#c8ff3233),transparent 42%),linear-gradient(135deg,var(--visual-a,#303c20),var(--visual-b,#171d16));border-bottom:1px solid #ffffff12}
-.tool-visual:before,.tool-visual:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:138px;height:138px;transform:rotate(-24deg)}.tool-visual:after{width:188px;height:188px;border-style:dashed;opacity:.65}
-.visual-icon{position:relative;z-index:1;width:76px;height:76px;border-radius:25px;display:grid;place-items:center;font-size:45px;background:linear-gradient(145deg,#ffffff24,#ffffff08);border:1px solid #ffffff35;box-shadow:0 14px 35px #0006;backdrop-filter:blur(8px)}
-.visual-tag{position:absolute;left:13px;bottom:11px;z-index:2;font-size:8px;letter-spacing:1.7px;color:#e7f6ca;background:#1118;padding:6px 8px;border:1px solid #ffffff22;border-radius:20px}
-.tool-content{padding:12px 14px 11px;display:flex;flex-direction:column;flex:1;min-height:0}.tool-top{display:flex;justify-content:space-between;align-items:center}.tool-index{font-size:9px;color:#78816c;font-weight:750}.status{font-size:7px;letter-spacing:1px;color:#b2c58b;border:1px solid #485638;border-radius:20px;padding:3px 6px}
-.tool-card h3{font-size:13px;line-height:1.25;margin:7px 0 4px;letter-spacing:-.2px}.tool-card p{font-size:10px;color:var(--muted);line-height:1.35;margin:0;min-height:0}
+.tool-visual{height:224px;flex:0 0 224px;position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--visual-a,#303c20),var(--visual-b,#171d16));border-bottom:1px solid #ffffff12}
+.tool-visual:before,.tool-visual:after{content:none}
+.visual-icon{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;font-size:clamp(66px,8vw,100px);filter:drop-shadow(0 10px 18px #0005)}
+.visual-tag{display:none}
+.tool-content{padding:13px 15px 14px;display:flex;flex-direction:column;flex:1;min-height:0;justify-content:center}
+.tool-card h3{font-size:14px;line-height:1.25;margin:0 0 6px;letter-spacing:-.2px}.tool-card p{font-size:11px;color:var(--muted);line-height:1.4;margin:0;min-height:0}
 .card-foot{display:none}.arrow{color:var(--lime);font-size:15px;opacity:.7}
 footer{border-top:1px solid #ffffff16;padding:26px 0 36px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
 .empty{display:none;color:var(--muted);padding:20px 0}
 @media(max-width:900px){.shell{padding:0 22px}.hero{grid-template-columns:1fr}.hero-side{max-width:500px}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.shell{padding:0 16px}header{height:64px}.header-right{font-size:10px}.hero{padding:44px 0 30px}h1{letter-spacing:-2px}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.tool-grid{grid-template-columns:1fr}.tool-card{height:262px}.tool-visual{height:204px;flex-basis:204px}.module-head{grid-template-columns:36px 1fr auto;gap:10px}.module-no{width:36px;height:36px}.module-count{font-size:19px}footer{flex-direction:column}}
+@media(max-width:560px){.tool-card{height:270px}.tool-visual{height:208px;flex-basis:208px}.shell{padding:0 16px}header{height:64px}.header-right{font-size:10px}.hero{padding:44px 0 30px}h1{letter-spacing:-2px}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.tool-grid{grid-template-columns:1fr}.tool-card{height:262px}.tool-visual{height:204px;flex-basis:204px}.module-head{grid-template-columns:36px 1fr auto;gap:10px}.module-no{width:36px;height:36px}.module-count{font-size:19px}footer{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -120,14 +120,17 @@ const iconRules=[
 const palettes=[['#394b1d','#18221a'],['#3b3420','#1c2118'],['#263e3b','#171f1c'],['#3a2c42','#1c1a22'],['#3d3023','#1e2019'],['#26354a','#171d25']];
 document.querySelectorAll('.tool-card').forEach((card,index)=>{
  const title=card.querySelector('h3')?.textContent||'Creative Tool';
+ const desc=card.querySelector('p')?.textContent||'';
  const icon=(iconRules.find(([rule])=>rule.test(title))||[])[1]||'✦';
  const palette=palettes[index%palettes.length];
  const visual=document.createElement('div');visual.className='tool-visual';
  visual.style.setProperty('--visual-a',palette[0]);visual.style.setProperty('--visual-b',palette[1]);
- visual.innerHTML=`<span class="visual-icon" aria-hidden="true">${icon}</span><span class="visual-tag">WOKAI CREATIVE TOOL</span>`;
+ visual.innerHTML=`<span class="visual-icon" aria-hidden="true">${icon}</span>`;
  const content=document.createElement('div');content.className='tool-content';
- while(card.firstChild)content.appendChild(card.firstChild);
- card.insertBefore(visual,card.firstChild);card.appendChild(content);
+ content.innerHTML=`<h3></h3><p></p>`;
+ content.querySelector('h3').textContent=title;
+ content.querySelector('p').textContent=desc;
+ card.replaceChildren(visual,content);
 });
 const search=document.getElementById('search');
 search.addEventListener('input',()=>{
