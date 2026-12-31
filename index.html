@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOKAI — Login</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="login-page">
+
+  <main class="login-container">
+    <a href="home.html" class="brand">
+      <span class="brand-mark">W</span>
+      <span>WOKAI<span class="lime">.</span></span>
+    </a>
+
+    <section class="login-card">
+      <div class="eyebrow">WELCOME BACK</div>
+      <h1>Enter your <span class="lime">creative</span> space.</h1>
+      <p class="muted">Sign in to access your WOKAI Creative Studio.</p>
+
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Enter your password" required>
+
+        <div class="login-options">
+          <label class="remember">
+            <input type="checkbox"> Remember me
+          </label>
+          <a href="#" class="lime">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In <span>→</span></button>
+      </form>
+
+      <div class="login-footer">
+        Don't have an account?
+        <a href="#" class="lime">Become a member</a>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      © 2026 WOKAI Creative Studio. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Authentication will be connected to Supabase.");
+    });
+  </script>
+</body>
+</html>
