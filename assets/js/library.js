@@ -1,7 +1,7 @@
 
 /* =========================================================
    WOKAI CREATIVE LIBRARY
-   Version: 1.0
+   Version: 1.1
    Storage: LocalStorage
    ========================================================= */
 
@@ -23,8 +23,6 @@ const TYPE_SYMBOLS = {
 };
 
 const SEED_DATA = [
-
-  // CHARACTERS
   {
     id: "char-001",
     type: "characters",
@@ -85,8 +83,6 @@ const SEED_DATA = [
     source: "builtin",
     owner: "global"
   },
-
-  // ENVIRONMENTS
   {
     id: "env-001",
     type: "environments",
@@ -147,8 +143,6 @@ const SEED_DATA = [
     source: "builtin",
     owner: "global"
   },
-
-  // STORY TEMPLATES
   {
     id: "story-001",
     type: "stories",
@@ -212,8 +206,6 @@ const SEED_DATA = [
     source: "builtin",
     owner: "global"
   },
-
-  // VISUAL TEMPLATES
   {
     id: "visual-001",
     type: "visual-templates",
@@ -284,8 +276,6 @@ let selectedIds = [];
 let activeCategory = "all";
 let toastTimer = null;
 
-/* ---------- BASIC HELPERS ---------- */
-
 const $ = id => document.getElementById(id);
 
 function escapeHTML(value) {
@@ -331,24 +321,21 @@ function loadData() {
 
     if (stored) {
       const parsed = JSON.parse(stored);
-      if (Array.isArray(parsed)) {
-        libraryData = parsed;
-      } else {
-        libraryData = [...SEED_DATA];
-      }
+      libraryData = Array.isArray(parsed) ? parsed : [...SEED_DATA];
     } else {
-      libraryData = [...SEED_DATA];
+      libraryData = JSON.parse(JSON.stringify(SEED_DATA));
       saveData();
     }
   } catch (error) {
     console.error("Library data could not be loaded:", error);
-    libraryData = [...SEED_DATA];
+    libraryData = JSON.parse(JSON.stringify(SEED_DATA));
   }
 
   try {
     const storedSelection = JSON.parse(
       localStorage.getItem(SELECTION_KEY) || "[]"
     );
+
     selectedIds = Array.isArray(storedSelection)
       ? storedSelection
       : [];
@@ -356,7 +343,6 @@ function loadData() {
     selectedIds = [];
   }
 
-  // Remove selections that no longer exist.
   selectedIds = selectedIds.filter(id =>
     libraryData.some(item => item.id === id)
   );
@@ -385,7 +371,7 @@ function formatDate(value) {
   });
 }
 
-/* ---------- COUNTERS ---------- */
+/* COUNTERS */
 
 function updateStats() {
   const count = type =>
@@ -405,7 +391,7 @@ function updateStats() {
   $("selectedCount").textContent = selectedIds.length;
 }
 
-/* ---------- CATEGORY AND FILTER ---------- */
+/* FILTERS */
 
 function setCategory(category) {
   activeCategory = category;
@@ -454,7 +440,7 @@ function updateSubcategoryOptions() {
   }
 }
 
-/* ---------- RENDER COLLECTIONS ---------- */
+/* RENDER */
 
 function renderLibrary() {
   const grid = $("libraryGrid");
@@ -475,6 +461,7 @@ function renderLibrary() {
     ].join(" ").toLowerCase();
 
     const searchMatch = searchText.includes(keyword);
+
     const subcategoryMatch =
       subcategory === "all" || item.category === subcategory;
 
@@ -535,13 +522,17 @@ function renderLibrary() {
           <span class="card-source">
             ${item.source === "builtin" ? "BUILT-IN" : "CUSTOM"}
           </span>
+
           <div class="card-actions">
             <button class="icon-btn"
-              data-action="detail" data-id="${escapeHTML(item.id)}"
-              title="View details">View</button>
+              data-action="detail" data-id="${escapeHTML(item.id)}">
+              View
+            </button>
+
             <button class="icon-btn ${isSelected ? "selected" : ""}"
-              data-action="select" data-id="${escapeHTML(item.id)}"
-              title="Select for project">${isSelected ? "✓" : "+"}</button>
+              data-action="select" data-id="${escapeHTML(item.id)}">
+              ${isSelected ? "✓" : "+"}
+            </button>
           </div>
         </div>
       </div>
@@ -551,7 +542,7 @@ function renderLibrary() {
   });
 }
 
-/* ---------- MODAL HELPERS ---------- */
+/* MODALS */
 
 function openModal(id) {
   $(id).classList.add("open");
@@ -570,10 +561,11 @@ function closeAllModals() {
   document.querySelectorAll(".modal-overlay").forEach(modal => {
     modal.classList.remove("open");
   });
+
   document.body.style.overflow = "";
 }
 
-/* ---------- DETAIL ---------- */
+/* DETAIL */
 
 function showDetail(id) {
   const item = getItem(id);
@@ -634,13 +626,22 @@ function showDetail(id) {
         data-action="duplicate" data-id="${escapeHTML(item.id)}">
         Duplicate
       </button>
+
       <button class="btn btn-secondary"
         data-action="edit" data-id="${escapeHTML(item.id)}">
         Edit
       </button>
+
+      <button class="btn btn-secondary"
+        data-action="delete" data-id="${escapeHTML(item.id)}">
+        Delete
+      </button>
+
       <button class="btn btn-primary"
         data-action="select" data-id="${escapeHTML(item.id)}">
-        ${selectedIds.includes(item.id) ? "Remove Selection" : "Select for Project"}
+        ${selectedIds.includes(item.id)
+          ? "Remove Selection"
+          : "Select for Project"}
       </button>
     </div>
   `;
@@ -648,7 +649,7 @@ function showDetail(id) {
   openModal("detailModal");
 }
 
-/* ---------- METADATA EDITOR ---------- */
+/* METADATA */
 
 function addMetadataRow(key = "", value = "") {
   const row = document.createElement("div");
@@ -657,8 +658,10 @@ function addMetadataRow(key = "", value = "") {
   row.innerHTML = `
     <input class="meta-key" placeholder="Field name"
       value="${escapeHTML(key)}">
+
     <input class="meta-value" placeholder="Value"
       value="${escapeHTML(value)}">
+
     <button type="button" class="remove-meta">×</button>
   `;
 
@@ -678,7 +681,7 @@ function readMetadata() {
   return metadata;
 }
 
-/* ---------- CREATE / EDIT ---------- */
+/* CREATE AND EDIT */
 
 function openEditor(id = null) {
   $("collectionForm").reset();
@@ -716,7 +719,6 @@ function handleSave(event) {
 
   const id = $("itemId").value;
   const existing = id ? getItem(id) : null;
-
   const now = new Date().toISOString();
 
   const item = {
@@ -745,6 +747,7 @@ function handleSave(event) {
     libraryData = libraryData.map(old =>
       old.id === id ? item : old
     );
+
     showToast("Collection updated.");
   } else {
     libraryData.push(item);
@@ -757,13 +760,14 @@ function handleSave(event) {
   closeModal("editorModal");
 }
 
-/* ---------- DUPLICATE / DELETE ---------- */
+/* DUPLICATE */
 
 function duplicateItem(id) {
   const item = getItem(id);
   if (!item) return;
 
   const copy = JSON.parse(JSON.stringify(item));
+
   copy.id = makeId(item.type);
   copy.name = `${item.name} (Copy)`;
   copy.source = "custom";
@@ -781,13 +785,17 @@ function duplicateItem(id) {
   showToast("Collection duplicated.");
 }
 
+/* DELETE */
+
 function deleteItem(id) {
   const item = getItem(id);
   if (!item) return;
 
-  if (!confirm(`Delete "${item.name}"? This cannot be undone.`)) {
-    return;
-  }
+  const confirmed = confirm(
+    `Delete "${item.name}"?\n\nThis action cannot be undone.`
+  );
+
+  if (!confirmed) return;
 
   libraryData = libraryData.filter(entry => entry.id !== id);
   selectedIds = selectedIds.filter(selected => selected !== id);
@@ -801,7 +809,7 @@ function deleteItem(id) {
   showToast("Collection deleted.");
 }
 
-/* ---------- PROJECT SELECTION ---------- */
+/* PROJECT SELECTION */
 
 function toggleSelection(id) {
   if (!getItem(id)) return;
@@ -838,9 +846,12 @@ function showSelection() {
       <div class="selection-item">
         <div>
           <strong>${escapeHTML(item.name)}</strong>
-          <small>${escapeHTML(TYPE_LABELS[item.type])}
-            · ${escapeHTML(item.category)}</small>
+          <small>
+            ${escapeHTML(TYPE_LABELS[item.type])}
+            · ${escapeHTML(item.category)}
+          </small>
         </div>
+
         <button class="icon-btn"
           data-action="select" data-id="${escapeHTML(item.id)}">
           Remove
@@ -864,7 +875,7 @@ function exportSelection() {
   }, "wokai-project-selection.json");
 }
 
-/* ---------- IMPORT / EXPORT ---------- */
+/* IMPORT AND EXPORT */
 
 function downloadJSON(data, filename) {
   const blob = new Blob(
@@ -877,9 +888,11 @@ function downloadJSON(data, filename) {
 
   anchor.href = url;
   anchor.download = filename;
+  document.body.appendChild(anchor);
   anchor.click();
+  anchor.remove();
 
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function exportLibrary() {
@@ -922,23 +935,26 @@ function importLibrary(file) {
         throw new Error("No valid collection items found.");
       }
 
-      const mode = confirm(
+      const confirmed = confirm(
         `Found ${valid.length} valid items.\n\n` +
-        "OK = Add/merge with current library\n" +
-        "Cancel = Do not import"
+        "Press OK to add them to your current library."
       );
 
-      if (!mode) return;
+      if (!confirmed) return;
 
-      const map = new Map(libraryData.map(item => [item.id, item]));
+      const map = new Map(
+        libraryData.map(item => [item.id, item])
+      );
 
       valid.forEach(item => {
         const safeItem = {
           ...item,
           tags: Array.isArray(item.tags) ? item.tags : [],
-          metadata: item.metadata && typeof item.metadata === "object"
-            ? item.metadata
-            : {},
+          metadata: item.metadata &&
+            typeof item.metadata === "object" &&
+            !Array.isArray(item.metadata)
+              ? item.metadata
+              : {},
           source: "custom",
           owner: "local",
           updatedAt: new Date().toISOString()
@@ -965,10 +981,15 @@ function importLibrary(file) {
     $("importFile").value = "";
   };
 
+  reader.onerror = () => {
+    alert("Unable to read the selected file.");
+    $("importFile").value = "";
+  };
+
   reader.readAsText(file);
 }
 
-/* ---------- EVENTS ---------- */
+/* EVENTS */
 
 function bindEvents() {
 
@@ -991,6 +1012,8 @@ function bindEvents() {
     $("subcategoryFilter").value = "all";
     $("sourceFilter").value = "all";
     $("sortFilter").value = "name";
+
+    updateSubcategoryOptions();
     renderLibrary();
   });
 
@@ -1019,6 +1042,7 @@ function bindEvents() {
 
     if (action === "edit") openEditor(id);
     if (action === "duplicate") duplicateItem(id);
+    if (action === "delete") deleteItem(id);
     if (action === "select") toggleSelection(id);
   });
 
@@ -1038,9 +1062,11 @@ function bindEvents() {
     if (!confirm("Clear all selected collections?")) return;
 
     selectedIds = [];
+
     saveSelection();
     renderLibrary();
     showSelection();
+
     showToast("Selection cleared.");
   });
 
@@ -1058,11 +1084,13 @@ function bindEvents() {
 
   document.addEventListener("click", event => {
     const closeButton = event.target.closest("[data-close]");
+
     if (closeButton) {
       closeModal(closeButton.dataset.close);
     }
 
     const removeButton = event.target.closest(".remove-meta");
+
     if (removeButton) {
       removeButton.closest(".metadata-row").remove();
     }
@@ -1077,14 +1105,13 @@ function bindEvents() {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeAllModals();
+    if (event.key === "Escape") {
+      closeAllModals();
+    }
   });
-
-  // Delete action is exposed through the detail view's context menu
-  // and can also be called by other modules using this function.
 }
 
-/* ---------- INITIALIZE ---------- */
+/* INITIALIZATION */
 
 function initializeLibrary() {
   loadData();
@@ -1093,17 +1120,26 @@ function initializeLibrary() {
   updateStats();
   renderLibrary();
 
-  console.log("WOKAI Creative Library initialized.");
+  console.log("WOKAI Creative Library v1.1 initialized.");
 }
 
-document.addEventListener("DOMContentLoaded", initializeLibrary);
+/* PUBLIC API FOR OTHER WOKAI MODULES */
 
-// Expose selected functions for future module integration.
 window.WOKAILibrary = {
   getAll: () => [...libraryData],
-  getByType: type => libraryData.filter(item => item.type === type),
-  getById: id => getItem(id),
-  getSelected: () => selectedIds.map(id => getItem(id)).filter(Boolean),
+
+  getByType: type =>
+    libraryData.filter(item => item.type === type),
+
+  getById: id =>
+    getItem(id),
+
+  getSelected: () =>
+    selectedIds.map(id => getItem(id)).filter(Boolean),
+
   select: toggleSelection,
+
   refresh: renderLibrary
 };
+
+document.addEventListener("DOMContentLoaded", initializeLibrary);
