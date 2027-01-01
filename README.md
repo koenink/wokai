@@ -162,9 +162,12 @@ WOKAILibrary.generateConsistencyPrompt(item)
 - [x] Dashboard workspace
 - [x] Creative Library — Library Core (universal data structure, reference assets, versioning, import/export)
 - [x] Creative Library — Character Library (profil lengkap, 20 karakter awal)
-- [x] Creative Library — Environment, Story, Visual Template (struktur data universal)
-- [ ] Environment Library — 20 environment awal
-- [ ] Story Template Library — 30 template awal
-- [ ] Cross-Library Selection & Project Snapshot UI
-- [ ] Integrasi AI Director / Chat AI Bridge
+- [x] Creative Library — Environment Library (20 environment awal, mencakup 10 kategori)
+- [x] Creative Library — Story Template Library (30 template awal, mencakup 10 kategori)
+- [x] Creative Library — Visual Template Library (struktur data lengkap; koleksi awal 3 template)
+- [x] Video Generator — AI Director Brief + Video Model Prompts per klip (siap Gemini/Veo) + integrasi karakter dari Creative Library
+- [ ] Cross-Library Selection & Project Snapshot UI (Phase 6)
+- [ ] Integrasi AI Director / Chat AI Bridge (Phase 7)
 - [ ] Cloud & membership (database, user-owned library, tenant isolation)
+
+**Catatan koleksi (v2.1):** koleksi built-in baru ditambahkan otomatis sekali lewat mekanisme `seededIds` di storage — item yang sengaja dihapus pengguna tidak akan muncul kembali.
