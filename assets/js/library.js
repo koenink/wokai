@@ -52,7 +52,8 @@ const STATUS_LABELS = {
 const SOURCE_LABELS = {
   builtin: "Built-in",
   custom: "Custom",
-  imported: "Imported"
+  imported: "Imported",
+  derived: "Derived (varian)"
 };
 
 /* Taxonomies follow the Creative Library Master Blueprint. */
@@ -2319,6 +2320,8 @@ function normalizeItem(raw) {
     },
     status: STATUS_LABELS[raw.status] ? raw.status : "active",
     source: SOURCE_LABELS[raw.source] ? raw.source : "custom",
+    /* Garis keturunan varian (Character Studio) — null untuk karakter biasa. */
+    parent: typeof raw.parent === "string" && raw.parent ? raw.parent : null,
     isFavorite: Boolean(raw.isFavorite),
     version: String(raw.version || "1.0").trim() || "1.0",
     usageCount: Number(raw.usageCount) || 0,
@@ -3860,6 +3863,7 @@ function handleSave(event) {
     referenceAssets: readRefs(),
     data: readTypeData(type, existing),
     source: existing?.source || "custom",
+    parent: existing?.parent || null,
     createdAt: existing?.createdAt || now,
     updatedAt: now,
     usageCount: existing?.usageCount || 0,

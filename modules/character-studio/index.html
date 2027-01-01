@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111310">
+  <title>Character Studio | WOKAI</title>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="character-studio.css">
+</head>
+<body class="studio-page">
+
+<div class="tool-layout">
+
+  <aside class="tool-sidebar">
+    <a href="../../home.html" class="brand">
+      <span class="brand-mark">W</span>
+      <span>WOKAI</span>
+    </a>
+
+    <div class="sidebar-label">CREATIVE LIBRARY</div>
+    <a href="#" class="tool-nav active">Character Studio</a>
+    <a href="../../library.html" class="tool-nav">Creative Library</a>
+
+    <div class="sidebar-label">CREATIVE STUDIO</div>
+    <a href="../video-generator/index.html" class="tool-nav">Video Generator</a>
+    <a href="#" class="tool-nav">Image Generator</a>
+    <a href="#" class="tool-nav">Audio Generator</a>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-label">WORKSPACE</div>
+      <a href="../../home.html" class="tool-nav">Dashboard</a>
+      <a href="../../home.html" class="tool-nav">My Projects</a>
+    </div>
+  </aside>
+
+  <main class="tool-main">
+
+    <header class="tool-topbar">
+      <div>
+        <div class="breadcrumb">Creative Library / <strong>Character Studio</strong></div>
+        <h2>Character Studio</h2>
+      </div>
+      <a href="../../home.html" class="back-link">Back to Dashboard</a>
+    </header>
+
+    <section class="tool-intro">
+      <div>
+        <span class="eyebrow">CREATIVE LIBRARY · VARIANT TOOL</span>
+        <h1>Buat varian karakter<br><span class="lime">tanpa menyentuh kode.</span></h1>
+        <p>
+          Pilih karakter dasar, ubah aksesoris kepala, pakaian, warna kulit,
+          atau ganti objek untuk benda berbicara — lalu simpan sebagai
+          sub-karakter atau karakter baru. Prompt dan jangkar konsistensi
+          tersusun ulang otomatis.
+        </p>
+      </div>
+      <div class="intro-tag">
+        <span>✦</span>
+        VARIANT ENGINE
+      </div>
+    </section>
+
+    <div class="studio-grid">
+
+      <!-- LANGKAH 1 — PILIH DASAR -->
+      <section class="studio-card">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">LANGKAH 01</span>
+            <h2>Pilih Karakter Dasar</h2>
+          </div>
+          <span class="step-count">01 — 03</span>
+        </div>
+
+        <div class="picker-controls">
+          <input type="text" id="baseSearch" placeholder="Cari nama atau tag…">
+          <select id="baseCategory">
+            <option value="">Semua kategori</option>
+            <option value="human">Human</option>
+            <option value="presenter">Presenter</option>
+            <option value="ugc-creator">UGC Creator</option>
+            <option value="mascot">Mascot</option>
+            <option value="animal">Animal</option>
+            <option value="fantasy">Fantasy</option>
+            <option value="robot">Robot</option>
+            <option value="talking-object">Talking Object</option>
+            <option value="animation">Animation</option>
+            <option value="historical">Historical</option>
+          </select>
+        </div>
+
+        <div id="baseGrid" class="pick-grid"></div>
+        <p class="hint" id="baseCount"></p>
+      </section>
+
+      <!-- LANGKAH 2 — STUDIO SLOT -->
+      <section class="studio-card" id="studioCard" style="display:none">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">LANGKAH 02</span>
+            <h2 id="studioTitle">Studio</h2>
+          </div>
+          <span class="step-count">02 — 03</span>
+        </div>
+
+        <div id="baseChip" class="base-chip"></div>
+
+        <div id="slotWrap" class="slot-wrap"></div>
+
+        <div class="form-row">
+          <div>
+            <label for="vName">Nama varian</label>
+            <input type="text" id="vName" placeholder="Otomatis dari slot — bisa diedit">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="vDesc">Deskripsi (opsional)</label>
+            <input type="text" id="vDesc" placeholder="Otomatis: deskripsi induk + ringkasan varian">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Thumbnail varian (opsional)</label>
+            <div class="thumb-line">
+              <input type="file" id="thumbFile" accept="image/*">
+              <div id="thumbPreview" class="thumb-preview"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <label for="promptBase">Prompt Base (tersusun otomatis — bisa diedit)</label>
+            <button type="button" class="btn-tiny" id="recompose">↻ Susun ulang dari slot</button>
+          </div>
+          <textarea id="promptBase" rows="5" spellcheck="false"></textarea>
+
+          <label for="promptConsistency">Jangkar Konsistensi (regenerated dari slot aktif)</label>
+          <textarea id="promptConsistency" rows="7" spellcheck="false"></textarea>
+        </div>
+
+        <div class="save-options">
+          <div class="form-row">
+            <div>
+              <label for="saveMode">Simpan sebagai</label>
+              <select id="saveMode">
+                <option value="variant">Sub-karakter (varian — terkait induk)</option>
+                <option value="standalone">Karakter baru (mandiri)</option>
+              </select>
+            </div>
+          </div>
+          <label class="check-line">
+            <input type="checkbox" id="activateNow" checked>
+            <span>Aktif langsung (jangan centang bila masih draft — thumbnail belum siap)</span>
+          </label>
+          <button type="button" class="btn-primary" id="saveBtn">💾 Simpan ke Creative Library</button>
+        </div>
+
+        <pre id="stLog" class="studio-log"></pre>
+      </section>
+
+      <!-- LANGKAH 3 — DAFTAR VARIAN -->
+      <section class="studio-card" id="variantCard" style="display:none">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">LANGKAH 03</span>
+            <h2 id="variantTitle">Varian</h2>
+          </div>
+          <span class="step-count">03 — 03</span>
+        </div>
+        <div id="variantList" class="variant-list"></div>
+        <p class="hint">
+          Varian adalah salinan penuh — menghapus/mengubah induk tidak merusak varian.
+          Edit lanjutan (wajah, referensi, dll.) dilakukan di Creative Library.
+        </p>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/js/wokai-library-data.js"></script>
+<script src="character-studio.js"></script>
+</body>
+</html>

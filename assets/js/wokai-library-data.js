@@ -58,7 +58,10 @@
           seededIds: parsed.seededIds || []
         }));
       } else {
+        if (!parsed) parsed = {};
         parsed.items = items;
+        if (!parsed.formatVersion) parsed.formatVersion = 2;
+        if (!Array.isArray(parsed.seededIds)) parsed.seededIds = [];
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       }
     } catch (error) {
@@ -159,6 +162,91 @@
     };
   }
 
+  /* ---------- write API (tool modules, e.g. Character Studio) ----------
+     Menulis item ke koleksi bersama tanpa memuat engine Library.
+     Kontrak storage tetap: { formatVersion, items, seededIds }. */
+
+  var VALID_TYPES = ["characters", "environments", "stories", "visual-templates"];
+
+  function makeId(type) {
+    return type.slice(0, 4) + "-" +
+      Date.now().toString(36) + "-" +
+      Math.random().toString(36).slice(2, 7);
+  }
+
+  function createItem(item) {
+    if (!item || typeof item !== "object") {
+      return { ok: false, error: "item tidak valid" };
+    }
+    if (VALID_TYPES.indexOf(item.type) < 0) {
+      return { ok: false, error: "type tidak dikenal: " + item.type };
+    }
+    if (!String(item.name || "").trim()) {
+      return { ok: false, error: "name wajib diisi" };
+    }
+
+    var items = readItems().slice();
+    var id = String(item.id || "").trim() || makeId(item.type);
+
+    if (items.some(function (entry) { return entry && entry.id === id; })) {
+      return { ok: false, error: "id sudah dipakai: " + id };
+    }
+
+    var record = JSON.parse(JSON.stringify(item));
+    record.id = id;
+    record.usageCount = Number(record.usageCount) || 0;
+    record.lastUsedAt = record.lastUsedAt || null;
+    record.createdAt = record.createdAt || new Date().toISOString();
+    record.updatedAt = new Date().toISOString();
+
+    items.push(record);
+
+    try {
+      writeItems(items);
+      return { ok: true, item: record };
+    } catch (error) {
+      return { ok: false, error: (error && error.message) || "gagal menulis penyimpanan" };
+    }
+  }
+
+  function updateItem(id, patch) {
+    var items = readItems().slice();
+    var index = items.findIndex(function (entry) {
+      return entry && entry.id === id;
+    });
+    if (index < 0) return { ok: false, error: "item tidak ditemukan: " + id };
+
+    var updated = Object.assign({}, items[index], patch || {});
+    updated.id = id; /* id tidak boleh berganti */
+    updated.updatedAt = new Date().toISOString();
+    items[index] = updated;
+
+    try {
+      writeItems(items);
+      return { ok: true, item: updated };
+    } catch (error) {
+      return { ok: false, error: (error && error.message) || "gagal menulis penyimpanan" };
+    }
+  }
+
+  function deleteItem(id) {
+    var items = readItems().filter(function (entry) {
+      return !(entry && entry.id === id);
+    });
+    try {
+      writeItems(items);
+      removeFromSelection(id);
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: (error && error.message) || "gagal menulis penyimpanan" };
+    }
+  }
+
+  /* Seluruh item termasuk status draft (getCharacters hanya aktif). */
+  function getAllItems() {
+    return readItems().filter(Boolean);
+  }
+
   /* Character description used by generation prompts. */
   function characterPromptLine(id) {
     var item = byId(id);
@@ -190,6 +278,12 @@
     toggleSelection: toggleSelection,
     removeFromSelection: removeFromSelection,
     noteUsage: noteUsage,
+
+    /* Write API (tool modules, e.g. Character Studio). */
+    createItem: createItem,
+    updateItem: updateItem,
+    deleteItem: deleteItem,
+    getAllItems: getAllItems,
 
     /* Force a re-read (e.g. after returning from the Library page). */
     refresh: function () {

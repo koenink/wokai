@@ -150,10 +150,28 @@ WOKAILibrary.generateConsistencyPrompt(item)
 - `home.html` — dashboard workspace.
 - `library.html` — Creative Library (dashboard statistik, kartu koleksi, search & filter, detail modal, editor profil per jenis, reference assets, prompt generator, import/export JSON, project selection).
 - `assets/js/library.js` — engine Creative Library v2.0 (LocalStorage, migrasi otomatis dari data prototype v1).
+- `assets/js/wokai-seed-pack-02.js` — pack ekspansi seed (10 karakter + 6 visual template kategori animation; dimuat setelah library.js).
+- `assets/js/wokai-library-data.js` — kontrak data bersama untuk modul tool (kini termasuk write API: createItem/updateItem/deleteItem/getAllItems).
 - `assets/css/main.css`, `assets/css/library.css` — styling.
 - `assets/library/{characters,environments,stories,visual-templates}/` — folder media koleksi.
 - `modules/video-generator/` — modul Video Generator (AI Director flow).
+- `modules/character-studio/` — Character Studio (variant tool; lihat bagian bawah).
 - `landing.htm` — tidak dipakai (arsip landing page lama).
+
+## Character Studio — Variant Tool
+
+Tool untuk membuat varian karakter tanpa menyentuh kode: pilih karakter dasar dari library, ubah aksesoris kepala, pakaian, warna kulit, atau ganti objek untuk benda berbicara, lalu simpan sebagai **sub-karakter (varian)** atau **karakter baru mandiri**.
+
+Prinsip desain:
+
+- **Varian = salinan material penuh + garis keturunan** (`parent`, `source: "derived"`) — bukan pewarisan runtime, sehingga snapshot proyek dan mekanisme `seededIds` tidak tersentuh.
+- **Slot = kosakata terkendali** (bukan teks bebas) — prompt base dan jangkar konsistensi disusun ulang otomatis dari slot aktif; keduanya tetap bisa diedit manual sebelum disimpan.
+- **Jangkar konsistensi regenerated** — jangkar induk yang bertentangan dengan slot (mis. pita rambut saat varian berhijab) otomatis dibuang dan diganti jangkar slot baru.
+- **Skema ganda** — slot ditulis ke field terstruktur (kompatibel editor Library) *dan* ke `data.studio` (karakter buatan studio bisa dibuka ulang di studio).
+- **Status draft** — varian tanpa thumbnail sendiri dapat disimpan sebagai draft; item draft tidak tampil di picker modul lain sampai diaktifkan.
+- Gaya render tetap milik Visual Template — studio hanya mengubah identitas, bukan style.
+
+API: `window.WOKAIStudioCore` (composeBasePrompt, composeConsistencyPrompt, buildVariantItem, SLOT_DEFS, dst.) — dapat dipakai modul lain atau diuji terpisah.
 
 ## Status tahap awal
 
@@ -170,6 +188,8 @@ WOKAILibrary.generateConsistencyPrompt(item)
 - [x] Metadata & SEO generator — judul + alternatif, deskripsi, hashtag, tags per platform; bisa diedit; tersimpan di project
 - [x] Project Editor — Project Timeline (Phase 7 lite): lampirkan file hasil generate per klip, pratinjau inline, Play All, status klip, Export Project JSON (config + metadata + scenes + prompt per klip)
 - [x] Visual-first — gambar preview untuk seluruh 73 aset built-in (`assets/library/<type>/<id>.jpg`), dipakai di kartu library, detail, picker, dan chip konfigurasi; otomatis diadopsi untuk pengguna lama yang belum punya thumbnail
+- [x] Seed Pack 02 — 10 karakter baru (stickman 2D/3D, painted nature anime, benda berbicara, claymation, wayang-inspired) + 6 visual template kategori animation, lengkap dengan thumbnail
+- [x] Character Studio — variant tool (slot terkendali, prompt & jangkar konsistensi regenerated, sub-karakter/karakter baru, status draft, tulis lewat WOKAIData write API)
 - [x] Auto-Configure — isi Creative Configuration otomatis dari produk, tujuan, presenter, dan gaya visual (deterministik, tanpa AI); tombol **Muat Proyek Contoh** untuk melihat hasil lengkap dalam satu klik
 - [x] Perbaikan penyimpanan — data koleksi kini disimpan *setelah* dimuat (sebelumnya jalur upgrade v2.0→v2.1 bisa menimpa koleksi dengan daftar kosong), plus self-heal bila storage ditemukan kosong
 - [ ] AI Director / Chat AI Bridge integration (Phase 7 penuh)
