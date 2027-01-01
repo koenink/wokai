@@ -386,6 +386,26 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
   function esc(s) {
     return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   }
+
+  /* Thumbnail library disimpan sebagai path relatif root repo
+     (assets/library/...). Halaman studio berada dua tingkat di bawah
+     root, jadi path relatif perlu prefiks ../../ untuk tampil benar.
+     Path absolut (http/data/blob) tidak disentuh. Nilai yang DISIMPAN
+     tetap path asli — kompatibel dengan halaman Library di root. */
+  function assetUrl(p) {
+    if (!p) return "";
+    if (/^(https?:|data:|blob:)/i.test(p)) return p;
+    return "../../" + String(p).replace(/^\/+/, "");
+  }
+
+  /* Pasang gambar dengan penanganan galat (pengganti onerror inline). */
+  function setImg(img, path) {
+    if (!img) return;
+    img.alt = "";
+    img.onerror = () => { img.style.visibility = "hidden"; };
+    img.src = assetUrl(path);
+    if (img.complete && img.naturalWidth === 0) img.style.visibility = "hidden";
+  }
   function log(msg, cls) {
     const el = $("stLog");
     el.style.display = "block";
@@ -430,11 +450,12 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       card.type = "button";
       card.className = "pick-card" + (currentBase && currentBase.id === c.id ? " selected" : "");
       card.innerHTML =
-        '<div class="pick-thumb"><img src="' + esc(c.thumbnail || "") + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
+        '<div class="pick-thumb"><img alt="">' +
         statusBadge(c) + "</div>" +
         '<div class="pick-meta"><b>' + esc(c.name) + "</b>" +
         "<small>" + esc(c.subcategory || c.category) + "</small></div>";
       card.onclick = () => selectBase(c.id);
+      setImg(card.querySelector(".pick-thumb img"), c.thumbnail);
       box.appendChild(card);
     });
   }
@@ -456,9 +477,10 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     $("studioCard").style.display = "block";
     $("studioTitle").textContent = "Studio — " + item.name;
     $("baseChip").innerHTML =
-      '<img src="' + esc(item.thumbnail || "") + '" alt="">' +
+      "<img alt=''>" +
       "<div><b>" + esc(item.name) + "</b>" +
       "<small>" + esc(item.subcategory || "") + " · slot aktif otomatis per kategori</small></div>";
+    setImg($("baseChip").querySelector("img"), item.thumbnail);
 
     renderSlots();
     renderVariantList();
@@ -520,8 +542,11 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     $("thumbPreview").innerHTML = thumbDataUrl
       ? '<img src="' + thumbDataUrl + '" alt="">'
       : (currentBase.thumbnail
-        ? '<img src="' + esc(currentBase.thumbnail) + '" alt=""><small>masih memakai thumbnail induk — unggah gambar varian untuk menggantinya</small>'
+        ? "<img alt=''><small>masih memakai thumbnail induk — unggah gambar varian untuk menggantinya</small>"
         : "");
+    if (!thumbDataUrl && currentBase.thumbnail) {
+      setImg($("thumbPreview").querySelector("img"), currentBase.thumbnail);
+    }
   }
 
   /* ---------- unggah thumbnail ---------- */
@@ -614,7 +639,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       const row = document.createElement("div");
       row.className = "variant-row";
       row.innerHTML =
-        '<img src="' + esc(v.thumbnail || "") + '" alt="">' +
+        "<img alt=''>" +
         '<div class="variant-meta"><b>' + esc(v.name) + "</b>" +
         "<small>" + esc(variantLabelSummary(v.data && v.data.studio ? v.data.studio : {}) || "custom") +
         " · " + (v.status === "active" ? "aktif" : "draft") + "</small></div>" +
@@ -623,6 +648,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         (v.status === "active" ? "Jadikan draft" : "Aktifkan") + "</button>" +
         '<button class="btn-tiny" data-act="open" data-id="' + esc(v.id) + '">Buka di Studio</button>' +
         "</div>";
+      setImg(row.querySelector("img"), v.thumbnail);
       box.appendChild(row);
     });
   }

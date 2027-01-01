@@ -82,6 +82,7 @@
   letter-spacing: .12em;
   color: var(--muted);
   white-space: nowrap;
+  flex: none;
 }
 .intro-tag span { color: var(--lime); margin-right: 6px; }
 
@@ -168,6 +169,7 @@
   border: 1px dashed var(--border);
   border-radius: 10px;
   padding: 22px;
+  margin-top: 0;          /* timpa .empty-state main.css (55px/20px) */
   color: var(--muted);
   text-align: center;
   line-height: 1.8;
@@ -328,10 +330,63 @@ input[type=file] { color: var(--muted); font-size: 12px; }
 .variant-meta small { color: var(--muted); font-size: 11px; }
 .variant-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-/* ---------- responsif ---------- */
+/* ---------- responsif ----------
+   ≤900px: sidebar berubah menjadi bar ringkas di atas:
+   brand + deretan chip navigasi (scroll horizontal, tak menumpuk). */
 @media (max-width: 900px) {
   .tool-layout { grid-template-columns: 1fr; }
-  .tool-sidebar { position: static; height: auto; }
-  .tool-main { padding: 18px 14px 50px; }
-  .tool-intro { flex-direction: column; }
+
+  .tool-sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tool-sidebar .brand { flex: none; }
+  .tool-sidebar .sidebar-label { display: none; }
+  .tool-sidebar .sidebar-bottom {
+    margin-top: 0;
+    display: contents; /* chip bottom ikut barisan */
+  }
+  .tool-sidebar .tool-nav {
+    flex: none;
+    display: inline-block;
+    white-space: nowrap;
+    padding: 6px 12px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+  .tool-sidebar .tool-nav.active {
+    border-color: var(--lime);
+    background: transparent;
+  }
+
+  .tool-main { padding: 14px 12px 44px; }
+  .tool-intro { flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .tool-intro h1 { font-size: 20px; }
+  .intro-tag { font-size: 10px; padding: 8px 10px; }
+  .tool-topbar h2 { font-size: 17px; }
+
+  .pick-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .slot-wrap { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .studio-card { padding: 14px; }
+  .base-chip img { width: 68px; height: 42px; }
+  .variant-row img { width: 68px; height: 42px; }
+}
+
+@media (max-width: 480px) {
+  .slot-wrap { grid-template-columns: 1fr; }
+  .pick-grid { grid-template-columns: 1fr 1fr; }
+  .tool-intro h1 { font-size: 18px; }
+  .variant-row { flex-wrap: wrap; }
+  .variant-actions { width: 100%; }
 }
