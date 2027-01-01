@@ -331,9 +331,17 @@ input[type=file] { color: var(--muted); font-size: 12px; }
 .variant-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
 /* ---------- responsif ----------
-   ≤900px: sidebar berubah menjadi bar ringkas di atas:
+   <600px (HP): sidebar berubah menjadi bar ringkas di atas:
    brand + deretan chip navigasi (scroll horizontal, tak menumpuk). */
-@media (max-width: 900px) {
+/* tablet: sidebar tetap di kiri, hanya dipersempit */
+@media (max-width: 1100px) {
+  .tool-layout { grid-template-columns: 180px minmax(0, 1fr); }
+  .tool-sidebar { padding: 16px 10px; }
+  .tool-main { padding: 16px 14px 44px; }
+  .tool-intro { flex-direction: column; gap: 10px; }
+}
+
+@media (max-width: 599px) {
   .tool-layout { grid-template-columns: 1fr; }
 
   .tool-sidebar {
@@ -390,3 +398,10 @@ input[type=file] { color: var(--muted); font-size: 12px; }
   .variant-row { flex-wrap: wrap; }
   .variant-actions { width: 100%; }
 }
+
+/* ---------- daftar karakter & preview besar ---------- */
+.tool-main { min-width: 0; }
+.pick-grid { max-height: 60vh; overflow-y: auto; padding: 2px; }
+.pick-thumb { aspect-ratio: auto; height: 0; padding-top: 62.5%; }
+.pick-thumb img { position: absolute; inset: 0; }
+.base-preview { display: block; width: 100%; max-width: 520px; border-radius: 10px; margin-bottom: 12px; }

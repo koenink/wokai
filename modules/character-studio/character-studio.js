@@ -480,7 +480,10 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       "<img alt=''>" +
       "<div><b>" + esc(item.name) + "</b>" +
       "<small>" + esc(item.subcategory || "") + " · slot aktif otomatis per kategori</small></div>";
+    $("studioCard").scrollIntoView({ behavior: "smooth", block: "start" });
     setImg($("baseChip").querySelector("img"), item.thumbnail);
+    $("basePreview").style.visibility = "";
+    setImg($("basePreview"), item.thumbnail);
 
     renderSlots();
     renderVariantList();
@@ -691,5 +694,17 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       if (btn) variantAction(btn.dataset.act, btn.dataset.id);
     });
     renderPicker();
+    seedLibrary();
   });
+
+  /* Koleksi bawaan hanya diisi oleh engine Library. Bila browser ini
+     belum punya karakter, muat halaman Library tersembunyi sekali. */
+  function seedLibrary() {
+    if (!window.WOKAIData || WOKAIData.getCharacters().length) return;
+    const frame = document.createElement("iframe");
+    frame.hidden = true;
+    frame.onload = () => { WOKAIData.refresh(); renderPicker(); frame.remove(); };
+    frame.src = "../../library.html";
+    document.body.appendChild(frame);
+  }
 }
