@@ -31,7 +31,7 @@
     <button class="nav-link category-nav" data-category="visual-templates">◈ Visual Templates</button>
 
     <div class="sidebar-bottom">
-      <div class="sidebar-version">WOKAI Creative Studio<br>Library Prototype v1.0</div>
+      <div class="sidebar-version">WOKAI Creative Studio<br>Library Core v2.0 · Character Library</div>
     </div>
   </aside>
 
@@ -131,6 +131,12 @@
         </button>
       </div>
 
+      <div class="pill-row">
+        <button class="pill active" data-pill="all">All</button>
+        <button class="pill" data-pill="favorites">★ Favorites</button>
+        <button class="pill" data-pill="recent">Recently Used</button>
+      </div>
+
       <div class="toolbar">
         <div class="search-box">
           <span>⌕</span>
@@ -142,16 +148,25 @@
           <option value="all">All subcategories</option>
         </select>
 
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="active">Active</option>
+          <option value="draft">Draft</option>
+          <option value="archived">Archived</option>
+        </select>
+
         <select id="sourceFilter">
           <option value="all">All sources</option>
           <option value="builtin">Built-in</option>
           <option value="custom">Custom</option>
+          <option value="imported">Imported</option>
         </select>
 
         <select id="sortFilter">
           <option value="name">Name A–Z</option>
           <option value="newest">Recently added</option>
           <option value="oldest">Oldest first</option>
+          <option value="recently-used">Recently used</option>
         </select>
       </div>
 
@@ -184,67 +199,16 @@
     <div class="modal-heading">
       <div class="eyebrow">LIBRARY MANAGEMENT</div>
       <h2 id="editorTitle">Add Collection</h2>
-      <p>Create a reusable creative asset for your projects.</p>
+      <p id="editorSubtitle">Create a reusable creative asset for your projects.</p>
     </div>
 
     <form id="collectionForm">
 
       <input type="hidden" id="itemId">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <datalist id="subcategoryOptions"></datalist>
 
-      <div class="form-grid">
-        <label>
-          Collection Type *
-          <select id="itemType" required>
-            <option value="characters">Character</option>
-            <option value="environments">Environment</option>
-            <option value="stories">Story Template</option>
-            <option value="visual-templates">Visual Template</option>
-          </select>
-        </label>
-
-        <label>
-          Subcategory *
-          <input id="itemCategory" required placeholder="e.g. UGC Presenter">
-        </label>
-
-        <label class="full-width">
-          Name *
-          <input id="itemName" required placeholder="Collection name">
-        </label>
-
-        <label class="full-width">
-          Description *
-          <textarea id="itemDescription" required rows="3"
-            placeholder="Describe this collection..."></textarea>
-        </label>
-
-        <label>
-          Tags
-          <input id="itemTags" placeholder="cinematic, modern, lifestyle">
-        </label>
-
-        <label>
-          Preview Image URL
-          <input id="itemPreview" placeholder="https://... or assets/library/...">
-        </label>
-
-        <label class="full-width">
-          Prompt Guidance
-          <textarea id="itemPrompt" rows="4"
-            placeholder="Instructions for using this collection in AI prompts..."></textarea>
-        </label>
-
-        <div class="full-width metadata-heading">
-          Additional Metadata
-          <span>Key-value information specific to this collection</span>
-        </div>
-
-        <div class="full-width metadata-editor" id="metadataEditor"></div>
-
-        <button type="button" class="btn btn-secondary full-width"
-          id="addMetadataBtn">＋ Add Metadata Field</button>
-
-      </div>
+      <div id="editorFields"></div>
 
       <div class="form-actions">
         <button type="button" class="btn btn-secondary"

@@ -1,6 +1,6 @@
 # WOKAI — AI Creative Studio
 
-WOKAI adalah workspace AI Creative Studio dengan enam modul utama dan 54 submodul. Repository ini memulai fondasi antarmuka berupa landing page; seluruh kartu tool pada tahap ini hanya katalog visual dan belum membuka tool atau menjalankan proses apa pun.
+WOKAI adalah workspace AI Creative Studio dengan enam modul utama dan 54 submodul. Saat ini repository berisi dashboard workspace, Creative Library, dan modul pertama Video Generator.
 
 ## Struktur modul
 
@@ -96,24 +96,75 @@ Parameter fields are reusable building blocks, not additional modules. Each subm
 - Setiap submodul tetap memiliki parameter khusus dan conditional fields.
 - Landing page tidak mengunci pilihan teknologi AI atau provider.
 
+## Creative Library
+
+Creative Library adalah pusat koleksi aset kreatif yang dapat digunakan berulang kali oleh seluruh modul WOKAI (Video Generator, Image Generator, Audio Generator, Editing, Content Intelligence, Content Automation).
+
+Empat kategori:
+
+1. **Character Library** — siapa yang tampil. Kategori: Human, Presenter, UGC Creator, Mascot, Animal, Fantasy, Robot, Talking Object, Animation, Historical. Koleksi awal: 20 karakter.
+2. **Environment Library** — di mana adegan berlangsung. Kategori: Home & Interior, Office & Business, Studio, Commercial, City & Urban, Nature, Historical, Fantasy, Futuristic, Product Backdrop.
+3. **Story Template Library** — bagaimana cerita berkembang. Kategori: Product Story, Problem & Solution, Review, Unboxing, Emotional, Mystery, Education, Documentary, Entertainment, Advertising.
+4. **Visual Template Library** — bagaimana tampilannya. Kategori: Commercial, UGC, Cinematic, Minimalist, Social Media, Documentary, Explainer, Animation, Fashion, Experimental.
+
+### Universal data structure (v2)
+
+Semua item, apa pun jenisnya, memiliki common fields:
+
+| Field | Fungsi |
+|---|---|
+| id, type, name | Identitas |
+| category, subcategory, description | Klasifikasi |
+| thumbnail, referenceAssets | Preview dan referensi (typed view: front, side, 45°, rear, full body, expression, dst.) |
+| prompt { base, consistency } | Prompt utama dan consistency prompt |
+| status | active / draft / archived |
+| source | built-in / custom / imported |
+| isFavorite, usageCount, lastUsedAt | Favorit dan riwayat penggunaan |
+| version, createdAt, updatedAt | Versioning dan audit |
+| data | Field khusus per jenis (profil karakter, atmosfer environment, scene sequence story, visual direction) |
+
+Prinsip yang dijaga:
+
+- Visual-first — pengguna melihat preview sebelum memilih.
+- Reusable dan composable — empat library bisa dikombinasikan menjadi satu Creative Configuration.
+- Library dan Project terpisah — project menyimpan ID + versi (snapshot), sehingga perubahan library tidak otomatis mengubah proyek lama.
+- AI-ready — data tersusun agar bisa diteruskan ke AI Director atau Chat AI Bridge.
+
+### API untuk modul lain
+
+```js
+WOKAILibrary.getAll()               // seluruh koleksi
+WOKAILibrary.getByType("characters")
+WOKAILibrary.getById("char-001")
+WOKAILibrary.getSelected()           // item terpilih untuk project
+WOKAILibrary.getSelectedRefs()      // { id, version } snapshot
+WOKAILibrary.getCreativeConfig()    // { characters, environments, story, visual }
+WOKAILibrary.select(id)
+WOKAILibrary.generateBasePrompt(item)
+WOKAILibrary.generateConsistencyPrompt(item)
+```
+
 ## File saat ini
 
-- `index.htm` — landing page responsif dengan pencarian tool dan visual icon tile pada setiap card. Icon dibuat secara lokal dengan emoji, dekorasi CSS, dan palet warna; tidak memerlukan image hosting atau aset eksternal.
-- `README.md` — dokumentasi struktur dan prinsip arsitektur.
+- `index.html` — halaman login.
+- `home.html` — dashboard workspace.
+- `library.html` — Creative Library (dashboard statistik, kartu koleksi, search & filter, detail modal, editor profil per jenis, reference assets, prompt generator, import/export JSON, project selection).
+- `assets/js/library.js` — engine Creative Library v2.0 (LocalStorage, migrasi otomatis dari data prototype v1).
+- `assets/css/main.css`, `assets/css/library.css` — styling.
+- `assets/library/{characters,environments,stories,visual-templates}/` — folder media koleksi.
+- `modules/video-generator/` — modul Video Generator (AI Director flow).
+- `landing.htm` — tidak dipakai (arsip landing page lama).
 
 ## Status tahap awal
 
 - [x] Struktur 6 modul utama
 - [x] Daftar 54 submodul
-- [x] Landing page katalog
-- [ ] Halaman konfigurasi masing-masing submodul
-- [ ] Universal Parameter System sebagai implementasi
-- [ ] Integrasi provider/model AI
-- [ ] Workflow dan automation
-
-**Catatan:** Kartu tool pada landing page saat ini belum memiliki aksi navigasi. Ini disengaja untuk tahap fondasi.
-
-
-## Landing page v0.3
-
-Card tool menggunakan komposisi visual seperti kartu iklan: area gambar/icon besar di bagian atas (sekitar 78% tinggi card), lalu nama tool dan deskripsi singkat di bawahnya. Nomor urut, badge status, dan label dekoratif di dalam gambar dihilangkan. Palet warna dark + lime tetap dipertahankan. Semua card masih bersifat katalog dan belum membuka tool.
+- [x] Dashboard workspace
+- [x] Creative Library — Library Core (universal data structure, reference assets, versioning, import/export)
+- [x] Creative Library — Character Library (profil lengkap, 20 karakter awal)
+- [x] Creative Library — Environment, Story, Visual Template (struktur data universal)
+- [ ] Environment Library — 20 environment awal
+- [ ] Story Template Library — 30 template awal
+- [ ] Cross-Library Selection & Project Snapshot UI
+- [ ] Integrasi AI Director / Chat AI Bridge
+- [ ] Cloud & membership (database, user-owned library, tenant isolation)

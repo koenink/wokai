@@ -1,18 +1,39 @@
 
 /* =========================================================
    WOKAI CREATIVE LIBRARY
-   Version: 1.1
+   Version: 2.0 — Universal Data Structure + Character Library
    Storage: LocalStorage
+   ---------------------------------------------------------
+   Universal item schema (all four library types):
+   {
+     id, type, name, category, subcategory, description,
+     thumbnail, referenceAssets[], tags[],
+     prompt: { base, consistency },
+     status, source, isFavorite, version,
+     usageCount, lastUsedAt,
+     createdAt, updatedAt,
+     data: { ...type-specific fields, extra: {} }
+   }
+   Types: characters | environments | stories | visual-templates
    ========================================================= */
 
-const STORAGE_KEY = "wokai_creative_library_v1";
-const SELECTION_KEY = "wokai_project_selection_v1";
+const STORAGE_KEY = "wokai_creative_library_v2";
+const LEGACY_STORAGE_KEY = "wokai_creative_library_v1";
+const SELECTION_KEY = "wokai_project_selection_v2";
+const LEGACY_SELECTION_KEY = "wokai_project_selection_v1";
 
 const TYPE_LABELS = {
   characters: "Character",
   environments: "Environment",
   stories: "Story Template",
   "visual-templates": "Visual Template"
+};
+
+const TYPE_PLURAL = {
+  characters: "Characters",
+  environments: "Environments",
+  stories: "Story Templates",
+  "visual-templates": "Visual Templates"
 };
 
 const TYPE_SYMBOLS = {
@@ -22,261 +43,1270 @@ const TYPE_SYMBOLS = {
   "visual-templates": "◈"
 };
 
-const SEED_DATA = [
-  {
-    id: "char-001",
+const STATUS_LABELS = {
+  active: "Active",
+  draft: "Draft",
+  archived: "Archived"
+};
+
+const SOURCE_LABELS = {
+  builtin: "Built-in",
+  custom: "Custom",
+  imported: "Imported"
+};
+
+/* Taxonomies follow the Creative Library Master Blueprint. */
+
+const CATEGORIES = {
+  characters: [
+    { value: "human", label: "Human" },
+    { value: "presenter", label: "Presenter" },
+    { value: "ugc-creator", label: "UGC Creator" },
+    { value: "mascot", label: "Mascot" },
+    { value: "animal", label: "Animal" },
+    { value: "fantasy", label: "Fantasy" },
+    { value: "robot", label: "Robot" },
+    { value: "talking-object", label: "Talking Object" },
+    { value: "animation", label: "Animation" },
+    { value: "historical", label: "Historical" }
+  ],
+  environments: [
+    { value: "home-interior", label: "Home & Interior" },
+    { value: "office-business", label: "Office & Business" },
+    { value: "studio", label: "Studio" },
+    { value: "commercial", label: "Commercial" },
+    { value: "city-urban", label: "City & Urban" },
+    { value: "nature", label: "Nature" },
+    { value: "historical", label: "Historical" },
+    { value: "fantasy", label: "Fantasy" },
+    { value: "futuristic", label: "Futuristic" },
+    { value: "product-backdrop", label: "Product Backdrop" }
+  ],
+  stories: [
+    { value: "product-story", label: "Product Story" },
+    { value: "problem-solution", label: "Problem & Solution" },
+    { value: "review", label: "Review" },
+    { value: "unboxing", label: "Unboxing" },
+    { value: "emotional", label: "Emotional" },
+    { value: "mystery", label: "Mystery" },
+    { value: "education", label: "Education" },
+    { value: "documentary", label: "Documentary" },
+    { value: "entertainment", label: "Entertainment" },
+    { value: "advertising", label: "Advertising" }
+  ],
+  "visual-templates": [
+    { value: "commercial", label: "Commercial" },
+    { value: "ugc", label: "UGC" },
+    { value: "cinematic", label: "Cinematic" },
+    { value: "minimalist", label: "Minimalist" },
+    { value: "social-media", label: "Social Media" },
+    { value: "documentary", label: "Documentary" },
+    { value: "explainer", label: "Explainer" },
+    { value: "animation", label: "Animation" },
+    { value: "fashion", label: "Fashion" },
+    { value: "experimental", label: "Experimental" }
+  ]
+};
+
+const SUBCATEGORY_SUGGESTIONS = {
+  "characters:human": ["Male", "Female", "Teen", "Elderly", "Documentary Narrator", "Fashion Model"],
+  "characters:presenter": ["Host", "News Anchor", "Cooking Host", "Narrator", "MC"],
+  "characters:ugc-creator": ["Lifestyle", "Tech Reviewer", "Influencer"],
+  "characters:mascot": ["Brand Mascot", "Kids Entertainment"],
+  "characters:animal": ["Realistic", "Anthropomorphic"],
+  "characters:fantasy": ["Wizard", "Knight", "Mythical Creature"],
+  "characters:robot": ["Humanoid", "Presenter Robot", "Futuristic Assistant"],
+  "characters:talking-object": ["Kitchen Appliance", "Product", "Accessory"],
+  "characters:animation": ["2D Cartoon", "Anime", "3D Character"],
+  "characters:historical": ["Cultural Figure", "Era Character"],
+  "environments:home-interior": ["Kitchen", "Living Room", "Bedroom", "Workspace"],
+  "environments:office-business": ["Office", "Meeting Room", "Coworking"],
+  "environments:studio": ["Photography Studio", "Podcast Studio", "Video Studio"],
+  "environments:commercial": ["Showroom", "Retail Store", "Supermarket"],
+  "environments:city-urban": ["Street", "Cafe", "Rooftop", "Transit"],
+  "environments:nature": ["Forest", "Beach", "Mountain", "Garden"],
+  "environments:historical": ["Traditional Village", "Heritage Building"],
+  "environments:fantasy": ["Kingdom", "Magical Realm", "Enchanted Forest"],
+  "environments:futuristic": ["Cyberpunk City", "Space Station", "Lab"],
+  "environments:product-backdrop": ["Product Table", "Seamless Background", "Podium"],
+  "stories:product-story": ["Product Showcase", "Product Journey", "Brand Story"],
+  "stories:problem-solution": ["Problem → Solution", "Pain Point → Relief"],
+  "stories:review": ["Honest Review", "First Impression", "Comparison"],
+  "stories:unboxing": ["Mystery Box", "Unboxing Experience"],
+  "stories:emotional": ["Emotional Journey", "Heartwarming Story"],
+  "stories:mystery": ["Mystery Reveal", "Unexpected Ending"],
+  "stories:education": ["Explainer", "Step-by-Step Tutorial", "Myth Busting"],
+  "stories:documentary": ["Mini Documentary", "Behind the Scenes", "Profile"],
+  "stories:entertainment": ["Comedy", "Parody", "Unexpected Twist"],
+  "stories:advertising": ["Soft Sell", "Direct Sell", "Brand Story"],
+  "visual-templates:commercial": ["Luxury", "Premium", "Product Hero"],
+  "visual-templates:ugc": ["Natural", "Handheld", "Selfie"],
+  "visual-templates:cinematic": ["Dramatic", "Film Look", "Epic"],
+  "visual-templates:minimalist": ["Clean", "Simple", "Modern"],
+  "visual-templates:social-media": ["Dynamic", "Fast Cut", "Trendy"],
+  "visual-templates:documentary": ["Realistic", "Observational"],
+  "visual-templates:explainer": ["Motion Graphics", "Typography"],
+  "visual-templates:animation": ["2D", "3D", "Cartoon"],
+  "visual-templates:fashion": ["Editorial", "Runway", "Lifestyle"],
+  "visual-templates:experimental": ["Surreal", "Abstract", "Mixed Media"]
+};
+
+/* Reference view types per library type (Character Sheet angles, etc.) */
+
+const VIEW_TYPES = {
+  characters: [
+    { value: "front", label: "Front View" },
+    { value: "side", label: "Left/Right Profile" },
+    { value: "angle-45", label: "45-Degree View" },
+    { value: "rear", label: "Rear View" },
+    { value: "full-body", label: "Full Body" },
+    { value: "expression", label: "Expression Sheet" },
+    { value: "outfit", label: "Outfit Variation" },
+    { value: "pose", label: "Action Pose" },
+    { value: "closeup", label: "Close-Up" },
+    { value: "other", label: "Other" }
+  ],
+  environments: [
+    { value: "wide", label: "Wide Shot" },
+    { value: "medium", label: "Medium Shot" },
+    { value: "closeup", label: "Detail Shot" },
+    { value: "day", label: "Daylight Version" },
+    { value: "night", label: "Night Version" },
+    { value: "weather", label: "Weather Variant" },
+    { value: "aerial", label: "Aerial View" },
+    { value: "other", label: "Other" }
+  ],
+  stories: [
+    { value: "storyboard", label: "Storyboard" },
+    { value: "script", label: "Script Sample" },
+    { value: "structure", label: "Structure Diagram" },
+    { value: "other", label: "Other" }
+  ],
+  "visual-templates": [
+    { value: "styleframe", label: "Styleframe" },
+    { value: "scene", label: "Scene Example" },
+    { value: "typography", label: "Typography Sample" },
+    { value: "palette", label: "Color Palette" },
+    { value: "other", label: "Other" }
+  ]
+};
+
+const DEFAULT_CATEGORY = {
+  characters: "human",
+  environments: "home-interior",
+  stories: "product-story",
+  "visual-templates": "commercial"
+};
+
+const CATEGORY_ALIASES = {
+  "characters:human": ["human", "male", "female", "man", "woman", "model"],
+  "characters:presenter": ["presenter", "host", "anchor", "narrator"],
+  "characters:ugc-creator": ["ugc", "creator", "reviewer", "influencer", "lifestyle model"],
+  "characters:mascot": ["mascot"],
+  "characters:animal": ["animal", "cat", "dog", "bear"],
+  "characters:fantasy": ["fantasy", "wizard", "knight", "magic"],
+  "characters:robot": ["robot", "android", "droid"],
+  "characters:talking-object": ["talking object", "object", "product"],
+  "characters:animation": ["animation", "cartoon", "anime", "3d"],
+  "characters:historical": ["historical", "era", "traditional", "cultural"],
+  "environments:home-interior": ["home", "interior", "kitchen", "living", "bedroom"],
+  "environments:office-business": ["office", "business", "meeting"],
+  "environments:studio": ["studio"],
+  "environments:commercial": ["commercial", "showroom", "retail", "store", "supermarket"],
+  "environments:city-urban": ["city", "urban", "street", "cafe"],
+  "environments:nature": ["nature", "forest", "beach", "mountain", "outdoor"],
+  "environments:historical": ["historical", "heritage", "village", "traditional"],
+  "environments:fantasy": ["fantasy", "kingdom", "magical", "realm"],
+  "environments:futuristic": ["futuristic", "cyberpunk", "space", "sci-fi"],
+  "environments:product-backdrop": ["backdrop", "product table", "seamless", "podium"],
+  "stories:product-story": ["product story", "product showcase", "product journey", "product marketing"],
+  "stories:problem-solution": ["problem", "solution", "pain point"],
+  "stories:review": ["review", "testimonial", "comparison"],
+  "stories:unboxing": ["unboxing", "mystery box"],
+  "stories:emotional": ["emotional", "heartwarming", "journey", "drama", "storytelling"],
+  "stories:mystery": ["mystery", "reveal", "suspense"],
+  "stories:education": ["education", "explainer", "tutorial", "educational"],
+  "stories:documentary": ["documentary", "behind the scenes", "profile"],
+  "stories:entertainment": ["entertainment", "comedy", "parody", "fun"],
+  "stories:advertising": ["advertising", "ad", "sell", "brand"],
+  "visual-templates:commercial": ["commercial", "luxury", "premium", "product hero"],
+  "visual-templates:ugc": ["ugc", "natural", "handheld", "selfie"],
+  "visual-templates:cinematic": ["cinematic", "dramatic", "film", "epic"],
+  "visual-templates:minimalist": ["minimalist", "clean", "simple"],
+  "visual-templates:social-media": ["social", "social media", "trendy", "fast cut"],
+  "visual-templates:documentary": ["documentary", "observational", "realistic"],
+  "visual-templates:explainer": ["explainer", "motion graphics", "typography", "educational", "education"],
+  "visual-templates:animation": ["animation", "cartoon", "anime"],
+  "visual-templates:fashion": ["fashion", "editorial", "runway"],
+  "visual-templates:experimental": ["experimental", "surreal", "abstract", "mixed media"]
+};
+
+const VIEW_TYPE_LABEL = (type, value) =>
+  (VIEW_TYPES[type] || []).find(v => v.value === value)?.label || "Reference";
+
+/* =========================================================
+   SEED DATA — 20 characters + 3 environments + 3 stories + 3 visual templates
+   ========================================================= */
+
+const SEED_STAMP = "2025-12-20T09:00:00.000Z";
+
+function seedCharacter(id, name, category, subcategory, description, tags, data, prompt, version = "1.0") {
+  return {
+    id,
     type: "characters",
-    name: "Alex Morgan",
-    category: "UGC Presenter",
-    description: "Friendly and relatable presenter for product reviews, lifestyle content, and social media promotions.",
-    tags: ["ugc", "presenter", "lifestyle", "friendly"],
-    preview: "",
-    promptGuidance: "Maintain a consistent adult presenter identity, natural facial expressions, realistic skin texture, approachable personality, and natural body language. Preserve the same hairstyle, facial structure, and wardrobe continuity across scenes.",
-    metadata: {
-      personality: "Friendly, confident, approachable",
-      appearance: "Adult presenter, natural appearance",
-      voiceProfile: "Warm conversational voice",
-      visualIdentity: "Natural UGC photography",
-      referenceAssets: "",
-      consistencyPrompt: "Keep facial identity, hairstyle, and proportions consistent."
-    },
+    name,
+    category,
+    subcategory,
+    description,
+    thumbnail: "",
+    referenceAssets: [],
+    tags,
+    prompt,
+    status: "active",
     source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "char-002",
-    type: "characters",
-    name: "Sophia Lifestyle",
-    category: "Lifestyle Model",
-    description: "Elegant lifestyle character suitable for fashion, beauty, home, and everyday product content.",
-    tags: ["female", "fashion", "beauty", "lifestyle"],
-    preview: "",
-    promptGuidance: "Use elegant natural body language, realistic skin details, expressive eyes, and refined lifestyle styling. Maintain consistent facial features and hair identity throughout the production.",
-    metadata: {
-      personality: "Elegant, calm, confident",
-      appearance: "Adult female lifestyle model",
-      voiceProfile: "Soft and clear",
-      visualIdentity: "Elegant lifestyle photography",
-      referenceAssets: "",
-      consistencyPrompt: "Preserve face, hairstyle, and overall identity."
+    isFavorite: false,
+    version,
+    usageCount: 0,
+    lastUsedAt: null,
+    createdAt: SEED_STAMP,
+    updatedAt: SEED_STAMP,
+    data
+  };
+}
+
+const SEED_CHARACTERS = [
+
+  seedCharacter(
+    "char-001", "Alex Morgan", "presenter", "Host",
+    "Friendly and relatable presenter for product reviews, lifestyle content, and social media promotions.",
+    ["ugc", "presenter", "lifestyle", "friendly"],
+    {
+      age: "32",
+      gender: "Male",
+      origin: "American",
+      personality: ["confident", "friendly", "articulate", "optimistic"],
+      appearance: {
+        hair: "Short dark brown hair with a clean fade",
+        eyes: "Warm hazel eyes",
+        face: "Light stubble, defined jawline, approachable smile",
+        body: "Athletic, 183 cm",
+        outfit: "Navy blazer over a white crew-neck tee, dark chinos",
+        accessories: "Minimalist silver watch"
+      },
+      voice: {
+        quality: "Warm baritone",
+        accent: "Neutral American",
+        tempo: "medium",
+        intonation: "Upbeat with natural emphasis"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Short dark brown hair with clean fade",
+          "Warm hazel eyes",
+          "Light stubble and defined jawline",
+          "Athletic build",
+          "Navy blazer with white tee",
+          "Minimalist silver watch"
+        ],
+        notes: "Signature look for presenter-style product content."
+      }
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "char-003",
-    type: "characters",
-    name: "Tech Robot",
-    category: "Mascot / Robot",
-    description: "Modern friendly robot mascot for technology, educational, and futuristic content.",
-    tags: ["robot", "mascot", "technology", "futuristic"],
-    preview: "",
-    promptGuidance: "Maintain the same robot body proportions, material finish, color scheme, eye design, and recognizable silhouette in every scene.",
-    metadata: {
-      personality: "Curious, helpful, energetic",
-      appearance: "Compact futuristic robot",
-      voiceProfile: "Friendly synthetic voice",
-      visualIdentity: "Stylized 3D",
-      referenceAssets: "",
-      consistencyPrompt: "Preserve robot design and proportions."
+    {
+      base: "Confident male presenter in his early 30s, short dark brown hair, warm hazel eyes, light stubble, athletic build, wearing a navy blazer over a white crew-neck t-shirt, speaking directly to camera with a friendly smile, natural realistic style.",
+      consistency: "Keep Alex Morgan identical in every scene: short dark brown hair, warm hazel eyes, light stubble, defined jawline, athletic build, navy blazer over white tee, silver watch. Do not change facial structure or hairstyle. Keep wardrobe continuity unless the scene explicitly requires a change."
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "env-001",
-    type: "environments",
-    name: "Modern Kitchen",
-    category: "Home Interior",
-    description: "Bright contemporary kitchen with clean surfaces, natural daylight, and a comfortable lifestyle atmosphere.",
-    tags: ["kitchen", "home", "modern", "daylight"],
-    preview: "",
-    promptGuidance: "Use a modern kitchen with natural window light, neutral surfaces, realistic materials, subtle decor, and consistent spatial layout between shots.",
-    metadata: {
-      locationType: "Residential kitchen",
-      visualStyle: "Modern minimalist",
-      mood: "Warm and comfortable",
-      lighting: "Soft natural daylight",
-      colorPalette: "Cream, white, warm wood",
-      referenceAssets: ""
+    "1.1"
+  ),
+
+  seedCharacter(
+    "char-002", "Sophia Lifestyle", "ugc-creator", "Lifestyle",
+    "Elegant lifestyle creator suitable for fashion, beauty, home, and everyday product content.",
+    ["female", "fashion", "beauty", "lifestyle"],
+    {
+      age: "27",
+      gender: "Female",
+      origin: "Cosmopolitan",
+      personality: ["elegant", "calm", "warm", "genuine"],
+      appearance: {
+        hair: "Long wavy chestnut hair with a middle part",
+        eyes: "Soft brown almond-shaped eyes",
+        face: "Soft natural makeup, subtle freckles",
+        body: "Slim, 168 cm",
+        outfit: "Cream linen blouse and high-waisted beige trousers",
+        accessories: "Delicate gold necklace, small hoop earrings"
+      },
+      voice: {
+        quality: "Soft and clear",
+        accent: "Neutral international",
+        tempo: "relaxed",
+        intonation: "Gentle with warm rises"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Long wavy chestnut hair, middle part",
+          "Soft brown almond eyes",
+          "Delicate gold necklace",
+          "Small hoop earrings",
+          "Cream linen blouse"
+        ],
+        notes: "Natural elegant styling; keep makeup subtle and consistent."
+      }
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "env-002",
-    type: "environments",
-    name: "Professional Studio",
-    category: "Studio / Commercial",
-    description: "Controlled professional studio environment for product advertising and commercial photography.",
-    tags: ["studio", "commercial", "product", "professional"],
-    preview: "",
-    promptGuidance: "Use a clean professional studio, controlled lighting, uncluttered background, realistic shadows, and carefully managed product reflections.",
-    metadata: {
-      locationType: "Photography studio",
-      visualStyle: "Professional commercial",
-      mood: "Premium and polished",
-      lighting: "Controlled softbox lighting",
-      colorPalette: "Neutral gray and white",
-      referenceAssets: ""
+    {
+      base: "Elegant young woman with long wavy chestnut hair, soft brown almond eyes, subtle freckles, natural makeup, slim build, wearing a cream linen blouse and beige trousers with a delicate gold necklace, warm approachable expression, realistic lifestyle photography style.",
+      consistency: "Always keep Sophia Lifestyle's long wavy chestnut hair, brown almond eyes, freckle pattern, gold necklace, and hoop earrings identical across scenes. Keep facial structure and makeup style unchanged; maintain the cream blouse outfit unless the scene specifies otherwise."
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "env-003",
-    type: "environments",
-    name: "Urban Night Street",
-    category: "City / Street",
-    description: "Cinematic urban street environment with atmospheric night lighting and reflections.",
-    tags: ["urban", "night", "cinematic", "city"],
-    preview: "",
-    promptGuidance: "Create a coherent urban night environment with practical street lights, wet pavement reflections where appropriate, realistic architecture, and atmospheric depth.",
-    metadata: {
-      locationType: "Urban street",
-      visualStyle: "Cinematic realism",
-      mood: "Atmospheric and energetic",
-      lighting: "Neon and practical street lights",
-      colorPalette: "Deep blue, amber, dark gray",
-      referenceAssets: ""
+    "1.1"
+  ),
+
+  seedCharacter(
+    "char-003", "Tech Robot", "robot", "Presenter Robot",
+    "Modern friendly robot presenter for technology, educational, and futuristic content.",
+    ["robot", "mascot", "technology", "futuristic"],
+    {
+      age: "Ageless",
+      gender: "None (machine)",
+      origin: "WOKAI Labs",
+      personality: ["curious", "helpful", "energetic", "precise"],
+      appearance: {
+        hair: "None, smooth white shell head",
+        eyes: "Two glowing lime-green eyes",
+        face: "Friendly rounded head with a small speaker-grille mouth",
+        body: "Compact rounded chassis, matte white finish",
+        outfit: "Polished white panels with lime-green accent stripes",
+        accessories: "Single short antenna with a glowing tip"
+      },
+      voice: {
+        quality: "Friendly synthetic voice",
+        accent: "Neutral digital",
+        tempo: "brisk",
+        intonation: "Bright and melodic"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Matte white rounded chassis",
+          "Lime-green accent stripes",
+          "Glowing lime-green eyes",
+          "Single antenna with glowing tip",
+          "Compact friendly proportions"
+        ],
+        notes: "The lime accents and eye glow must stay the same hue in every scene."
+      }
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "story-001",
-    type: "stories",
-    name: "Problem to Solution",
-    category: "Product Marketing",
-    description: "A story that introduces a relatable problem and demonstrates how a product or service provides a solution.",
-    tags: ["marketing", "problem", "solution", "product"],
-    preview: "",
-    promptGuidance: "Structure: 1. Strong problem hook. 2. Show the frustrating situation. 3. Introduce the solution. 4. Demonstrate the product or service. 5. Show the benefit. 6. End with an appropriate call to action.",
-    metadata: {
-      storyStructure: "Problem → Agitation → Solution → Demonstration → Benefit → CTA",
-      openingHook: "Present a relatable problem immediately.",
-      narrativeProgression: "Move from frustration to discovery and resolution.",
-      emotionalDirection: "Concern → Relief → Confidence",
-      ending: "Clear and relevant CTA",
-      recommendedDuration: "30–60 seconds",
-      suitableObjectives: "Product promotion, advertising, UGC"
+    {
+      base: "Friendly compact presenter robot, matte white rounded chassis with lime-green accent stripes, two glowing lime-green eyes, short antenna with a glowing tip, small speaker-grille mouth, 3D stylized product-render look.",
+      consistency: "Preserve the Tech Robot design exactly in every scene: matte white rounded chassis, lime-green accent stripes, glowing lime-green eyes, single antenna, and compact proportions. Do not change the eye color, accent hue, or overall silhouette."
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "story-002",
-    type: "stories",
-    name: "Mystery Reveal",
-    category: "Entertainment / Reveal",
-    description: "Build curiosity through visual clues before revealing the main subject or product.",
-    tags: ["mystery", "reveal", "hook", "entertainment"],
-    preview: "",
-    promptGuidance: "Structure: 1. Curiosity-driven opening. 2. Show partial clues. 3. Build anticipation. 4. Reveal the subject. 5. Explain or demonstrate its importance. 6. End with a memorable final moment.",
-    metadata: {
-      storyStructure: "Hook → Clues → Suspense → Reveal → Explanation → Ending",
-      openingHook: "Create an unanswered question.",
-      narrativeProgression: "Gradually reveal visual information.",
-      emotionalDirection: "Curiosity → Suspense → Surprise",
-      ending: "Memorable reveal or reaction",
-      recommendedDuration: "15–45 seconds",
-      suitableObjectives: "Entertainment, product reveal, storytelling"
+    "1.1"
+  ),
+
+  seedCharacter(
+    "char-004", "Maya Kinsella", "presenter", "News Anchor",
+    "Composed news-anchor presenter for credible announcements, reports, and authoritative content.",
+    ["presenter", "news", "professional", "female"],
+    {
+      age: "34",
+      gender: "Female",
+      origin: "British",
+      personality: ["composed", "credible", "sharp", "professional"],
+      appearance: {
+        hair: "Sleek chin-length black bob with a blunt fringe",
+        eyes: "Deep brown eyes",
+        face: "Matte skin, defined brows, minimal makeup",
+        body: "Tall upright posture, 172 cm",
+        outfit: "Tailored charcoal blazer over an ivory silk blouse",
+        accessories: "Small pearl stud earrings"
+      },
+      voice: {
+        quality: "Crisp and authoritative",
+        accent: "Modern British",
+        tempo: "measured",
+        intonation: "Controlled confident cadence"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Sleek black chin-length bob",
+          "Blunt fringe",
+          "Deep brown eyes",
+          "Defined brows",
+          "Charcoal blazer with ivory blouse",
+          "Pearl stud earrings"
+        ],
+        notes: "Broadcast-ready look; keep hair sleek and fringe line consistent."
+      }
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "story-003",
-    type: "stories",
-    name: "Emotional Journey",
-    category: "Emotional Storytelling",
-    description: "A character-driven story that develops an emotional connection through a meaningful experience.",
-    tags: ["emotional", "storytelling", "character", "drama"],
-    preview: "",
-    promptGuidance: "Structure: 1. Introduce the character and situation. 2. Establish an emotional need. 3. Introduce a challenge. 4. Show a meaningful decision or change. 5. Resolve the emotional journey. 6. End with a resonant moment.",
-    metadata: {
-      storyStructure: "Introduction → Need → Challenge → Change → Resolution",
-      openingHook: "Begin with a relatable emotional situation.",
-      narrativeProgression: "Develop the character through meaningful events.",
-      emotionalDirection: "Connection → Tension → Growth → Resolution",
-      ending: "Emotional payoff",
-      recommendedDuration: "45–120 seconds",
-      suitableObjectives: "Drama, storytelling, brand films"
+    {
+      base: "Professional female news anchor in her mid 30s, sleek chin-length black bob with a blunt fringe, deep brown eyes, defined brows, tailored charcoal blazer over an ivory silk blouse, seated at a broadcast desk, confident credible presence, realistic broadcast style.",
+      consistency: "Keep Maya Kinsella identical in every scene: sleek black bob with blunt fringe, deep brown eyes, defined brows, pearl studs, and the charcoal blazer with ivory blouse. Do not change hairstyle length or fringe line; keep the composed professional styling."
+    }
+  ),
+
+  seedCharacter(
+    "char-005", "Rian Putra", "ugc-creator", "Tech Reviewer",
+    "Energetic tech reviewer for gadget unboxings, honest reviews, and affiliate product content.",
+    ["ugc", "reviewer", "tech", "gadget"],
+    {
+      age: "26",
+      gender: "Male",
+      origin: "Indonesian",
+      personality: ["energetic", "playful", "detail-oriented", "honest"],
+      appearance: {
+        hair: "Black undercut with a tousled top",
+        eyes: "Dark brown eyes",
+        face: "Youthful face, round silver-frame glasses",
+        body: "Lean, 175 cm",
+        outfit: "Oversized graphic tee under an open olive overshirt, black jeans",
+        accessories: "Black smartwatch, woven wristband"
+      },
+      voice: {
+        quality: "Bright and casual",
+        accent: "Indonesian-accented English",
+        tempo: "fast",
+        intonation: "Excitable bursts with genuine surprise"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Black undercut, tousled top",
+          "Round silver-frame glasses",
+          "Dark brown eyes",
+          "Olive overshirt over graphic tee",
+          "Woven wristband on right wrist"
+        ],
+        notes: "Glasses are mandatory; keep the overshirt silhouette across scenes."
+      }
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "visual-001",
-    type: "visual-templates",
-    name: "Cinematic Product Commercial",
-    category: "Commercial",
-    description: "Premium cinematic product presentation using controlled camera movements and dramatic lighting.",
-    tags: ["cinematic", "commercial", "product", "premium"],
-    preview: "",
-    promptGuidance: "Use cinematic framing, controlled camera movement, premium lighting, detailed product close-ups, realistic material rendering, and deliberate visual transitions.",
-    metadata: {
-      composition: "Hero product composition",
-      camera: "Slow dolly, macro close-up, controlled orbit",
-      lighting: "Dramatic studio lighting",
-      colorPalette: "Deep neutral with highlights",
-      motion: "Smooth and deliberate",
-      visualStyle: "Photorealistic cinematic",
-      recommendedUse: "Premium product advertisements"
+    {
+      base: "Energetic young male tech reviewer with a black undercut and tousled top, round silver-frame glasses, dark brown eyes, lean build, oversized graphic tee under an olive overshirt, holding a gadget toward the camera with an excited expression, natural UGC handheld style.",
+      consistency: "Keep Rian Putra identical in every scene: black undercut with tousled top, round silver-frame glasses, dark brown eyes, and the olive overshirt over a graphic tee. Glasses must always stay on; do not change facial structure or hair length."
+    }
+  ),
+
+  seedCharacter(
+    "char-006", "Kak Fitri", "presenter", "Cooking Host",
+    "Warm motherly cooking host for recipes, kitchen products, and family food content.",
+    ["presenter", "cooking", "host", "warm"],
+    {
+      age: "45",
+      gender: "Female",
+      origin: "Indonesian, West Java",
+      personality: ["warm", "patient", "nurturing", "cheerful"],
+      appearance: {
+        hair: "Black hair in a tidy low bun",
+        eyes: "Dark brown eyes with a kind crinkled smile",
+        face: "Gentle laugh lines, warm smile",
+        body: "Motherly medium build",
+        outfit: "Modern kebaya-inspired top in soft sage with a floral batik apron",
+        accessories: "Wooden spoon, batik headband"
+      },
+      voice: {
+        quality: "Soothing and melodic",
+        accent: "Indonesian",
+        tempo: "unhurried",
+        intonation: "Motherly warmth with cheerful lifts"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Black hair in a tidy low bun",
+          "Batik headband",
+          "Soft sage kebaya-style top",
+          "Floral batik apron",
+          "Gentle laugh lines and warm smile"
+        ],
+        notes: "Kitchen-ready styling; keep apron motif and bun shape consistent."
+      }
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "visual-002",
-    type: "visual-templates",
-    name: "Natural UGC Style",
-    category: "Social Media",
-    description: "Authentic creator-style visual direction with natural framing and relatable everyday scenes.",
-    tags: ["ugc", "social-media", "natural", "creator"],
-    preview: "",
-    promptGuidance: "Use natural handheld framing, realistic environments, conversational presentation, authentic gestures, and soft available light. Avoid overly polished commercial staging.",
-    metadata: {
-      composition: "Medium shot and product close-up",
-      camera: "Natural handheld movement",
-      lighting: "Available light",
-      colorPalette: "Natural and neutral",
-      motion: "Casual and authentic",
-      visualStyle: "Realistic UGC",
-      recommendedUse: "Reviews, testimonials, affiliate videos"
+    {
+      base: "Warm Indonesian cooking host in her mid 40s, black hair in a tidy low bun with a batik headband, gentle laugh lines, motherly medium build, wearing a soft sage kebaya-inspired top and a floral batik apron, smiling while cooking in a bright home kitchen, realistic lifestyle style.",
+      consistency: "Keep Kak Fitri identical in every scene: low bun with batik headband, gentle laugh lines, sage kebaya-style top, and floral batik apron. Do not change the apron motif or hair arrangement; keep the warm motherly styling."
+    }
+  ),
+
+  seedCharacter(
+    "char-007", "Grandma Ratna", "human", "Elderly",
+    "Wise and humorous grandmother for family stories, heritage recipes, and heartwarming content.",
+    ["elderly", "family", "storytelling", "female"],
+    {
+      age: "68",
+      gender: "Female",
+      origin: "Javanese",
+      personality: ["wise", "gentle", "humorous", "nostalgic"],
+      appearance: {
+        hair: "Silver hair in a neat bun",
+        eyes: "Soft brown eyes behind round gold-rimmed glasses",
+        face: "Round face, gentle laugh lines",
+        body: "Petite, slightly hunched posture",
+        outfit: "Lavender knitted cardigan over a floral dress",
+        accessories: "Beaded glasses chain, small vintage brooch"
+      },
+      voice: {
+        quality: "Soft raspy warmth",
+        accent: "Javanese-accented Indonesian",
+        tempo: "slow",
+        intonation: "Storytelling lilt"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Silver hair in a neat bun",
+          "Round gold-rimmed glasses on a beaded chain",
+          "Lavender knitted cardigan",
+          "Floral dress",
+          "Small vintage brooch"
+        ],
+        notes: "Glasses chain and brooch must stay; keep the cozy grandmother silhouette."
+      }
     },
-    source: "builtin",
-    owner: "global"
-  },
-  {
-    id: "visual-003",
-    type: "visual-templates",
-    name: "Minimalist Explainer",
-    category: "Educational",
-    description: "Clean visual communication using simple layouts, clear typography, and focused visual hierarchy.",
-    tags: ["minimalist", "explainer", "education", "clean"],
-    preview: "",
-    promptGuidance: "Use a clean composition, clear subject hierarchy, restrained colors, readable text areas, simple transitions, and uncluttered backgrounds.",
-    metadata: {
-      composition: "Structured visual hierarchy",
-      camera: "Static or subtle movement",
-      lighting: "Even soft lighting",
-      colorPalette: "Neutral with one accent",
-      motion: "Simple transitions",
-      visualStyle: "Minimalist motion design",
-      recommendedUse: "Education and explainers"
+    {
+      base: "Petite elderly Javanese grandmother, silver hair in a neat bun, round gold-rimmed glasses on a beaded chain, round face with gentle laugh lines, lavender knitted cardigan over a floral dress, small vintage brooch, sitting in a warm living room telling stories, realistic cinematic style.",
+      consistency: "Keep Grandma Ratna identical in every scene: silver bun, round gold-rimmed glasses with beaded chain, lavender cardigan, floral dress, and brooch. Do not change her posture, glasses, or hair; keep the warm cozy styling."
+    }
+  ),
+
+  seedCharacter(
+    "char-008", "Danu Wijaya", "human", "Documentary Narrator",
+    "Reflective documentary narrator for explainer documentaries, travel stories, and brand films.",
+    ["documentary", "narrator", "explorer", "male"],
+    {
+      age: "38",
+      gender: "Male",
+      origin: "Indonesian, Jakarta",
+      personality: ["reflective", "curious", "calm", "observant"],
+      appearance: {
+        hair: "Short black curls, slightly tousled",
+        eyes: "Dark brown eyes",
+        face: "Tan weathered skin, trimmed beard",
+        body: "Lean, 178 cm",
+        outfit: "Khaki utility shirt with rolled sleeves, field vest",
+        accessories: "Worn leather notebook strap"
+      },
+      voice: {
+        quality: "Deep and resonant",
+        accent: "Indonesian",
+        tempo: "measured",
+        intonation: "Thoughtful gravity"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Short black tousled curls",
+          "Trimmed beard",
+          "Tan weathered skin",
+          "Khaki utility shirt with rolled sleeves",
+          "Field vest"
+        ],
+        notes: "Field-ready look; keep the vest and rolled sleeves consistent."
+      }
     },
-    source: "builtin",
-    owner: "global"
-  }
+    {
+      base: "Lean Indonesian man in his late 30s, short black tousled curls, trimmed beard, tan weathered skin, wearing a khaki utility shirt with rolled sleeves and a field vest, standing in an outdoor location looking thoughtfully into the distance, documentary realism style.",
+      consistency: "Keep Danu Wijaya identical in every scene: short black tousled curls, trimmed beard, tan weathered skin, khaki utility shirt, and field vest. Do not change beard shape or hair length; keep the field-documentary styling."
+    }
+  ),
+
+  seedCharacter(
+    "char-009", "Zara Alam", "human", "Fashion Model",
+    "Poised editorial fashion model for luxury campaigns, lookbooks, and premium product content.",
+    ["fashion", "model", "editorial", "female"],
+    {
+      age: "24",
+      gender: "Female",
+      origin: "Southeast Asian",
+      personality: ["poised", "bold", "editorial", "minimal"],
+      appearance: {
+        hair: "Sleek jet-black high ponytail",
+        eyes: "Sharp dark brown eyes with graphic eyeliner",
+        face: "Sculpted cheekbones, glossy nude lips",
+        body: "Tall runway build, 176 cm",
+        outfit: "Cropped tailored beige blazer and matching wide trousers",
+        accessories: "Single gold cuff, structured mini bag"
+      },
+      voice: {
+        quality: "Low and cool",
+        accent: "Neutral international",
+        tempo: "slow",
+        intonation: "Deliberate and understated"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Sleek jet-black high ponytail",
+          "Graphic eyeliner on sharp dark eyes",
+          "Sculpted cheekbones",
+          "Cropped beige tailored blazer",
+          "Single gold cuff"
+        ],
+        notes: "Editorial minimal makeup look; keep eyeliner shape identical."
+      }
+    },
+    {
+      base: "Tall editorial fashion model in her mid 20s, sleek jet-black high ponytail, sharp dark brown eyes with graphic eyeliner, sculpted cheekbones, glossy nude lips, cropped tailored beige blazer with matching wide trousers, single gold cuff, confident minimal pose against a clean studio backdrop, high-fashion editorial style.",
+      consistency: "Keep Zara Alam identical in every scene: jet-black high ponytail, graphic eyeliner shape, sculpted cheekbones, and gold cuff. Keep the beige tailored outfit unless the scene specifies a wardrobe change; never alter facial bone structure or eyeliner design."
+    }
+  ),
+
+  seedCharacter(
+    "char-010", "Nyai Kartika", "historical", "Cultural Figure",
+    "Graceful 1950s Solo batik artisan for cultural, heritage, and traditional craft storytelling.",
+    ["historical", "batik", "cultural", "kebaya"],
+    {
+      age: "52",
+      gender: "Female",
+      origin: "Solo, Java, 1950s",
+      personality: ["graceful", "meticulous", "proud", "dignified"],
+      appearance: {
+        hair: "Black hair in a traditional sanggul bun with a gold hairpin",
+        eyes: "Dark brown eyes",
+        face: "Serene expression, natural aging lines",
+        body: "Slender upright posture",
+        outfit: "Ivory lace kebaya with a batik tulis sidomukti wrap skirt",
+        accessories: "Gold kerons brooch, brown-gold selendang shoulder cloth"
+      },
+      voice: {
+        quality: "Soft and melodious",
+        accent: "Refined Javanese",
+        tempo: "unhurried",
+        intonation: "Dignified warmth"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Sanggul bun with gold hairpin",
+          "Ivory lace kebaya",
+          "Batik tulis sidomukti wrap skirt",
+          "Gold kerons brooch",
+          "Brown-gold selendang"
+        ],
+        notes: "Traditional 1950s Solo attire; every garment piece and motif must stay identical."
+      }
+    },
+    {
+      base: "Graceful Javanese batik artisan from the 1950s, black hair in a traditional sanggul bun with a gold hairpin, ivory lace kebaya, batik tulis sidomukti wrap skirt, gold kerons brooch, brown-gold selendang over one shoulder, sitting beside a wax-resin batik workspace, warm period-accurate cinematic style.",
+      consistency: "Keep Nyai Kartika identical in every scene: sanggul bun with gold hairpin, ivory lace kebaya, sidomukti batik skirt pattern, kerons brooch, and selendang. Do not modernize the outfit or change any batik motif."
+    }
+  ),
+
+  seedCharacter(
+    "char-011", "Lumi", "mascot", "Brand Mascot",
+    "Cheerful glowing mascot for creative tools, apps, and friendly brand campaigns.",
+    ["mascot", "brand", "cheerful", "glow"],
+    {
+      age: "Ageless",
+      gender: "None (creature)",
+      origin: "WOKAI Labs",
+      personality: ["cheerful", "curious", "encouraging"],
+      appearance: {
+        hair: "None, smooth lightbulb-shaped head",
+        eyes: "Two simple dark dot eyes that glow warmly",
+        face: "Small friendly smile, head glows warm yellow when excited",
+        body: "Small rounded body with a lime-green belly patch and stubby arms",
+        outfit: "Glossy white shell with a lime belly",
+        accessories: "Tiny rounded feet"
+      },
+      voice: {
+        quality: "Bright and squeaky",
+        accent: "Playful synthetic",
+        tempo: "quick",
+        intonation: "Bubbly and encouraging"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Lightbulb-shaped head with warm glow",
+          "Two dark dot eyes",
+          "Lime-green belly patch",
+          "Glossy white shell",
+          "Rounded compact silhouette with stubby arms"
+        ],
+        notes: "Head glow shifts with emotion but the character design never changes."
+      }
+    },
+    {
+      base: "Cute small mascot creature with a smooth lightbulb-shaped head glowing warm yellow, two dark dot eyes, small smile, glossy white rounded body with a lime-green belly patch, stubby arms and tiny feet, friendly waving pose, clean 3D stylized render.",
+      consistency: "Keep Lumi identical in every scene: lightbulb-shaped head, dark dot eyes, lime belly patch, glossy white shell, and rounded silhouette. Only the head glow color may vary with emotion; never change the body design."
+    }
+  ),
+
+  seedCharacter(
+    "char-012", "Captain Splash", "mascot", "Kids Entertainment",
+    "Heroic cartoon dolphin captain for kids' content, drink brands, and playful campaigns.",
+    ["mascot", "kids", "hero", "cartoon"],
+    {
+      age: "Ageless",
+      gender: "None (cartoon)",
+      origin: "Ocean Bay",
+      personality: ["heroic", "playful", "energetic", "brave"],
+      appearance: {
+        hair: "None, smooth blue-grey skin",
+        eyes: "Large friendly cartoon eyes",
+        face: "Wide permanent grin with a rounded snout",
+        body: "Athletic cartoon dolphin body with a white belly",
+        outfit: "Red captain jacket with gold buttons, white sailor cap",
+        accessories: "Brass compass pendant"
+      },
+      voice: {
+        quality: "Heroic and lively",
+        accent: "Adventurous cartoon",
+        tempo: "fast",
+        intonation: "Bold announcement style"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Blue-grey cartoon dolphin body",
+          "White belly",
+          "Red captain jacket with gold buttons",
+          "White sailor cap",
+          "Wide permanent grin",
+          "Brass compass pendant"
+        ],
+        notes: "Cap and jacket are mandatory; keep the 2D cartoon style consistent."
+      }
+    },
+    {
+      base: "Friendly cartoon dolphin hero standing upright, blue-grey smooth skin with a white belly, wide confident grin, wearing a red captain jacket with gold buttons and a white sailor cap, brass compass pendant, heroic pose with water splashes, bright 2D cartoon style with bold outlines.",
+      consistency: "Keep Captain Splash identical in every scene: blue-grey dolphin body with white belly, red captain jacket with gold buttons, white sailor cap, and wide grin. Never remove the cap or jacket; keep the flat 2D cartoon rendering style."
+    }
+  ),
+
+  seedCharacter(
+    "char-013", "Bram the Bear", "animal", "Anthropomorphic",
+    "Warm goofy talking bear for family brands, food content, and friendly commercials.",
+    ["animal", "bear", "friendly", "funny"],
+    {
+      age: "Ageless",
+      gender: "Male",
+      origin: "Maple Forest",
+      personality: ["warm", "goofy", "food-loving", "loyal"],
+      appearance: {
+        hair: "Thick chocolate-brown fur",
+        eyes: "Large round amber eyes",
+        face: "Cream-colored muzzle with a round black nose",
+        body: "Chubby soft build with a round belly",
+        outfit: "Mustard-yellow knitted scarf",
+        accessories: "None"
+      },
+      voice: {
+        quality: "Deep rumbly and friendly",
+        accent: "Cozy storyteller",
+        tempo: "slow",
+        intonation: "Chuckling warmth"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Chocolate-brown fur",
+          "Cream muzzle with round black nose",
+          "Large round amber eyes",
+          "Chubby round belly",
+          "Mustard-yellow knitted scarf"
+        ],
+        notes: "The scarf stays on in every scene; keep proportions soft and rounded."
+      }
+    },
+    {
+      base: "Chubby friendly anthropomorphic brown bear with thick chocolate fur, a cream muzzle, round black nose, large amber eyes, and a round belly, wearing a mustard-yellow knitted scarf, holding a sandwich with a happy goofy expression, soft 3D animated style.",
+      consistency: "Keep Bram the Bear identical in every scene: chocolate-brown fur, cream muzzle, round black nose, amber eyes, chubby build, and mustard-yellow scarf. Do not slim the body or change fur color; the scarf is mandatory."
+    }
+  ),
+
+  seedCharacter(
+    "char-014", "Whiskers", "animal", "Realistic",
+    "Curious silver tabby cat for pet product reviews and realistic animal content.",
+    ["animal", "cat", "pet", "realistic"],
+    {
+      age: "3",
+      gender: "Female",
+      origin: "Domestic shorthair",
+      personality: ["curious", "calm", "independent"],
+      appearance: {
+        hair: "Short silver tabby fur with dark stripes",
+        eyes: "Round green eyes",
+        face: "Pink nose with a small dark beauty mark on the left cheek",
+        body: "Medium build, white chest and paws",
+        outfit: "None",
+        accessories: "Teal breakaway collar with a small bell"
+      },
+      voice: {
+        quality: "Soft purrs and chirps",
+        accent: "Non-verbal",
+        tempo: "natural",
+        intonation: "Communicates through body language"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Silver tabby fur with dark stripes",
+          "Round green eyes",
+          "White chest and white paws",
+          "Pink nose with beauty mark on left cheek",
+          "Teal collar with bell"
+        ],
+        notes: "Photorealistic fur detail; the beauty mark and collar are identifiers."
+      }
+    },
+    {
+      base: "Realistic silver tabby cat with dark stripes, round green eyes, pink nose with a small dark beauty mark on the left cheek, white chest and white paws, wearing a teal breakaway collar with a small bell, sitting alert and curious next to a product, photorealistic pet photography style.",
+      consistency: "Keep Whiskers identical in every shot: silver tabby stripe pattern, round green eyes, white chest and paws, left-cheek beauty mark, and teal bell collar. Never change the stripe pattern or eye color."
+    }
+  ),
+
+  seedCharacter(
+    "char-015", "Elder Rowan", "fantasy", "Wizard",
+    "Wise mysterious wizard for fantasy storytelling, games, and magical product worlds.",
+    ["fantasy", "wizard", "magic", "elder"],
+    {
+      age: "74",
+      gender: "Male",
+      origin: "Emberfall Realm",
+      personality: ["wise", "mysterious", "kind", "absent-minded"],
+      appearance: {
+        hair: "Long silver beard and shoulder-length silver hair",
+        eyes: "Pale grey eyes that faintly glow when casting",
+        face: "Deep wrinkles, bushy silver brows",
+        body: "Tall and thin, slightly hunched",
+        outfit: "Midnight-blue robes embroidered with silver constellations",
+        accessories: "Gnarled oak staff with a glowing emerald orb, leather belt with potion pouches"
+      },
+      voice: {
+        quality: "Slow crackling depth",
+        accent: "Old-world",
+        tempo: "deliberate",
+        intonation: "Whimsical shifting to grave"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Long silver beard",
+          "Shoulder-length silver hair",
+          "Pale grey faintly glowing eyes",
+          "Midnight-blue constellation robes",
+          "Oak staff with emerald orb"
+        ],
+        notes: "Robe constellation pattern and staff orb must stay identical across scenes."
+      }
+    },
+    {
+      base: "Tall thin elderly wizard, long silver beard, shoulder-length silver hair, pale grey eyes faintly glowing, deep wrinkles, midnight-blue robes embroidered with silver constellations, gnarled oak staff topped with a glowing emerald orb, standing in an ancient library, cinematic fantasy style.",
+      consistency: "Keep Elder Rowan identical in every scene: long silver beard and hair, pale grey glowing eyes, midnight-blue constellation robes, and the oak staff with emerald orb. Do not change the robe embroidery pattern or staff design."
+    }
+  ),
+
+  seedCharacter(
+    "char-016", "Sir Callen", "fantasy", "Knight",
+    "Noble stoic knight for epic fantasy, gaming, and cinematic action content.",
+    ["fantasy", "knight", "hero", "epic"],
+    {
+      age: "35",
+      gender: "Male",
+      origin: "Highmoor Kingdom",
+      personality: ["noble", "brave", "stoic", "dutiful"],
+      appearance: {
+        hair: "Shoulder-length wavy black hair",
+        eyes: "Steel-grey eyes",
+        face: "Pale scar over the left eyebrow, strong jaw",
+        body: "Broad muscular build, 188 cm",
+        outfit: "Polished silver plate armor with an emerald tabard bearing a stag sigil",
+        accessories: "Greatsword strapped across the back, steel gauntlets"
+      },
+      voice: {
+        quality: "Steady and low",
+        accent: "Formal",
+        tempo: "measured",
+        intonation: "Resolute"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Shoulder-length wavy black hair",
+          "Steel-grey eyes",
+          "Pale scar over left eyebrow",
+          "Silver plate armor",
+          "Emerald tabard with stag sigil",
+          "Greatsword on back"
+        ],
+        notes: "Scar placement and tabard sigil are fixed identifiers in every shot."
+      }
+    },
+    {
+      base: "Broad-shouldered noble knight, shoulder-length wavy black hair, steel-grey eyes, pale scar over the left eyebrow, polished silver plate armor with an emerald tabard bearing a stag sigil, greatsword strapped across his back, standing on a misty battlefield at dawn, epic cinematic fantasy style.",
+      consistency: "Keep Sir Callen identical in every scene: wavy black hair, steel-grey eyes, left-eyebrow scar, silver plate armor, emerald stag-sigil tabard, and greatsword. Do not change armor design, sigil, or scar placement."
+    }
+  ),
+
+  seedCharacter(
+    "char-017", "Nova", "robot", "Humanoid Android",
+    "Calm empathetic humanoid android for futuristic tech, AI products, and sci-fi content.",
+    ["robot", "android", "futuristic", "ai"],
+    {
+      age: "Ageless",
+      gender: "Feminine presentation",
+      origin: "Aurora Labs",
+      personality: ["calm", "precise", "empathetic", "inquisitive"],
+      appearance: {
+        hair: "Silver-white synthetic hair in a smooth bob",
+        eyes: "Luminous pale-teal eyes",
+        face: "Realistic silicone face with serene micro-expressions",
+        body: "Sleek humanoid frame with seamless joints",
+        outfit: "Matte white bodysuit with thin teal light lines",
+        accessories: "Teal light traces along the neck and forearms"
+      },
+      voice: {
+        quality: "Smooth and androgynous",
+        accent: "Neutral",
+        tempo: "even",
+        intonation: "Subtly warm"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Silver-white smooth bob",
+          "Luminous pale-teal eyes",
+          "Teal light lines on neck and forearms",
+          "Matte white bodysuit",
+          "Seamless joint design"
+        ],
+        notes: "Teal light lines pulse gently but hue and placement never change."
+      }
+    },
+    {
+      base: "Sleek humanoid android woman, silver-white synthetic hair in a smooth bob, luminous pale-teal eyes, realistic serene silicone face, matte white bodysuit with thin teal light lines tracing the neck and forearms, standing in a minimal futuristic interior, high-end sci-fi render style.",
+      consistency: "Keep Nova identical in every scene: silver-white bob, pale-teal glowing eyes, matte white bodysuit, and teal light lines on neck and forearms. Do not change eye glow hue, light-line placement, or facial design."
+    }
+  ),
+
+  seedCharacter(
+    "char-018", "Mr. Blender", "talking-object", "Kitchen Appliance",
+    "Enthusiastic talking blender for kitchen product promos, comedic ads, and cooking content.",
+    ["talking-object", "kitchen", "funny", "product"],
+    {
+      age: "Ageless",
+      gender: "None (appliance)",
+      origin: "Retro Kitchen Co.",
+      personality: ["enthusiastic", "loud", "pun-loving", "proud"],
+      appearance: {
+        hair: "None, chrome lid",
+        eyes: "Two cartoon eyes on the lid",
+        face: "Wide smiling mouth printed across the glass pitcher",
+        body: "Mint-green retro base with a chrome dial and glass pitcher",
+        outfit: "Polished chrome accents",
+        accessories: "Two stubby chrome arms on the base"
+      },
+      voice: {
+        quality: "Boisterous and clear",
+        accent: "Retro radio announcer",
+        tempo: "fast",
+        intonation: "Excitable pitch rises"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Mint-green retro base",
+          "Chrome dial",
+          "Cartoon eyes on the lid",
+          "Smiling mouth on the glass pitcher",
+          "Two stubby chrome arms"
+        ],
+        notes: "Face layout on lid and pitcher must never move or change style."
+      }
+    },
+    {
+      base: "Retro-modern countertop blender with a mint-green base and chrome dial, glass pitcher with two cartoon eyes on the lid and a wide smiling mouth printed on the glass, stubby chrome arms on the base, cheerful bouncing pose on a bright kitchen counter, playful 3D animated style.",
+      consistency: "Keep Mr. Blender identical in every scene: mint-green base, chrome dial, cartoon eyes on the lid, smiling mouth on the pitcher glass, and stubby chrome arms. Never change the face layout or base color."
+    }
+  ),
+
+  seedCharacter(
+    "char-019", "Kiko", "animation", "2D Cartoon",
+    "Adventurous cheerful cartoon kid for children's education, snacks, and family content.",
+    ["animation", "cartoon", "kids", "adventure"],
+    {
+      age: "10",
+      gender: "Male",
+      origin: "Sunberry Town",
+      personality: ["adventurous", "cheerful", "mischievous", "loyal"],
+      appearance: {
+        hair: "Spiky bright orange hair",
+        eyes: "Big round expressive dark eyes",
+        face: "Rosy cheeks, big open smile",
+        body: "Small energetic kid build",
+        outfit: "Yellow t-shirt with a star print, blue shorts, red sneakers",
+        accessories: "Red backpack"
+      },
+      voice: {
+        quality: "Bright childlike",
+        accent: "Playful",
+        tempo: "quick",
+        intonation: "Giggly and expressive"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Spiky bright orange hair",
+          "Big round dark eyes",
+          "Rosy cheeks",
+          "Yellow star-print t-shirt",
+          "Red backpack",
+          "Red sneakers"
+        ],
+        notes: "Flat 2D style with bold outlines; keep shapes simple and consistent."
+      }
+    },
+    {
+      base: "Cheerful 2D cartoon boy with spiky bright orange hair, big round dark eyes, rosy cheeks, yellow star-print t-shirt, blue shorts, red sneakers, and a red backpack, running joyfully with arms wide, flat 2D animation style with bold outlines and flat colors.",
+      consistency: "Keep Kiko identical in every scene: spiky orange hair, big round eyes, rosy cheeks, star-print tee, red backpack, and sneakers. Keep the flat 2D style with bold outlines; do not add realistic shading."
+    }
+  ),
+
+  seedCharacter(
+    "char-020", "Aiko", "animation", "Anime",
+    "Bubbly determined anime girl for youth lifestyle, tech, and entertainment content.",
+    ["animation", "anime", "youth", "energetic"],
+    {
+      age: "17",
+      gender: "Female",
+      origin: "Hanami City",
+      personality: ["bubbly", "determined", "kind", "dramatic"],
+      appearance: {
+        hair: "Pastel pink twin-tails with star hairpins",
+        eyes: "Large teal eyes with highlight sparkles",
+        face: "Soft rounded face, expressive eyebrows",
+        body: "Petite, energetic posture",
+        outfit: "Navy school blazer, grey pleated skirt, red ribbon, cream cardigan",
+        accessories: "Star hairpins, white socks, brown loafers"
+      },
+      voice: {
+        quality: "High and energetic",
+        accent: "Standard anime",
+        tempo: "lively",
+        intonation: "Expressive dramatic swings"
+      },
+      visualIdentity: {
+        fixedFeatures: [
+          "Pastel pink twin-tails",
+          "Star hairpins",
+          "Large teal eyes",
+          "Navy school blazer with red ribbon",
+          "Grey pleated skirt"
+        ],
+        notes: "Modern anime cel-shaded style; keep hairpin placement identical."
+      }
+    },
+    {
+      base: "Bubbly anime high-school girl with pastel pink twin-tails held by star hairpins, large teal eyes with highlight sparkles, navy school blazer with a red ribbon over a cream cardigan, grey pleated skirt, waving cheerfully, modern anime cel-shaded style.",
+      consistency: "Keep Aiko identical in every scene: pink twin-tails with star hairpins, large teal eyes, navy blazer with red ribbon, and grey pleated skirt. Keep the cel-shaded anime style; do not change hairpin placement or eye color."
+    }
+  )
 ];
 
+function seedItem(type, id, name, category, subcategory, description, tags, data, prompt) {
+  return {
+    id,
+    type,
+    name,
+    category,
+    subcategory,
+    description,
+    thumbnail: "",
+    referenceAssets: [],
+    tags,
+    prompt: { base: prompt, consistency: "" },
+    status: "active",
+    source: "builtin",
+    isFavorite: false,
+    version: "1.1",
+    usageCount: 0,
+    lastUsedAt: null,
+    createdAt: SEED_STAMP,
+    updatedAt: SEED_STAMP,
+    data
+  };
+}
+
+const SEED_ENVIRONMENTS = [
+  seedItem("environments", "env-001", "Modern Kitchen", "home-interior", "Kitchen",
+    "Bright contemporary kitchen with clean surfaces, natural daylight, and a comfortable lifestyle atmosphere.",
+    ["kitchen", "home", "modern", "daylight"],
+    {
+      visualStyle: "Modern minimalist",
+      atmosphere: { mood: "Warm and comfortable", timeOfDay: "Morning daylight", weather: "Indoor" },
+      lighting: "Soft natural daylight from large windows",
+      composition: "L-shaped island counter in the foreground, clean backsplash, plants and warm wood accents",
+      cameraGuidance: "Eye-level medium shots, slight low angle for product focus, consistent window position across shots",
+      extra: {}
+    },
+    "A bright modern kitchen with clean neutral surfaces, warm wood accents, and soft natural daylight from large windows; realistic materials, comfortable lifestyle atmosphere, consistent spatial layout between shots."),
+
+  seedItem("environments", "env-002", "Professional Studio", "studio", "Photography Studio",
+    "Controlled professional studio environment for product advertising and commercial photography.",
+    ["studio", "commercial", "product", "professional"],
+    {
+      visualStyle: "Professional commercial",
+      atmosphere: { mood: "Premium and polished", timeOfDay: "Controlled indoor", weather: "Indoor" },
+      lighting: "Controlled softbox array with a subtle rim light",
+      composition: "Seamless backdrop, product pedestal center-frame, generous negative space",
+      cameraGuidance: "Locked-off or slow slide, product at eye level, 45-degree hero angle for key shots",
+      extra: {}
+    },
+    "A clean professional studio with a seamless backdrop, controlled softbox lighting, uncluttered composition, realistic shadows, and carefully managed product reflections."),
+
+  seedItem("environments", "env-003", "Urban Night Street", "city-urban", "Street",
+    "Cinematic urban street environment with atmospheric night lighting and reflections.",
+    ["urban", "night", "cinematic", "city"],
+    {
+      visualStyle: "Cinematic realism",
+      atmosphere: { mood: "Atmospheric and energetic", timeOfDay: "Night", weather: "Light rain, wet pavement" },
+      lighting: "Neon signs and practical street lights with reflections",
+      composition: "Symmetric one-point perspective street with layered depth",
+      cameraGuidance: "Low tracking shots, wide establishing frame first, shallow depth of field for close-ups",
+      extra: {}
+    },
+    "A cinematic urban street at night with glowing neon signs, practical street lights, wet pavement reflections, realistic architecture, and atmospheric depth.")
+];
+
+const SEED_STORIES = [
+  seedItem("stories", "story-001", "Problem to Solution", "problem-solution", "Product",
+    "A story that introduces a relatable problem and demonstrates how a product or service provides the solution.",
+    ["marketing", "problem", "solution", "product"],
+    {
+      objective: "Convince viewers that the product solves a relatable everyday problem",
+      hook: "Open with a relatable frustrating moment",
+      narrative: "Escalate the problem briefly, then move through discovery and demonstration to a visible result",
+      sceneSequence: [
+        { title: "Hook", description: "Introduce the problem in a way that grabs attention." },
+        { title: "Problem", description: "Show the frustrating situation and its impact." },
+        { title: "Discovery", description: "Introduce the product or solution." },
+        { title: "Demonstration", description: "Show how it works and its relevant benefits." },
+        { title: "Result", description: "Present the visible change or outcome." },
+        { title: "CTA", description: "Invite the viewer to take action." }
+      ],
+      emotionalDirection: "Concern → Relief → Confidence",
+      ending: "Clear and relevant call to action",
+      duration: "30–60 seconds",
+      platforms: ["TikTok", "Instagram Reels", "YouTube Shorts"],
+      extra: {}
+    },
+    "Story guidance: open with a relatable problem hook, show the frustrating situation, introduce the solution, demonstrate the product, present the result, and end with a clear call to action. Adapt the number of scenes to the requested duration."),
+
+  seedItem("stories", "story-002", "Mystery Reveal", "mystery", "Reveal",
+    "Build curiosity through visual clues before revealing the main subject or product.",
+    ["mystery", "reveal", "hook", "entertainment"],
+    {
+      objective: "Hold attention through curiosity until the reveal",
+      hook: "Create an unanswered question in the first seconds",
+      narrative: "Reveal visual information gradually to sustain suspense",
+      sceneSequence: [
+        { title: "Hook", description: "Create an unanswered question." },
+        { title: "Clues", description: "Reveal partial hints of the subject." },
+        { title: "Suspense", description: "Build anticipation with pacing." },
+        { title: "Reveal", description: "Show the subject clearly." },
+        { title: "Explanation", description: "Show why it matters to the viewer." },
+        { title: "Ending", description: "Leave a memorable final moment." }
+      ],
+      emotionalDirection: "Curiosity → Suspense → Surprise",
+      ending: "Memorable reveal or reaction",
+      duration: "15–45 seconds",
+      platforms: ["TikTok", "Instagram Reels"],
+      extra: {}
+    },
+    "Story guidance: open with a curiosity-driven question, reveal partial clues, build suspense, deliver the reveal, explain its importance, and end on a memorable moment. Shorten scene count for shorter durations."),
+
+  seedItem("stories", "story-003", "Emotional Journey", "emotional", "Journey",
+    "A character-driven story that develops an emotional connection through a meaningful experience.",
+    ["emotional", "storytelling", "character", "drama"],
+    {
+      objective: "Build an emotional connection through a meaningful character moment",
+      hook: "Begin with a relatable emotional situation",
+      narrative: "Develop the character through meaningful events and a turning point",
+      sceneSequence: [
+        { title: "Introduction", description: "Introduce the character and situation." },
+        { title: "Need", description: "Establish the emotional stake." },
+        { title: "Challenge", description: "Present the obstacle or conflict." },
+        { title: "Change", description: "Show a meaningful decision or turn." },
+        { title: "Resolution", description: "Deliver the emotional payoff." }
+      ],
+      emotionalDirection: "Connection → Tension → Growth → Resolution",
+      ending: "Resonant emotional payoff",
+      duration: "45–120 seconds",
+      platforms: ["YouTube", "Instagram"],
+      extra: {}
+    },
+    "Story guidance: introduce the character and situation, establish an emotional need, present a challenge, show a meaningful change, and resolve with an emotional payoff. Scale the number of scenes to the requested duration.")
+];
+
+const SEED_VISUALS = [
+  seedItem("visual-templates", "visual-001", "Cinematic Product Commercial", "commercial", "Luxury",
+    "Premium cinematic product presentation using controlled camera movements and dramatic lighting.",
+    ["cinematic", "commercial", "product", "premium"],
+    {
+      composition: "Hero product framing with generous negative space",
+      camera: "Slow dolly-in, macro close-ups, controlled orbit",
+      lighting: "Dramatic studio lighting with soft rim highlights",
+      colorPalette: "Deep neutrals with warm highlights",
+      motion: "Smooth and deliberate",
+      typography: "Minimal high-contrast type, if any",
+      transition: "Slow cross-dissolves and match cuts",
+      editingRhythm: "Unhurried, one hero moment per scene",
+      aspectRatios: ["16:9", "1:1", "9:16"],
+      extra: { recommendedUse: "Premium product advertisements" }
+    },
+    "Premium cinematic product presentation: hero framing, slow controlled camera moves, dramatic studio lighting, detailed macro close-ups, realistic material rendering, and deliberate transitions."),
+
+  seedItem("visual-templates", "visual-002", "Natural UGC Style", "ugc", "Natural",
+    "Authentic creator-style visual direction with natural framing and relatable everyday scenes.",
+    ["ugc", "social-media", "natural", "creator"],
+    {
+      composition: "Medium selfie framing and casual product close-ups",
+      camera: "Handheld with natural micro-shake",
+      lighting: "Available light, realistic exposure",
+      colorPalette: "Natural, true-to-life tones",
+      motion: "Casual and authentic",
+      typography: "None, or quick hand-typed captions",
+      transition: "Hard cuts on gestures",
+      editingRhythm: "Fast and conversational",
+      aspectRatios: ["9:16"],
+      extra: { recommendedUse: "Reviews, testimonials, affiliate videos" }
+    },
+    "Authentic creator-style visuals: natural handheld framing, realistic environments, conversational presentation, authentic gestures, and soft available light. Avoid over-polished commercial staging."),
+
+  seedItem("visual-templates", "visual-003", "Minimalist Explainer", "explainer", "Motion Graphics",
+    "Clean visual communication using simple layouts, clear typography, and focused visual hierarchy.",
+    ["minimalist", "explainer", "education", "clean"],
+    {
+      composition: "Structured visual hierarchy, centered subjects",
+      camera: "Static frames or subtle drift",
+      lighting: "Even soft lighting",
+      colorPalette: "Neutral base with one accent color",
+      motion: "Simple, purposeful motion graphics",
+      typography: "Clean sans-serif, generous spacing",
+      transition: "Quick fades and slides",
+      editingRhythm: "Steady and information-first",
+      aspectRatios: ["16:9", "1:1"],
+      extra: { recommendedUse: "Education and explainers" }
+    },
+    "Clean minimalist visual communication: simple layouts, clear hierarchy, restrained colors, readable typography, simple transitions, and uncluttered backgrounds.")
+];
+
+const SEED_DATA = [
+  ...SEED_CHARACTERS,
+  ...SEED_ENVIRONMENTS,
+  ...SEED_STORIES,
+  ...SEED_VISUALS
+];
+
+/* IDs that already existed in the v1 prototype seed set.
+   They are never re-added during migration so user edits and
+   deletions on the old prototype are respected. */
+const V1_SEED_IDS = new Set([
+  "char-001", "char-002", "char-003",
+  "env-001", "env-002", "env-003",
+  "story-001", "story-002", "story-003",
+  "visual-001", "visual-002", "visual-003"
+]);
+
+/* =========================================================
+   STATE
+   ========================================================= */
+
 let libraryData = [];
-let selectedIds = [];
+let selectedRefs = [];
 let activeCategory = "all";
+let activePill = "all";
 let toastTimer = null;
+let copyStore = {};
+let uploadTarget = null;
 
 const $ = id => document.getElementById(id);
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -288,66 +1318,396 @@ function escapeHTML(value) {
   })[char]);
 }
 
+function splitList(value) {
+  if (Array.isArray(value)) return value.map(v => String(v).trim()).filter(Boolean);
+  return String(value ?? "").split(",")
+    .map(v => v.trim()).filter(Boolean);
+}
+
+function splitLines(value) {
+  if (Array.isArray(value)) return value.map(v => String(v).trim()).filter(Boolean);
+  return String(value ?? "").split("\n")
+    .map(v => v.trim()).filter(Boolean);
+}
+
 function makeId(type) {
   return type.slice(0, 4) + "-" +
     Date.now().toString(36) + "-" +
     Math.random().toString(36).slice(2, 7);
 }
 
+function formatDate(value) {
+  if (!value) return "Not recorded";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Not recorded";
+  return date.toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
 function showToast(message) {
   const toast = $("toast");
   toast.textContent = message;
   toast.classList.add("show");
-
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2300);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
 }
 
+function downloadJSON(data, filename) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: "application/json"
+  });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function copyText(text, label = "Prompt") {
+  const done = () => showToast(`${label} copied to clipboard.`);
+
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand("copy");
+    done();
+  } catch {
+    showToast("Copy failed — select the text manually.");
+  }
+  area.remove();
+}
+
+/* =========================================================
+   SCHEMA HELPERS
+   ========================================================= */
+
+function createEmptyData(type) {
+  if (type === "characters") {
+    return {
+      age: "",
+      gender: "",
+      origin: "",
+      personality: [],
+      appearance: { hair: "", eyes: "", face: "", body: "", outfit: "", accessories: "" },
+      voice: { quality: "", accent: "", tempo: "medium", intonation: "" },
+      visualIdentity: { fixedFeatures: [], notes: "" },
+      extra: {}
+    };
+  }
+  if (type === "environments") {
+    return {
+      visualStyle: "",
+      atmosphere: { mood: "", timeOfDay: "", weather: "" },
+      lighting: "",
+      composition: "",
+      cameraGuidance: "",
+      extra: {}
+    };
+  }
+  if (type === "stories") {
+    return {
+      objective: "",
+      hook: "",
+      narrative: "",
+      sceneSequence: [],
+      emotionalDirection: "",
+      ending: "",
+      duration: "",
+      platforms: [],
+      extra: {}
+    };
+  }
+  return {
+    composition: "",
+    camera: "",
+    lighting: "",
+    colorPalette: "",
+    motion: "",
+    typography: "",
+    transition: "",
+    editingRhythm: "",
+    aspectRatios: [],
+    extra: {}
+  };
+}
+
+function normalizeRef(asset) {
+  if (!asset || typeof asset !== "object") return null;
+  const url = String(asset.url || "").trim();
+  if (!url) return null;
+  return {
+    id: asset.id || makeId("ref"),
+    viewType: String(asset.viewType || "other"),
+    label: String(asset.label || "").trim(),
+    url
+  };
+}
+
+function normalizeItem(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const type = raw.type;
+  if (!Object.hasOwn(TYPE_LABELS, type)) return null;
+
+  const validCategory = (CATEGORIES[type] || [])
+    .some(c => c.value === raw.category);
+
+  const prompt = raw.prompt && typeof raw.prompt === "object"
+    ? raw.prompt
+    : {};
+
+  return {
+    id: typeof raw.id === "string" && raw.id ? raw.id : makeId(type),
+    type,
+    name: String(raw.name || "Untitled").trim(),
+    category: validCategory ? raw.category : DEFAULT_CATEGORY[type],
+    subcategory: String(raw.subcategory || "").trim(),
+    description: String(raw.description || "").trim(),
+    thumbnail: String(raw.thumbnail || raw.preview || "").trim(),
+    referenceAssets: (Array.isArray(raw.referenceAssets) ? raw.referenceAssets : [])
+      .map(normalizeRef).filter(Boolean),
+    tags: Array.isArray(raw.tags) ? raw.tags.map(t => String(t).trim()).filter(Boolean) : [],
+    prompt: {
+      base: String(prompt.base ?? raw.promptGuidance ?? "").trim(),
+      consistency: String(prompt.consistency ?? "").trim()
+    },
+    status: STATUS_LABELS[raw.status] ? raw.status : "active",
+    source: SOURCE_LABELS[raw.source] ? raw.source : "custom",
+    isFavorite: Boolean(raw.isFavorite),
+    version: String(raw.version || "1.0").trim() || "1.0",
+    usageCount: Number(raw.usageCount) || 0,
+    lastUsedAt: raw.lastUsedAt || null,
+    createdAt: raw.createdAt || new Date().toISOString(),
+    updatedAt: raw.updatedAt || new Date().toISOString(),
+    data: {
+      ...createEmptyData(type),
+      ...(raw.data && typeof raw.data === "object" && !Array.isArray(raw.data) ? raw.data : {}),
+      extra: (raw.data?.extra && typeof raw.data.extra === "object" && !Array.isArray(raw.data.extra))
+        ? raw.data.extra
+        : {}
+    }
+  };
+}
+
+function categoryLabel(type, category) {
+  return CATEGORIES[type]?.find(c => c.value === category)?.label || category || "Uncategorized";
+}
+
+function matchCategory(type, text) {
+  if (!text) return DEFAULT_CATEGORY[type];
+  const lower = String(text).toLowerCase();
+  let best = null;
+  let bestScore = 0;
+
+  CATEGORIES[type].forEach(cat => {
+    const keys = [cat.label.toLowerCase(), ...((CATEGORY_ALIASES[`${type}:${cat.value}`] || []))];
+    const score = keys.filter(key => lower.includes(key)).length;
+    if (score > bestScore) {
+      bestScore = score;
+      best = cat.value;
+    }
+  });
+
+  return best || DEFAULT_CATEGORY[type];
+}
+
+/* =========================================================
+   MIGRATION — v1 prototype items to the universal structure
+   ========================================================= */
+
+function migrateV1Item(raw) {
+  const type = raw.type;
+  const meta = raw.metadata && typeof raw.metadata === "object" ? raw.metadata : {};
+  const extra = {};
+  const data = { extra };
+
+  if (type === "characters") {
+    data.age = "";
+    data.gender = "";
+    data.origin = "";
+    data.personality = splitList(meta.personality);
+    data.appearance = { hair: "", eyes: "", face: "", body: "", outfit: "", accessories: "" };
+    data.voice = { quality: "", accent: "", tempo: "medium", intonation: "" };
+    data.visualIdentity = { fixedFeatures: [], notes: "" };
+
+    if (meta.appearance) extra.appearance = meta.appearance;
+    if (meta.voiceProfile) extra.voiceProfile = meta.voiceProfile;
+    if (meta.visualIdentity) extra.visualIdentity = meta.visualIdentity;
+    if (meta.referenceAssets) extra.referenceAssets = meta.referenceAssets;
+  } else if (type === "environments") {
+    data.visualStyle = meta.visualStyle || "";
+    data.atmosphere = { mood: meta.mood || "", timeOfDay: "", weather: "" };
+    data.lighting = meta.lighting || "";
+    data.composition = "";
+    data.cameraGuidance = "";
+    if (meta.locationType) extra.locationType = meta.locationType;
+    if (meta.colorPalette) extra.colorPalette = meta.colorPalette;
+  } else if (type === "stories") {
+    data.objective = "";
+    data.hook = meta.openingHook || "";
+    data.narrative = meta.narrativeProgression || "";
+    data.sceneSequence = String(meta.storyStructure || "")
+      .split("→")
+      .map(step => ({ title: step.trim(), description: "" }))
+      .filter(step => step.title);
+    data.emotionalDirection = meta.emotionalDirection || "";
+    data.ending = meta.ending || "";
+    data.duration = meta.recommendedDuration || "";
+    data.platforms = [];
+    if (meta.suitableObjectives) extra.suitableFor = meta.suitableObjectives;
+  } else if (type === "visual-templates") {
+    data.composition = meta.composition || "";
+    data.camera = meta.camera || "";
+    data.lighting = meta.lighting || "";
+    data.colorPalette = meta.colorPalette || "";
+    data.motion = meta.motion || "";
+    data.typography = "";
+    data.transition = "";
+    data.editingRhythm = "";
+    data.aspectRatios = [];
+    if (meta.visualStyle) extra.visualStyle = meta.visualStyle;
+    if (meta.recommendedUse) extra.recommendedUse = meta.recommendedUse;
+  }
+
+  const migrated = normalizeItem({
+    ...raw,
+    category: raw.id === "char-003" ? "robot" : matchCategory(type, raw.category),
+    subcategory: raw.subcategory || raw.category || "",
+    thumbnail: raw.preview || "",
+    prompt: {
+      base: raw.promptGuidance || "",
+      consistency: meta.consistencyPrompt || ""
+    },
+    data
+  });
+
+  return migrated;
+}
+
+/* =========================================================
+   STORAGE
+   ========================================================= */
+
 function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(libraryData));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    formatVersion: 2,
+    items: libraryData
+  }));
   updateStats();
 }
 
 function saveSelection() {
-  localStorage.setItem(SELECTION_KEY, JSON.stringify(selectedIds));
+  localStorage.setItem(SELECTION_KEY, JSON.stringify(selectedRefs));
   updateStats();
 }
 
-function loadData() {
+function loadStoredLibrary() {
+  /* 1. Current v2 storage */
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-
     if (stored) {
       const parsed = JSON.parse(stored);
-      libraryData = Array.isArray(parsed) ? parsed : [...SEED_DATA];
-    } else {
-      libraryData = JSON.parse(JSON.stringify(SEED_DATA));
-      saveData();
+      const items = Array.isArray(parsed) ? parsed : parsed.items;
+      if (Array.isArray(items)) {
+        return items.map(normalizeItem).filter(Boolean);
+      }
     }
   } catch (error) {
-    console.error("Library data could not be loaded:", error);
-    libraryData = JSON.parse(JSON.stringify(SEED_DATA));
+    console.error("Library v2 storage could not be read:", error);
   }
 
+  /* 2. Migrate the v1 prototype storage */
   try {
-    const storedSelection = JSON.parse(
-      localStorage.getItem(SELECTION_KEY) || "[]"
-    );
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy) {
+      const parsed = JSON.parse(legacy);
+      if (Array.isArray(parsed) && parsed.length) {
+        const migrated = parsed.map(migrateV1Item).filter(Boolean);
+        const map = new Map(migrated.map(item => [item.id, item]));
 
-    selectedIds = Array.isArray(storedSelection)
-      ? storedSelection
-      : [];
-  } catch {
-    selectedIds = [];
+        /* Add collection entries that never existed in v1. */
+        SEED_DATA.forEach(seed => {
+          if (!V1_SEED_IDS.has(seed.id) && !map.has(seed.id)) {
+            map.set(seed.id, seed);
+          }
+        });
+
+        console.info("WOKAI Library: migrated v1 data to the universal structure.");
+        return [...map.values()];
+      }
+    }
+  } catch (error) {
+    console.error("Legacy library migration failed:", error);
   }
 
-  selectedIds = selectedIds.filter(id =>
-    libraryData.some(item => item.id === id)
-  );
+  /* 3. Fresh install — full seed collection */
+  return JSON.parse(JSON.stringify(SEED_DATA));
+}
 
+function loadSelection() {
+  try {
+    const stored = localStorage.getItem(SELECTION_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) {
+        selectedRefs = parsed
+          .filter(ref => ref && typeof ref.id === "string")
+          .map(ref => ({
+            id: ref.id,
+            version: String(ref.version || "1.0"),
+            addedAt: ref.addedAt || null
+          }));
+        return;
+      }
+    } else {
+      const legacy = localStorage.getItem(LEGACY_SELECTION_KEY);
+      if (legacy) {
+        const ids = JSON.parse(legacy);
+        if (Array.isArray(ids)) {
+          selectedRefs = ids
+            .filter(id => typeof id === "string")
+            .map(id => ({
+              id,
+              version: libraryData.find(item => item.id === id)?.version || "1.0",
+              addedAt: null
+            }));
+          return;
+        }
+      }
+    }
+  } catch (error) {
+    console.error("Project selection could not be loaded:", error);
+  }
+  selectedRefs = [];
+}
+
+function loadData() {
+  const hadStorage = Boolean(localStorage.getItem(STORAGE_KEY));
+  libraryData = loadStoredLibrary();
+  loadSelection();
+  selectedRefs = selectedRefs.filter(ref =>
+    libraryData.some(item => item.id === ref.id)
+  );
   saveSelection();
+  /* Persist fresh seeds or migrated data on first run. */
+  if (!hadStorage) saveData();
 }
 
 function getItem(id) {
@@ -358,20 +1718,15 @@ function getTags(item) {
   return Array.isArray(item.tags) ? item.tags : [];
 }
 
-function formatDate(value) {
-  if (!value) return "Not recorded";
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Not recorded";
-
-  return date.toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "short",
-    year: "numeric"
-  });
+function itemThumb(item) {
+  if (item.thumbnail) return item.thumbnail;
+  const firstRef = item.referenceAssets?.[0];
+  return firstRef ? firstRef.url : "";
 }
 
-/* COUNTERS */
+/* =========================================================
+   COUNTERS
+   ========================================================= */
 
 function updateStats() {
   const count = type =>
@@ -388,29 +1743,35 @@ function updateStats() {
   $("cardVisualsCount").textContent = count("visual-templates");
 
   $("allCategoryCount").textContent = libraryData.length;
-  $("selectedCount").textContent = selectedIds.length;
+  $("selectedCount").textContent = selectedRefs.length;
 }
 
-/* FILTERS */
+/* =========================================================
+   FILTERS
+   ========================================================= */
 
 function setCategory(category) {
   activeCategory = category;
 
   document.querySelectorAll(".category-card").forEach(card => {
-    card.classList.toggle(
-      "active",
-      card.dataset.category === category
-    );
+    card.classList.toggle("active", card.dataset.category === category);
   });
 
   document.querySelectorAll(".category-nav").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.category === category
-    );
+    button.classList.toggle("active", button.dataset.category === category);
   });
 
   updateSubcategoryOptions();
+  renderLibrary();
+}
+
+function setPill(pill) {
+  activePill = pill;
+
+  document.querySelectorAll(".pill").forEach(button => {
+    button.classList.toggle("active", button.dataset.pill === pill);
+  });
+
   renderLibrary();
 }
 
@@ -422,30 +1783,33 @@ function updateSubcategoryOptions() {
     ? libraryData
     : libraryData.filter(item => item.type === activeCategory);
 
-  const categories = [...new Set(
-    items.map(item => item.category).filter(Boolean)
+  const subcategories = [...new Set(
+    items.map(item => item.subcategory).filter(Boolean)
   )].sort((a, b) => a.localeCompare(b));
 
   select.innerHTML = '<option value="all">All subcategories</option>';
 
-  categories.forEach(category => {
+  subcategories.forEach(subcategory => {
     const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
+    option.value = subcategory;
+    option.textContent = subcategory;
     select.appendChild(option);
   });
 
-  if (categories.includes(previous)) {
+  if (subcategories.includes(previous)) {
     select.value = previous;
   }
 }
 
-/* RENDER */
+/* =========================================================
+   RENDER — COLLECTION GRID
+   ========================================================= */
 
 function renderLibrary() {
   const grid = $("libraryGrid");
   const keyword = $("searchInput").value.trim().toLowerCase();
   const subcategory = $("subcategoryFilter").value;
+  const status = $("statusFilter").value;
   const source = $("sourceFilter").value;
   const sort = $("sortFilter").value;
 
@@ -453,34 +1817,38 @@ function renderLibrary() {
     const categoryMatch =
       activeCategory === "all" || item.type === activeCategory;
 
+    const pillMatch =
+      activePill === "all" ||
+      (activePill === "favorites" && item.isFavorite) ||
+      (activePill === "recent" && item.usageCount > 0);
+
     const searchText = [
       item.name,
-      item.category,
+      categoryLabel(item.type, item.category),
+      item.subcategory,
       item.description,
       ...getTags(item)
     ].join(" ").toLowerCase();
 
     const searchMatch = searchText.includes(keyword);
-
     const subcategoryMatch =
-      subcategory === "all" || item.category === subcategory;
+      subcategory === "all" || item.subcategory === subcategory;
+    const statusMatch = status === "all" || item.status === status;
+    const sourceMatch = source === "all" || item.source === source;
 
-    const sourceMatch =
-      source === "all" || item.source === source;
-
-    return categoryMatch && searchMatch &&
-      subcategoryMatch && sourceMatch;
+    return categoryMatch && pillMatch && searchMatch &&
+      subcategoryMatch && statusMatch && sourceMatch;
   });
 
   if (sort === "name") {
     items.sort((a, b) => a.name.localeCompare(b.name));
   } else if (sort === "newest") {
-    items.sort((a, b) =>
-      new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
-    );
+    items.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  } else if (sort === "oldest") {
+    items.sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
   } else {
     items.sort((a, b) =>
-      new Date(a.createdAt || 0) - new Date(b.createdAt || 0)
+      new Date(b.lastUsedAt || 0) - new Date(a.lastUsedAt || 0)
     );
   }
 
@@ -491,43 +1859,52 @@ function renderLibrary() {
   items.forEach(item => {
     const card = document.createElement("article");
     card.className = "library-card";
+    card.dataset.id = item.id;
 
-    const preview = item.preview
-      ? `<img src="${escapeHTML(item.preview)}"
-          alt="${escapeHTML(item.name)}"
-          onerror="this.style.display='none'">`
-      : `<span class="preview-symbol">${
-          TYPE_SYMBOLS[item.type] || "✦"
-        }</span>`;
+    const thumb = itemThumb(item);
+    const preview = thumb
+      ? `<img src="${escapeHTML(thumb)}" alt="${escapeHTML(item.name)}"
+          loading="lazy" onerror="this.style.display='none'">`
+      : `<span class="preview-symbol">${TYPE_SYMBOLS[item.type] || "✦"}</span>`;
 
     const tags = getTags(item).slice(0, 3).map(tag =>
       `<span class="tag">${escapeHTML(tag)}</span>`
     ).join("");
 
-    const isSelected = selectedIds.includes(item.id);
+    const isSelected = selectedRefs.some(ref => ref.id === item.id);
+    const statusBadge = item.status !== "active"
+      ? `<span class="status-badge ${item.status}">${escapeHTML(STATUS_LABELS[item.status])}</span>`
+      : "";
+
+    const meta = item.subcategory
+      ? `${escapeHTML(categoryLabel(item.type, item.category))} · ${escapeHTML(item.subcategory)}`
+      : escapeHTML(categoryLabel(item.type, item.category));
 
     card.innerHTML = `
       <div class="card-preview">
         ${preview}
         <span class="card-type">${escapeHTML(TYPE_LABELS[item.type])}</span>
+        <button class="fav-btn ${item.isFavorite ? "active" : ""}"
+          data-action="favorite" data-id="${escapeHTML(item.id)}"
+          title="Favorite">★</button>
+        ${statusBadge}
+        <span class="ref-count">${item.referenceAssets.length}</span>
       </div>
 
       <div class="card-body">
-        <div class="card-meta">${escapeHTML(item.category)}</div>
+        <div class="card-meta">${meta}</div>
         <h3 class="card-title">${escapeHTML(item.name)}</h3>
         <p class="card-description">${escapeHTML(item.description)}</p>
         <div class="tag-list">${tags}</div>
 
         <div class="card-footer">
           <span class="card-source">
-            ${item.source === "builtin" ? "BUILT-IN" : "CUSTOM"}
+            ${escapeHTML(SOURCE_LABELS[item.source])} · v${escapeHTML(item.version)}
           </span>
 
           <div class="card-actions">
-            <button class="icon-btn"
-              data-action="detail" data-id="${escapeHTML(item.id)}">
-              View
-            </button>
+            <button class="icon-btn" data-action="detail"
+              data-id="${escapeHTML(item.id)}">View</button>
 
             <button class="icon-btn ${isSelected ? "selected" : ""}"
               data-action="select" data-id="${escapeHTML(item.id)}">
@@ -542,7 +1919,9 @@ function renderLibrary() {
   });
 }
 
-/* MODALS */
+/* =========================================================
+   MODALS
+   ========================================================= */
 
 function openModal(id) {
   $(id).classList.add("open");
@@ -551,7 +1930,6 @@ function openModal(id) {
 
 function closeModal(id) {
   $(id).classList.remove("open");
-
   if (!document.querySelector(".modal-overlay.open")) {
     document.body.style.overflow = "";
   }
@@ -561,87 +1939,333 @@ function closeAllModals() {
   document.querySelectorAll(".modal-overlay").forEach(modal => {
     modal.classList.remove("open");
   });
-
   document.body.style.overflow = "";
 }
 
-/* DETAIL */
+/* =========================================================
+   DETAIL VIEW
+   ========================================================= */
+
+function profileTable(rows) {
+  const content = rows
+    .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== "")
+    .map(([label, value]) => `
+        <div>${escapeHTML(label)}</div>
+        <div>${escapeHTML(value)}</div>
+      `).join("");
+
+  return content
+    ? `<div class="metadata-table">${content}</div>`
+    : "<p class='section-note'>Not filled in yet.</p>";
+}
+
+function chipsHTML(list) {
+  if (!Array.isArray(list) || !list.length) return "<p class='section-note'>Not filled in yet.</p>";
+  return `<div class="chip-list">${list.map(value =>
+    `<span class="chip">${escapeHTML(value)}</span>`
+  ).join("")}</div>`;
+}
+
+function promptBlock(title, text, key) {
+  copyStore[key] = text || "";
+  return `
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <h3>${escapeHTML(title)}</h3>
+        <button class="btn btn-secondary btn-tiny" data-action="copy"
+          data-copy-key="${escapeHTML(key)}"
+          ${text ? "" : "disabled"}>Copy</button>
+      </div>
+      <p class="prompt-text">${text ? escapeHTML(text) : "No prompt yet. Generate or write one via Edit."}</p>
+    </div>
+  `;
+}
+
+function refGallery(item) {
+  if (!item.referenceAssets.length) {
+    if (item.type === "characters") {
+      const slots = ["Front", "Side", "45°", "Rear", "Full Body", "Expressions"];
+      return `
+        <div class="sheet-grid">
+          ${slots.map(label => `
+            <div class="sheet-slot">
+              <span>${escapeHTML(label)}</span>
+              <small>no reference</small>
+            </div>
+          `).join("")}
+        </div>
+        <p class="section-note">Add reference images via Edit → References to build the character sheet.</p>
+      `;
+    }
+    return "<p class='section-note'>No reference assets yet. Add them via Edit → References.</p>";
+  }
+
+  return `
+    <div class="gallery-grid">
+      ${item.referenceAssets.map(ref => `
+        <figure class="gallery-item">
+          <img src="${escapeHTML(ref.url)}" alt="${escapeHTML(ref.label || ref.viewType)}"
+            loading="lazy" onerror="this.style.display='none'">
+          <figcaption>${escapeHTML(ref.label || VIEW_TYPE_LABEL(item.type, ref.viewType))}</figcaption>
+        </figure>
+      `).join("")}
+    </div>
+  `;
+}
+
+function extraTable(item) {
+  const extra = item.data?.extra || {};
+  const entries = Object.entries(extra).filter(([, value]) => String(value ?? "").trim() !== "");
+  if (!entries.length) return "";
+  return `
+    <div class="detail-section">
+      <h3>Additional Information</h3>
+      <div class="metadata-table">
+        ${entries.map(([key, value]) => `
+          <div>${escapeHTML(key)}</div>
+          <div>${escapeHTML(value)}</div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function collectionInfo(item) {
+  const usage = item.usageCount > 0
+    ? `Used ${item.usageCount} time${item.usageCount === 1 ? "" : "s"} · last ${formatDate(item.lastUsedAt)}`
+    : "Not used in a project yet";
+
+  return `
+    <div class="detail-section">
+      <h3>Collection Information</h3>
+      <p>
+        Status: ${escapeHTML(STATUS_LABELS[item.status])}<br>
+        Source: ${escapeHTML(SOURCE_LABELS[item.source])}<br>
+        Version: v${escapeHTML(item.version)}<br>
+        References: ${item.referenceAssets.length} asset${item.referenceAssets.length === 1 ? "" : "s"}<br>
+        Created: ${formatDate(item.createdAt)}<br>
+        Updated: ${formatDate(item.updatedAt)}<br>
+        Usage: ${escapeHTML(usage)}
+      </p>
+    </div>
+  `;
+}
+
+function typeProfileSection(item) {
+  const d = item.data;
+
+  if (item.type === "characters") {
+    const a = d.appearance || {};
+    const v = d.voice || {};
+    return `
+      <div class="detail-section">
+        <h3>Basic Profile</h3>
+        ${profileTable([
+          ["Age", d.age],
+          ["Gender", d.gender],
+          ["Origin", d.origin]
+        ])}
+      </div>
+
+      <div class="detail-section">
+        <h3>Personality</h3>
+        ${chipsHTML(d.personality)}
+      </div>
+
+      <div class="detail-section">
+        <h3>Appearance</h3>
+        ${profileTable([
+          ["Hair", a.hair],
+          ["Eyes", a.eyes],
+          ["Face", a.face],
+          ["Body", a.body],
+          ["Outfit", a.outfit],
+          ["Accessories", a.accessories]
+        ])}
+      </div>
+
+      <div class="detail-section">
+        <h3>Voice Profile</h3>
+        ${profileTable([
+          ["Voice Character", v.quality],
+          ["Accent", v.accent],
+          ["Tempo", v.tempo],
+          ["Intonation", v.intonation]
+        ])}
+      </div>
+
+      <div class="detail-section">
+        <h3>Visual Identity</h3>
+        ${chipsHTML(d.visualIdentity?.fixedFeatures)}
+        ${d.visualIdentity?.notes
+          ? `<p class="section-note">${escapeHTML(d.visualIdentity.notes)}</p>`
+          : ""}
+      </div>
+
+      <div class="detail-section">
+        <h3>Character Sheet</h3>
+        ${refGallery(item)}
+      </div>
+    `;
+  }
+
+  if (item.type === "environments") {
+    const at = d.atmosphere || {};
+    return `
+      <div class="detail-section">
+        <h3>Environment Profile</h3>
+        ${profileTable([
+          ["Visual Style", d.visualStyle],
+          ["Mood", at.mood],
+          ["Time of Day", at.timeOfDay],
+          ["Weather", at.weather],
+          ["Lighting", d.lighting],
+          ["Composition", d.composition],
+          ["Camera Guidance", d.cameraGuidance]
+        ])}
+      </div>
+
+      <div class="detail-section">
+        <h3>Reference Gallery</h3>
+        ${refGallery(item)}
+      </div>
+    `;
+  }
+
+  if (item.type === "stories") {
+    const scenes = (d.sceneSequence || []).map((scene, index) => `
+      <div class="scene-step">
+        <span class="scene-number">${index + 1}</span>
+        <div>
+          <strong>${escapeHTML(scene.title || `Scene ${index + 1}`)}</strong>
+          <p>${escapeHTML(scene.description || "")}</p>
+        </div>
+      </div>
+    `).join("");
+
+    return `
+      <div class="detail-section">
+        <h3>Story Profile</h3>
+        ${profileTable([
+          ["Objective", d.objective],
+          ["Hook", d.hook],
+          ["Narrative", d.narrative],
+          ["Emotional Direction", d.emotionalDirection],
+          ["Ending", d.ending],
+          ["Recommended Duration", d.duration]
+        ])}
+        <div class="detail-subsection">
+          <h4>Platforms</h4>
+          ${chipsHTML(d.platforms)}
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Scene Sequence</h3>
+        ${scenes || "<p class='section-note'>No scenes defined yet.</p>"}
+      </div>
+
+      <div class="detail-section">
+        <h3>Reference Gallery</h3>
+        ${refGallery(item)}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="detail-section">
+      <h3>Visual Direction</h3>
+      ${profileTable([
+        ["Composition", d.composition],
+        ["Camera", d.camera],
+        ["Lighting", d.lighting],
+        ["Color Palette", d.colorPalette],
+        ["Motion", d.motion],
+        ["Typography", d.typography],
+        ["Transition", d.transition],
+        ["Editing Rhythm", d.editingRhythm]
+      ])}
+      <div class="detail-subsection">
+        <h4>Aspect Ratios</h4>
+        ${chipsHTML(d.aspectRatios)}
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Reference Gallery</h3>
+      ${refGallery(item)}
+    </div>
+  `;
+}
 
 function showDetail(id) {
   const item = getItem(id);
   if (!item) return;
 
-  const metadata = item.metadata || {};
+  copyStore = {};
 
-  const metadataHTML = Object.entries(metadata).length
-    ? Object.entries(metadata).map(([key, value]) => `
-        <div>${escapeHTML(key)}</div>
-        <div>${escapeHTML(value)}</div>
-      `).join("")
-    : "<div>No metadata</div><div>Add metadata when editing.</div>";
-
-  const preview = item.preview
-    ? `<img src="${escapeHTML(item.preview)}"
-        alt="${escapeHTML(item.name)}"
-        onerror="this.style.display='none'">`
+  const thumb = itemThumb(item);
+  const hero = thumb
+    ? `<img src="${escapeHTML(thumb)}" alt="${escapeHTML(item.name)}" onerror="this.style.display='none'">`
     : `<span>${TYPE_SYMBOLS[item.type] || "✦"}</span>`;
 
-  $("detailContent").innerHTML = `
-    <div class="detail-hero">${preview}</div>
+  const promptTitle = {
+    characters: "Character Prompt",
+    environments: "Environment Prompt",
+    stories: "Story Guidance Prompt",
+    "visual-templates": "Visual Direction Prompt"
+  }[item.type];
 
-    <div class="eyebrow">${escapeHTML(TYPE_LABELS[item.type])}</div>
+  const meta = item.subcategory
+    ? `${escapeHTML(categoryLabel(item.type, item.category))} · ${escapeHTML(item.subcategory)}`
+    : escapeHTML(categoryLabel(item.type, item.category));
+
+  const isSelected = selectedRefs.some(ref => ref.id === item.id);
+
+  $("detailContent").innerHTML = `
+    <div class="detail-hero">${hero}</div>
+
+    <div class="eyebrow">${escapeHTML(TYPE_LABELS[item.type])} · v${escapeHTML(item.version)}</div>
     <h2 class="detail-title">${escapeHTML(item.name)}</h2>
-    <div class="card-meta">${escapeHTML(item.category)}</div>
+    <div class="card-meta">${meta}</div>
 
     <p class="detail-description">${escapeHTML(item.description)}</p>
 
     <div class="tag-list">
-      ${getTags(item).map(tag =>
-        `<span class="tag">${escapeHTML(tag)}</span>`
-      ).join("")}
+      ${getTags(item).map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}
     </div>
 
-    <div class="detail-section">
-      <h3>Prompt Guidance</h3>
-      <p>${escapeHTML(item.promptGuidance || "No prompt guidance yet.")}</p>
-    </div>
+    ${typeProfileSection(item)}
 
     <div class="detail-section">
-      <h3>Metadata</h3>
-      <div class="metadata-table">${metadataHTML}</div>
+      <h3>Prompt</h3>
+      ${promptBlock(promptTitle, item.prompt.base, "base")}
+      ${item.type === "characters"
+        ? promptBlock("Consistency Prompt", item.prompt.consistency, "consistency")
+        : ""}
     </div>
 
-    <div class="detail-section">
-      <h3>Collection Information</h3>
-      <p>
-        Source: ${escapeHTML(item.source || "custom")}<br>
-        Owner: ${escapeHTML(item.owner || "local")}<br>
-        Created: ${formatDate(item.createdAt)}<br>
-        Updated: ${formatDate(item.updatedAt)}
-      </p>
-    </div>
+    ${extraTable(item)}
+    ${collectionInfo(item)}
 
     <div class="form-actions">
-      <button class="btn btn-secondary"
-        data-action="duplicate" data-id="${escapeHTML(item.id)}">
-        Duplicate
+      <button class="btn btn-secondary" data-action="favorite"
+        data-id="${escapeHTML(item.id)}">
+        ${item.isFavorite ? "★ Favorited" : "☆ Favorite"}
       </button>
 
-      <button class="btn btn-secondary"
-        data-action="edit" data-id="${escapeHTML(item.id)}">
-        Edit
-      </button>
+      <button class="btn btn-secondary" data-action="duplicate"
+        data-id="${escapeHTML(item.id)}">Duplicate</button>
 
-      <button class="btn btn-secondary"
-        data-action="delete" data-id="${escapeHTML(item.id)}">
-        Delete
-      </button>
+      <button class="btn btn-secondary" data-action="edit"
+        data-id="${escapeHTML(item.id)}">Edit</button>
 
-      <button class="btn btn-primary"
-        data-action="select" data-id="${escapeHTML(item.id)}">
-        ${selectedIds.includes(item.id)
-          ? "Remove Selection"
-          : "Select for Project"}
+      <button class="btn btn-secondary" data-action="delete"
+        data-id="${escapeHTML(item.id)}">Delete</button>
+
+      <button class="btn btn-primary" data-action="select"
+        data-id="${escapeHTML(item.id)}">
+        ${isSelected ? "Remove Selection" : "Select for Project"}
       </button>
     </div>
   `;
@@ -649,131 +2273,42 @@ function showDetail(id) {
   openModal("detailModal");
 }
 
-/* METADATA */
+/* =========================================================
+   FAVORITE / DUPLICATE / DELETE
+   ========================================================= */
 
-function addMetadataRow(key = "", value = "") {
-  const row = document.createElement("div");
-  row.className = "metadata-row";
+function toggleFavorite(id) {
+  const item = getItem(id);
+  if (!item) return;
 
-  row.innerHTML = `
-    <input class="meta-key" placeholder="Field name"
-      value="${escapeHTML(key)}">
-
-    <input class="meta-value" placeholder="Value"
-      value="${escapeHTML(value)}">
-
-    <button type="button" class="remove-meta">×</button>
-  `;
-
-  $("metadataEditor").appendChild(row);
-}
-
-function readMetadata() {
-  const metadata = {};
-
-  document.querySelectorAll(".metadata-row").forEach(row => {
-    const key = row.querySelector(".meta-key").value.trim();
-    const value = row.querySelector(".meta-value").value.trim();
-
-    if (key) metadata[key] = value;
-  });
-
-  return metadata;
-}
-
-/* CREATE AND EDIT */
-
-function openEditor(id = null) {
-  $("collectionForm").reset();
-  $("metadataEditor").innerHTML = "";
-  $("itemId").value = "";
-
-  if (id) {
-    const item = getItem(id);
-    if (!item) return;
-
-    $("editorTitle").textContent = "Edit Collection";
-    $("itemId").value = item.id;
-    $("itemType").value = item.type;
-    $("itemCategory").value = item.category;
-    $("itemName").value = item.name;
-    $("itemDescription").value = item.description;
-    $("itemTags").value = getTags(item).join(", ");
-    $("itemPreview").value = item.preview || "";
-    $("itemPrompt").value = item.promptGuidance || "";
-
-    Object.entries(item.metadata || {}).forEach(([key, value]) => {
-      addMetadataRow(key, value);
-    });
-  } else {
-    $("editorTitle").textContent = "Add Collection";
-    addMetadataRow();
-  }
-
-  closeModal("detailModal");
-  openModal("editorModal");
-}
-
-function handleSave(event) {
-  event.preventDefault();
-
-  const id = $("itemId").value;
-  const existing = id ? getItem(id) : null;
-  const now = new Date().toISOString();
-
-  const item = {
-    id: id || makeId($("itemType").value),
-    type: $("itemType").value,
-    category: $("itemCategory").value.trim(),
-    name: $("itemName").value.trim(),
-    description: $("itemDescription").value.trim(),
-    tags: $("itemTags").value.split(",")
-      .map(tag => tag.trim()).filter(Boolean),
-    preview: $("itemPreview").value.trim(),
-    promptGuidance: $("itemPrompt").value.trim(),
-    metadata: readMetadata(),
-    source: existing?.source || "custom",
-    owner: existing?.owner || "local",
-    createdAt: existing?.createdAt || now,
-    updatedAt: now
-  };
-
-  if (!item.name || !item.category || !item.description) {
-    showToast("Please complete required fields.");
-    return;
-  }
-
-  if (existing) {
-    libraryData = libraryData.map(old =>
-      old.id === id ? item : old
-    );
-
-    showToast("Collection updated.");
-  } else {
-    libraryData.push(item);
-    showToast("Collection created.");
-  }
+  item.isFavorite = !item.isFavorite;
+  item.updatedAt = new Date().toISOString();
 
   saveData();
-  updateSubcategoryOptions();
   renderLibrary();
-  closeModal("editorModal");
-}
 
-/* DUPLICATE */
+  if ($("detailModal").classList.contains("open")) {
+    showDetail(id);
+  }
+}
 
 function duplicateItem(id) {
   const item = getItem(id);
   if (!item) return;
 
   const copy = JSON.parse(JSON.stringify(item));
-
   copy.id = makeId(item.type);
   copy.name = `${item.name} (Copy)`;
   copy.source = "custom";
-  copy.owner = "local";
+  copy.isFavorite = false;
+  copy.usageCount = 0;
+  copy.lastUsedAt = null;
   copy.createdAt = new Date().toISOString();
   copy.updatedAt = copy.createdAt;
+  copy.referenceAssets = copy.referenceAssets.map(ref => ({
+    ...ref,
+    id: makeId("ref")
+  }));
 
   libraryData.push(copy);
 
@@ -784,8 +2319,6 @@ function duplicateItem(id) {
 
   showToast("Collection duplicated.");
 }
-
-/* DELETE */
 
 function deleteItem(id) {
   const item = getItem(id);
@@ -798,7 +2331,7 @@ function deleteItem(id) {
   if (!confirmed) return;
 
   libraryData = libraryData.filter(entry => entry.id !== id);
-  selectedIds = selectedIds.filter(selected => selected !== id);
+  selectedRefs = selectedRefs.filter(ref => ref.id !== id);
 
   saveData();
   saveSelection();
@@ -809,17 +2342,31 @@ function deleteItem(id) {
   showToast("Collection deleted.");
 }
 
-/* PROJECT SELECTION */
+/* =========================================================
+   PROJECT SELECTION
+   ========================================================= */
 
 function toggleSelection(id) {
-  if (!getItem(id)) return;
+  const item = getItem(id);
+  if (!item) return;
 
-  if (selectedIds.includes(id)) {
-    selectedIds = selectedIds.filter(value => value !== id);
+  const existing = selectedRefs.find(ref => ref.id === id);
+
+  if (existing) {
+    selectedRefs = selectedRefs.filter(ref => ref.id !== id);
     showToast("Removed from project selection.");
   } else {
-    selectedIds.push(id);
-    showToast("Added to project selection.");
+    selectedRefs.push({
+      id,
+      version: item.version,
+      addedAt: new Date().toISOString()
+    });
+
+    item.usageCount += 1;
+    item.lastUsedAt = new Date().toISOString();
+    saveData();
+
+    showToast(`Added to project selection (v${item.version}).`);
   }
 
   saveSelection();
@@ -831,7 +2378,9 @@ function toggleSelection(id) {
 }
 
 function showSelection() {
-  const items = selectedIds.map(id => getItem(id)).filter(Boolean);
+  const items = selectedRefs
+    .map(ref => ({ ref, item: getItem(ref.id) }))
+    .filter(entry => entry.item);
 
   if (!items.length) {
     $("selectionContent").innerHTML = `
@@ -842,20 +2391,22 @@ function showSelection() {
       </div>
     `;
   } else {
-    $("selectionContent").innerHTML = items.map(item => `
+    $("selectionContent").innerHTML = items.map(({ ref, item }) => `
       <div class="selection-item">
         <div>
           <strong>${escapeHTML(item.name)}</strong>
           <small>
             ${escapeHTML(TYPE_LABELS[item.type])}
-            · ${escapeHTML(item.category)}
+            · ${escapeHTML(categoryLabel(item.type, item.category))}
+            · pinned at v${escapeHTML(ref.version)}
+            ${ref.version !== item.version
+              ? `· latest is v${escapeHTML(item.version)}`
+              : ""}
           </small>
         </div>
 
-        <button class="icon-btn"
-          data-action="select" data-id="${escapeHTML(item.id)}">
-          Remove
-        </button>
+        <button class="icon-btn" data-action="select"
+          data-id="${escapeHTML(item.id)}">Remove</button>
       </div>
     `).join("");
   }
@@ -864,41 +2415,674 @@ function showSelection() {
 }
 
 function exportSelection() {
-  const items = selectedIds.map(id => getItem(id)).filter(Boolean);
+  const entries = selectedRefs
+    .map(ref => ({ ref, item: getItem(ref.id) }))
+    .filter(entry => entry.item);
 
   downloadJSON({
     app: "WOKAI",
-    formatVersion: 1,
+    formatVersion: 2,
     exportType: "project-selection",
     exportedAt: new Date().toISOString(),
-    items
+    selection: entries.map(({ ref, item }) => ({
+      id: item.id,
+      type: item.type,
+      name: item.name,
+      pinnedVersion: ref.version,
+      currentVersion: item.version
+    })),
+    items: entries.map(({ item }) => item)
   }, "wokai-project-selection.json");
 }
 
-/* IMPORT AND EXPORT */
+/* =========================================================
+   PROMPT GENERATORS
+   ========================================================= */
 
-function downloadJSON(data, filename) {
-  const blob = new Blob(
-    [JSON.stringify(data, null, 2)],
-    { type: "application/json" }
-  );
+function generateBasePrompt(item) {
+  const d = item.data || {};
 
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
+  if (item.type === "characters") {
+    const parts = [];
+    const who = [d.age, d.gender].filter(Boolean).join(" ");
+    if (who) parts.push(`${who} character`);
+    if (item.name) parts.push(`named ${item.name}`);
 
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
+    const a = d.appearance || {};
+    const look = [a.hair, a.eyes, a.face, a.body].filter(Boolean).join(", ");
+    if (look) parts.push(look);
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const outfit = [a.outfit, a.accessories].filter(Boolean).join(", ");
+    if (outfit) parts.push(`wearing ${outfit}`);
+
+    if (Array.isArray(d.personality) && d.personality.length) {
+      parts.push(`personality: ${d.personality.join(", ")}`);
+    }
+
+    if (d.origin) parts.push(`origin: ${d.origin}`);
+
+    return parts.length
+      ? `${parts.join("; ")}. Consistent character design, same identity across scenes.`
+      : "";
+  }
+
+  if (item.type === "environments") {
+    const at = d.atmosphere || {};
+    const parts = [item.name];
+    if (item.description) parts.push(item.description);
+    if (d.visualStyle) parts.push(`Visual style: ${d.visualStyle}`);
+    const atmosphere = [at.mood, at.timeOfDay, at.weather].filter(Boolean).join(", ");
+    if (atmosphere) parts.push(`Atmosphere: ${atmosphere}`);
+    if (d.lighting) parts.push(`Lighting: ${d.lighting}`);
+    if (d.composition) parts.push(`Composition: ${d.composition}`);
+    if (d.cameraGuidance) parts.push(`Camera: ${d.cameraGuidance}`);
+    return parts.join(". ") + ".";
+  }
+
+  if (item.type === "stories") {
+    const parts = [];
+    if (d.objective) parts.push(`Objective: ${d.objective}`);
+    if (d.hook) parts.push(`Hook: ${d.hook}`);
+    if (Array.isArray(d.sceneSequence) && d.sceneSequence.length) {
+      parts.push(`Scenes: ${d.sceneSequence
+        .map((s, i) => `${i + 1}) ${s.title}${s.description ? ` — ${s.description}` : ""}`)
+        .join(" ")}`);
+    }
+    if (d.emotionalDirection) parts.push(`Emotional direction: ${d.emotionalDirection}`);
+    if (d.ending) parts.push(`Ending: ${d.ending}`);
+    if (d.duration) parts.push(`Duration: ${d.duration}`);
+    if (Array.isArray(d.platforms) && d.platforms.length) {
+      parts.push(`Platforms: ${d.platforms.join(", ")}`);
+    }
+    return parts.join(". ") + ".";
+  }
+
+  const parts = [];
+  if (item.name) parts.push(item.name);
+  if (d.composition) parts.push(`Composition: ${d.composition}`);
+  if (d.camera) parts.push(`Camera: ${d.camera}`);
+  if (d.lighting) parts.push(`Lighting: ${d.lighting}`);
+  if (d.colorPalette) parts.push(`Color palette: ${d.colorPalette}`);
+  if (d.motion) parts.push(`Motion: ${d.motion}`);
+  if (d.typography) parts.push(`Typography: ${d.typography}`);
+  if (d.transition) parts.push(`Transition: ${d.transition}`);
+  if (d.editingRhythm) parts.push(`Editing rhythm: ${d.editingRhythm}`);
+  if (Array.isArray(d.aspectRatios) && d.aspectRatios.length) {
+    parts.push(`Aspect ratios: ${d.aspectRatios.join(", ")}`);
+  }
+  return parts.join(". ") + ".";
 }
+
+function generateConsistencyPrompt(item) {
+  if (item.type !== "characters") return "";
+
+  const d = item.data || {};
+  const fixed = d.visualIdentity?.fixedFeatures || [];
+  const a = d.appearance || {};
+
+  const lines = [`Preserve the exact identity of ${item.name} in every scene:`];
+  fixed.forEach(feature => lines.push(`— ${feature}`));
+  if (a.hair) lines.push(`Keep the hairstyle (${a.hair}) unchanged.`);
+  if (a.outfit) lines.push(`Keep the outfit (${a.outfit}) unless the scene explicitly requires a wardrobe change.`);
+  if (d.visualIdentity?.notes) lines.push(d.visualIdentity.notes);
+  lines.push("Do not alter facial structure, age, or proportions between scenes.");
+
+  return lines.join("\n");
+}
+
+/* =========================================================
+   EDITOR
+   ========================================================= */
+
+function fieldHTML(label, input, hint = "") {
+  return `
+    <label class="field">
+      <span>${escapeHTML(label)}</span>
+      ${input}
+      ${hint ? `<small class="field-hint">${escapeHTML(hint)}</small>` : ""}
+    </label>
+  `;
+}
+
+function selectOptions(options, selected) {
+  return options.map(option =>
+    `<option value="${escapeHTML(option.value)}" ${option.value === selected ? "selected" : ""}>
+      ${escapeHTML(option.value === selected ? option.label : option.label)}
+    </option>`
+  ).join("");
+}
+
+function refRowHTML(type, ref = {}) {
+  const options = VIEW_TYPES[type] || VIEW_TYPES.characters;
+  return `
+    <div class="ref-row">
+      <select class="ref-type">
+        ${selectOptions(options, ref.viewType || "other")}
+      </select>
+      <input class="ref-label" placeholder="Label (optional)"
+        value="${escapeHTML(ref.label || "")}">
+      <input class="ref-url" placeholder="Image URL, or use Upload"
+        value="${escapeHTML(ref.url || "")}">
+      <div class="ref-thumb">
+        ${ref.url ? `<img src="${escapeHTML(ref.url)}" alt="" onerror="this.style.display='none'">` : ""}
+      </div>
+      <button type="button" class="btn btn-secondary btn-tiny"
+        data-action="upload-ref">Upload</button>
+      <button type="button" class="remove-meta" data-action="remove-ref"
+        title="Remove reference">×</button>
+    </div>
+  `;
+}
+
+function sceneRowHTML(scene = {}) {
+  return `
+    <div class="scene-row">
+      <input class="scene-title" placeholder="Scene title (e.g. Hook)"
+        value="${escapeHTML(scene.title || "")}">
+      <input class="scene-desc" placeholder="What happens in this scene"
+        value="${escapeHTML(scene.description || "")}">
+      <button type="button" class="remove-meta" data-action="remove-scene"
+        title="Remove scene">×</button>
+    </div>
+  `;
+}
+
+function buildEditorFields(type, item = null) {
+  const d = item?.data || createEmptyData(type);
+  const sectionNames = {
+    characters: "Character Profile",
+    environments: "Environment Profile",
+    stories: "Story Structure",
+    "visual-templates": "Visual Direction"
+  };
+
+  let section = 1;
+  const number = () => String(section++).padStart(2, "0");
+  const open = title => `
+    <div class="editor-section">
+      <div class="editor-section-title">
+        <span class="number">${number()}</span>
+        <div><h3>${escapeHTML(title)}</h3></div>
+      </div>
+      <div class="field-grid">
+  `;
+  const close = () => "</div></div>";
+
+  let html = "";
+
+  /* 01 Identity */
+  html += open("Identity & Classification");
+  html += fieldHTML("Collection Type",
+    `<select id="f_type" ${item ? "disabled" : ""}>
+      ${selectOptions(Object.keys(TYPE_LABELS).map(t => ({
+        value: t, label: TYPE_LABELS[t]
+      })), type)}
+    </select>`,
+    item ? "Type is fixed after creation." : "");
+
+  html += fieldHTML("Name",
+    `<input id="f_name" required value="${escapeHTML(item?.name || "")}"
+      placeholder="Collection name">`);
+
+  html += fieldHTML("Category",
+    `<select id="f_category">
+      ${selectOptions(CATEGORIES[type], item?.category || DEFAULT_CATEGORY[type])}
+    </select>`);
+
+  html += fieldHTML("Subcategory",
+    `<input id="f_subcategory" list="subcategoryOptions"
+      value="${escapeHTML(item?.subcategory || "")}"
+      placeholder="e.g. Host, Kitchen, Reveal">`);
+
+  html += `<div class="full-width">${fieldHTML("Description",
+    `<textarea id="f_description" rows="3"
+      placeholder="Describe this collection...">${escapeHTML(item?.description || "")}</textarea>`)}</div>`;
+
+  html += fieldHTML("Tags",
+    `<input id="f_tags" value="${escapeHTML(getTags(item || {}).join(", "))}"
+      placeholder="cinematic, modern, lifestyle">`);
+
+  html += `<div class="full-width">${fieldHTML("Thumbnail Image URL",
+    `<div class="inline-input">
+      <input id="f_thumbnail" value="${escapeHTML(item?.thumbnail || "")}"
+        placeholder="https://... or assets/library/...">
+      <button type="button" class="btn btn-secondary btn-tiny"
+        data-action="upload-thumb">Upload</button>
+    </div>
+    <div class="thumb-preview" id="thumbPreview"></div>`,
+    "Falls back to the first reference image when empty.")}</div>`;
+
+  html += close();
+
+  /* Type-specific profile */
+  if (type === "characters") {
+    html += open("Basic Profile");
+    html += fieldHTML("Character Age", `<input id="f_age" value="${escapeHTML(d.age || "")}" placeholder="e.g. 28 or Ageless">`);
+    html += fieldHTML("Gender Presentation", `<input id="f_gender" value="${escapeHTML(d.gender || "")}" placeholder="e.g. Female, None (machine)">`);
+    html += `<div class="full-width">${fieldHTML("Fictional Origin", `<input id="f_origin" value="${escapeHTML(d.origin || "")}" placeholder="e.g. Jakarta, Emberfall Realm">`)}</div>`;
+    html += close();
+
+    html += open("Personality");
+    html += `<div class="full-width">${fieldHTML("Personality Traits",
+      `<input id="f_personality" value="${escapeHTML((d.personality || []).join(", "))}"
+        placeholder="friendly, confident, playful">`,
+      "Separate traits with commas.")}</div>`;
+    html += close();
+
+    html += open("Appearance");
+    html += fieldHTML("Hair", `<input id="f_hair" value="${escapeHTML(d.appearance?.hair || "")}" placeholder="e.g. Long wavy chestnut hair">`);
+    html += fieldHTML("Eyes", `<input id="f_eyes" value="${escapeHTML(d.appearance?.eyes || "")}" placeholder="e.g. Warm brown eyes">`);
+    html += fieldHTML("Face", `<input id="f_face" value="${escapeHTML(d.appearance?.face || "")}" placeholder="e.g. Soft freckles, defined jawline">`);
+    html += fieldHTML("Body", `<input id="f_body" value="${escapeHTML(d.appearance?.body || "")}" placeholder="e.g. Athletic, 180 cm">`);
+    html += fieldHTML("Outfit", `<input id="f_outfit" value="${escapeHTML(d.appearance?.outfit || "")}" placeholder="e.g. Cream blouse, beige trousers">`);
+    html += fieldHTML("Accessories", `<input id="f_accessories" value="${escapeHTML(d.appearance?.accessories || "")}" placeholder="e.g. Gold necklace, watch">`);
+    html += close();
+
+    html += open("Voice Profile");
+    html += fieldHTML("Voice Character", `<input id="f_voice_quality" value="${escapeHTML(d.voice?.quality || "")}" placeholder="e.g. Warm baritone">`);
+    html += fieldHTML("Accent", `<input id="f_voice_accent" value="${escapeHTML(d.voice?.accent || "")}" placeholder="e.g. Neutral American">`);
+    html += fieldHTML("Tempo",
+      `<select id="f_voice_tempo">
+        ${selectOptions([
+          { value: "slow", label: "Slow" },
+          { value: "unhurried", label: "Unhurried" },
+          { value: "medium", label: "Medium" },
+          { value: "measured", label: "Measured" },
+          { value: "relaxed", label: "Relaxed" },
+          { value: "brisk", label: "Brisk" },
+          { value: "fast", label: "Fast" }
+        ], d.voice?.tempo || "medium")}
+      </select>`);
+    html += fieldHTML("Intonation", `<input id="f_voice_intonation" value="${escapeHTML(d.voice?.intonation || "")}" placeholder="e.g. Upbeat with natural emphasis">`);
+    html += close();
+
+    html += open("Visual Identity");
+    html += `<div class="full-width">${fieldHTML("Fixed Features (cannot change)",
+      `<textarea id="f_fixed_features" rows="4"
+        placeholder="One fixed visual feature per line">${escapeHTML((d.visualIdentity?.fixedFeatures || []).join("\n"))}</textarea>`,
+      "These become the consistency prompt anchors.")}</div>`;
+    html += `<div class="full-width">${fieldHTML("Visual Identity Notes",
+      `<textarea id="f_vi_notes" rows="2"
+        placeholder="Optional notes for maintaining identity...">${escapeHTML(d.visualIdentity?.notes || "")}</textarea>`)}</div>`;
+    html += close();
+  } else if (type === "environments") {
+    html += open(sectionNames[type]);
+    html += fieldHTML("Visual Style", `<input id="f_visual_style" value="${escapeHTML(d.visualStyle || "")}" placeholder="e.g. Modern minimalist">`);
+    html += fieldHTML("Mood", `<input id="f_mood" value="${escapeHTML(d.atmosphere?.mood || "")}" placeholder="e.g. Warm and comfortable">`);
+    html += fieldHTML("Time of Day", `<input id="f_timeofday" value="${escapeHTML(d.atmosphere?.timeOfDay || "")}" placeholder="e.g. Morning daylight">`);
+    html += fieldHTML("Weather", `<input id="f_weather" value="${escapeHTML(d.atmosphere?.weather || "")}" placeholder="e.g. Light rain, indoor">`);
+    html += fieldHTML("Lighting", `<input id="f_lighting_env" value="${escapeHTML(d.lighting || "")}" placeholder="e.g. Soft natural daylight">`);
+    html += fieldHTML("Composition", `<input id="f_composition_env" value="${escapeHTML(d.composition || "")}" placeholder="e.g. Island counter in the foreground">`);
+    html += `<div class="full-width">${fieldHTML("Camera Guidance", `<input id="f_camera_guidance" value="${escapeHTML(d.cameraGuidance || "")}" placeholder="e.g. Eye-level medium shots">`)}</div>`;
+    html += close();
+  } else if (type === "stories") {
+    html += open(sectionNames[type]);
+    html += fieldHTML("Objective", `<input id="f_objective" value="${escapeHTML(d.objective || "")}" placeholder="What should this story achieve?">`);
+    html += fieldHTML("Opening Hook", `<input id="f_hook" value="${escapeHTML(d.hook || "")}" placeholder="e.g. Open with a relatable problem">`);
+    html += `<div class="full-width">${fieldHTML("Narrative Progression", `<input id="f_narrative" value="${escapeHTML(d.narrative || "")}" placeholder="How the story develops">`)}</div>`;
+    html += fieldHTML("Emotional Direction", `<input id="f_emotional" value="${escapeHTML(d.emotionalDirection || "")}" placeholder="e.g. Concern → Relief → Confidence">`);
+    html += fieldHTML("Ending / CTA", `<input id="f_ending" value="${escapeHTML(d.ending || "")}" placeholder="e.g. Clear call to action">`);
+    html += fieldHTML("Recommended Duration", `<input id="f_duration" value="${escapeHTML(d.duration || "")}" placeholder="e.g. 30–60 seconds">`);
+    html += `<div class="full-width">${fieldHTML("Suitable Platforms",
+      `<input id="f_platforms" value="${escapeHTML((d.platforms || []).join(", "))}"
+        placeholder="TikTok, Instagram Reels, YouTube">`,
+      "Separate platforms with commas.")}</div>`;
+    html += close();
+
+    html += open("Scene Sequence");
+    html += `
+      <div class="full-width scene-list" id="sceneList">
+        ${(d.sceneSequence || []).map(sceneRowHTML).join("")}
+      </div>
+      <div class="full-width">
+        <button type="button" class="btn btn-secondary btn-tiny"
+          data-action="add-scene">＋ Add Scene</button>
+      </div>`;
+    html += close();
+  } else {
+    html += open(sectionNames[type]);
+    html += fieldHTML("Composition", `<input id="f_composition_v" value="${escapeHTML(d.composition || "")}" placeholder="e.g. Hero product framing">`);
+    html += fieldHTML("Camera", `<input id="f_camera_v" value="${escapeHTML(d.camera || "")}" placeholder="e.g. Slow dolly-in, macro close-ups">`);
+    html += fieldHTML("Lighting", `<input id="f_lighting_v" value="${escapeHTML(d.lighting || "")}" placeholder="e.g. Dramatic studio lighting">`);
+    html += fieldHTML("Color Palette", `<input id="f_palette" value="${escapeHTML(d.colorPalette || "")}" placeholder="e.g. Deep neutrals with warm highlights">`);
+    html += fieldHTML("Motion", `<input id="f_motion" value="${escapeHTML(d.motion || "")}" placeholder="e.g. Smooth and deliberate">`);
+    html += fieldHTML("Typography", `<input id="f_typography" value="${escapeHTML(d.typography || "")}" placeholder="e.g. Clean sans-serif">`);
+    html += fieldHTML("Transition", `<input id="f_transition" value="${escapeHTML(d.transition || "")}" placeholder="e.g. Slow cross-dissolves">`);
+    html += fieldHTML("Editing Rhythm", `<input id="f_rhythm" value="${escapeHTML(d.editingRhythm || "")}" placeholder="e.g. Unhurried, one hero moment per scene">`);
+    html += `<div class="full-width">${fieldHTML("Aspect Ratios",
+      `<input id="f_ratios" value="${escapeHTML((d.aspectRatios || []).join(", "))}"
+        placeholder="16:9, 9:16, 1:1">`,
+      "Separate ratios with commas.")}</div>`;
+    html += close();
+  }
+
+  /* References */
+  html += open("Reference Assets");
+  html += `
+    <div class="full-width ref-list" id="refList">
+      ${(item?.referenceAssets || []).map(ref => refRowHTML(type, ref)).join("")}
+    </div>
+    <div class="full-width ref-actions">
+      <button type="button" class="btn btn-secondary btn-tiny"
+        data-action="add-ref">＋ Add Reference</button>
+      <span class="field-hint">Upload files or link URLs. Uploaded images are resized and stored locally.</span>
+    </div>`;
+  html += close();
+
+  /* Prompt */
+  const promptTitle = {
+    characters: "Character Description Prompt",
+    environments: "Environment Prompt",
+    stories: "Story Generation Guidance",
+    "visual-templates": "Visual Direction Prompt"
+  }[type];
+
+  html += open("Prompt");
+  html += `<div class="full-width">${fieldHTML(promptTitle,
+    `<textarea id="f_prompt_base" rows="4"
+      placeholder="Main generation prompt...">${escapeHTML(item?.prompt?.base || "")}</textarea>`)}
+
+    <button type="button" class="btn btn-secondary btn-tiny"
+      data-action="gen-base">⚡ Generate from profile</button></div>`;
+
+  if (type === "characters") {
+    html += `<div class="full-width">${fieldHTML("Consistency Prompt",
+      `<textarea id="f_prompt_consistency" rows="4"
+        placeholder="Instructions that keep this character identical...">${escapeHTML(item?.prompt?.consistency || "")}</textarea>`)}
+
+      <button type="button" class="btn btn-secondary btn-tiny"
+        data-action="gen-consistency">⚡ Generate from visual identity</button></div>`;
+  }
+  html += close();
+
+  /* Status & metadata */
+  html += open("Status & Metadata");
+  html += fieldHTML("Status",
+    `<select id="f_status">
+      ${selectOptions([
+        { value: "active", label: "Active" },
+        { value: "draft", label: "Draft" },
+        { value: "archived", label: "Archived" }
+      ], item?.status || "active")}
+    </select>`);
+  html += fieldHTML("Version",
+    `<input id="f_version" value="${escapeHTML(item?.version || "1.0")}"
+      placeholder="1.0">`,
+    "Bump it when the asset changes, so old projects keep their snapshot.");
+  html += `<div class="full-width">${fieldHTML("Favorite",
+    `<label class="checkbox-label">
+      <input type="checkbox" id="f_favorite" ${item?.isFavorite ? "checked" : ""}>
+      <span>Mark as favorite</span>
+    </label>`)}</div>`;
+  html += close();
+
+  $("editorFields").innerHTML = html;
+  setSubcategoryDatalist();
+  updateThumbPreview();
+}
+
+function setSubcategoryDatalist() {
+  const type = $("f_type").value;
+  const category = $("f_category").value;
+  const suggestions = SUBCATEGORY_SUGGESTIONS[`${type}:${category}`] || [];
+
+  $("subcategoryOptions").innerHTML = suggestions.map(value =>
+    `<option value="${escapeHTML(value)}"></option>`
+  ).join("");
+}
+
+function updateThumbPreview() {
+  const wrap = $("thumbPreview");
+  const url = $("f_thumbnail")?.value.trim() || "";
+  wrap.innerHTML = url
+    ? `<img src="${escapeHTML(url)}" alt="" onerror="this.style.display='none'">`
+    : "";
+}
+
+function appendRefRow(ref) {
+  const type = $("f_type").value;
+  $("refList").insertAdjacentHTML("beforeend", refRowHTML(type, ref));
+}
+
+function readRefs() {
+  return [...document.querySelectorAll(".ref-row")].map(row => ({
+    viewType: row.querySelector(".ref-type").value,
+    label: row.querySelector(".ref-label").value.trim(),
+    url: row.querySelector(".ref-url").value.trim()
+  })).map(normalizeRef).filter(Boolean);
+}
+
+function readScenes() {
+  return [...document.querySelectorAll(".scene-row")].map(row => ({
+    title: row.querySelector(".scene-title").value.trim(),
+    description: row.querySelector(".scene-desc").value.trim()
+  })).filter(scene => scene.title || scene.description);
+}
+
+function readTypeData(type, existing) {
+  const data = createEmptyData(type);
+
+  if (type === "characters") {
+    data.age = $("f_age").value.trim();
+    data.gender = $("f_gender").value.trim();
+    data.origin = $("f_origin").value.trim();
+    data.personality = splitList($("f_personality").value);
+    data.appearance = {
+      hair: $("f_hair").value.trim(),
+      eyes: $("f_eyes").value.trim(),
+      face: $("f_face").value.trim(),
+      body: $("f_body").value.trim(),
+      outfit: $("f_outfit").value.trim(),
+      accessories: $("f_accessories").value.trim()
+    };
+    data.voice = {
+      quality: $("f_voice_quality").value.trim(),
+      accent: $("f_voice_accent").value.trim(),
+      tempo: $("f_voice_tempo").value,
+      intonation: $("f_voice_intonation").value.trim()
+    };
+    data.visualIdentity = {
+      fixedFeatures: splitLines($("f_fixed_features").value),
+      notes: $("f_vi_notes").value.trim()
+    };
+  } else if (type === "environments") {
+    data.visualStyle = $("f_visual_style").value.trim();
+    data.atmosphere = {
+      mood: $("f_mood").value.trim(),
+      timeOfDay: $("f_timeofday").value.trim(),
+      weather: $("f_weather").value.trim()
+    };
+    data.lighting = $("f_lighting_env").value.trim();
+    data.composition = $("f_composition_env").value.trim();
+    data.cameraGuidance = $("f_camera_guidance").value.trim();
+  } else if (type === "stories") {
+    data.objective = $("f_objective").value.trim();
+    data.hook = $("f_hook").value.trim();
+    data.narrative = $("f_narrative").value.trim();
+    data.sceneSequence = readScenes();
+    data.emotionalDirection = $("f_emotional").value.trim();
+    data.ending = $("f_ending").value.trim();
+    data.duration = $("f_duration").value.trim();
+    data.platforms = splitList($("f_platforms").value);
+  } else {
+    data.composition = $("f_composition_v").value.trim();
+    data.camera = $("f_camera_v").value.trim();
+    data.lighting = $("f_lighting_v").value.trim();
+    data.colorPalette = $("f_palette").value.trim();
+    data.motion = $("f_motion").value.trim();
+    data.typography = $("f_typography").value.trim();
+    data.transition = $("f_transition").value.trim();
+    data.editingRhythm = $("f_rhythm").value.trim();
+    data.aspectRatios = splitList($("f_ratios").value);
+  }
+
+  data.extra = existing?.data?.extra || {};
+  return data;
+}
+
+function openEditor(id = null) {
+  const item = id ? getItem(id) : null;
+
+  $("editorTitle").textContent = item
+    ? `Edit ${TYPE_LABELS[item.type]}`
+    : "Add Collection";
+
+  $("editorSubtitle").textContent = item
+    ? "Update this reusable creative asset."
+    : "Create a reusable creative asset for your projects.";
+
+  $("itemId").value = item ? item.id : "";
+  buildEditorFields(item ? item.type : "characters", item);
+
+  closeModal("detailModal");
+  openModal("editorModal");
+
+  $("editorModal").querySelector(".modal").scrollTop = 0;
+}
+
+function handleSave(event) {
+  event.preventDefault();
+
+  const id = $("itemId").value;
+  const existing = id ? getItem(id) : null;
+  const type = $("f_type").value;
+  const now = new Date().toISOString();
+
+  const item = normalizeItem({
+    id: existing?.id || makeId(type),
+    type,
+    name: $("f_name").value.trim(),
+    category: $("f_category").value,
+    subcategory: $("f_subcategory").value.trim(),
+    description: $("f_description").value.trim(),
+    tags: splitList($("f_tags").value),
+    thumbnail: $("f_thumbnail").value.trim(),
+    status: $("f_status").value,
+    version: $("f_version").value.trim() || "1.0",
+    isFavorite: $("f_favorite").checked,
+    prompt: {
+      base: $("f_prompt_base").value.trim(),
+      consistency: type === "characters" ? $("f_prompt_consistency").value.trim() : ""
+    },
+    referenceAssets: readRefs(),
+    data: readTypeData(type, existing),
+    source: existing?.source || "custom",
+    createdAt: existing?.createdAt || now,
+    updatedAt: now,
+    usageCount: existing?.usageCount || 0,
+    lastUsedAt: existing?.lastUsedAt || null
+  });
+
+  if (!item.name || !item.description) {
+    showToast("Please complete Name and Description.");
+    return;
+  }
+
+  if (existing) {
+    libraryData = libraryData.map(old => old.id === id ? item : old);
+    showToast(`${TYPE_LABELS[type]} updated.`);
+  } else {
+    libraryData.push(item);
+    showToast(`${TYPE_LABELS[type]} created.`);
+  }
+
+  saveData();
+  updateSubcategoryOptions();
+  renderLibrary();
+  closeModal("editorModal");
+}
+
+/* =========================================================
+   IMAGE UPLOAD (resized and stored locally)
+   ========================================================= */
+
+function processImageFile(file, callback) {
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const dataUrl = reader.result;
+
+    if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:image")) {
+      showToast("Only image files can be added.");
+      return;
+    }
+    if (dataUrl.length < 300000) {
+      callback(dataUrl);
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => {
+      const max = 900;
+      let width = img.width;
+      let height = img.height;
+
+      if (width > max || height > max) {
+        const scale = Math.min(max / width, max / height);
+        width = Math.max(1, Math.round(width * scale));
+        height = Math.max(1, Math.round(height * scale));
+      }
+
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+
+        let out = canvas.toDataURL("image/jpeg", 0.82);
+        if (out.length >= dataUrl.length) out = dataUrl;
+        callback(out);
+      } catch {
+        callback(dataUrl);
+      }
+    };
+    img.onerror = () => callback(dataUrl);
+    img.src = dataUrl;
+  };
+
+  reader.onerror = () => {
+    alert("Unable to read the selected file.");
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function handleUploadedFile(dataUrl) {
+  if (!uploadTarget) return;
+
+  if (uploadTarget.kind === "thumb") {
+    $("f_thumbnail").value = dataUrl;
+    updateThumbPreview();
+    showToast("Thumbnail image loaded.");
+  } else if (uploadTarget.kind === "ref") {
+    const rows = [...document.querySelectorAll(".ref-row")];
+    const row = rows[uploadTarget.index];
+
+    if (row) {
+      row.querySelector(".ref-url").value = dataUrl;
+      const thumb = row.querySelector(".ref-thumb");
+      thumb.innerHTML = `<img src="${escapeHTML(dataUrl)}" alt="">`;
+    }
+
+    if (!$("f_thumbnail").value.trim()) {
+      $("f_thumbnail").value = dataUrl;
+      updateThumbPreview();
+    }
+
+    showToast("Reference image added.");
+  }
+
+  uploadTarget = null;
+}
+
+/* =========================================================
+   IMPORT AND EXPORT
+   ========================================================= */
 
 function exportLibrary() {
   downloadJSON({
     app: "WOKAI",
-    formatVersion: 1,
+    formatVersion: 2,
     exportType: "creative-library",
     exportedAt: new Date().toISOString(),
     items: libraryData
@@ -915,21 +3099,15 @@ function importLibrary(file) {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-
-      const imported = Array.isArray(parsed)
-        ? parsed
-        : parsed.items;
+      const imported = Array.isArray(parsed) ? parsed : parsed.items;
 
       if (!Array.isArray(imported)) {
         throw new Error("Invalid library format.");
       }
 
-      const valid = imported.filter(item =>
-        item &&
-        typeof item.id === "string" &&
-        Object.hasOwn(TYPE_LABELS, item.type) &&
-        typeof item.name === "string"
-      );
+      const valid = imported
+        .map(normalizeItem)
+        .filter(item => item && item.name !== "Untitled");
 
       if (!valid.length) {
         throw new Error("No valid collection items found.");
@@ -942,21 +3120,12 @@ function importLibrary(file) {
 
       if (!confirmed) return;
 
-      const map = new Map(
-        libraryData.map(item => [item.id, item])
-      );
+      const map = new Map(libraryData.map(item => [item.id, item]));
 
       valid.forEach(item => {
         const safeItem = {
           ...item,
-          tags: Array.isArray(item.tags) ? item.tags : [],
-          metadata: item.metadata &&
-            typeof item.metadata === "object" &&
-            !Array.isArray(item.metadata)
-              ? item.metadata
-              : {},
-          source: "custom",
-          owner: "local",
+          source: "imported",
           updatedAt: new Date().toISOString()
         };
 
@@ -989,51 +3158,63 @@ function importLibrary(file) {
   reader.readAsText(file);
 }
 
-/* EVENTS */
+/* =========================================================
+   EVENTS
+   ========================================================= */
 
 function bindEvents() {
 
   $("addBtn").addEventListener("click", () => openEditor());
-
   $("collectionForm").addEventListener("submit", handleSave);
 
-  $("addMetadataBtn").addEventListener("click", () => {
-    addMetadataRow();
-  });
-
   $("searchInput").addEventListener("input", renderLibrary);
-
   $("subcategoryFilter").addEventListener("change", renderLibrary);
+  $("statusFilter").addEventListener("change", renderLibrary);
   $("sourceFilter").addEventListener("change", renderLibrary);
   $("sortFilter").addEventListener("change", renderLibrary);
 
+  document.querySelectorAll(".pill").forEach(button => {
+    button.addEventListener("click", () => setPill(button.dataset.pill));
+  });
+
   $("resetFilterBtn").addEventListener("click", () => {
     $("searchInput").value = "";
-    $("subcategoryFilter").value = "all";
     $("sourceFilter").value = "all";
+    $("statusFilter").value = "all";
     $("sortFilter").value = "name";
+    activePill = "all";
+
+    document.querySelectorAll(".pill").forEach(button => {
+      button.classList.toggle("active", button.dataset.pill === "all");
+    });
 
     updateSubcategoryOptions();
     renderLibrary();
   });
 
-  document.querySelectorAll(".category-card, .category-nav")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        setCategory(button.dataset.category);
-      });
+  document.querySelectorAll(".category-card, .category-nav").forEach(button => {
+    button.addEventListener("click", () => {
+      setCategory(button.dataset.category);
     });
-
-  $("libraryGrid").addEventListener("click", event => {
-    const button = event.target.closest("[data-action]");
-    if (!button) return;
-
-    const { action, id } = button.dataset;
-
-    if (action === "detail") showDetail(id);
-    if (action === "select") toggleSelection(id);
   });
 
+  /* Collection grid */
+  $("libraryGrid").addEventListener("click", event => {
+    const button = event.target.closest("[data-action]");
+
+    if (button) {
+      const { action, id } = button.dataset;
+      if (action === "detail") showDetail(id);
+      if (action === "select") toggleSelection(id);
+      if (action === "favorite") toggleFavorite(id);
+      return;
+    }
+
+    const card = event.target.closest(".library-card");
+    if (card) showDetail(card.dataset.id);
+  });
+
+  /* Detail modal */
   $("detailContent").addEventListener("click", event => {
     const button = event.target.closest("[data-action]");
     if (!button) return;
@@ -1044,8 +3225,14 @@ function bindEvents() {
     if (action === "duplicate") duplicateItem(id);
     if (action === "delete") deleteItem(id);
     if (action === "select") toggleSelection(id);
+    if (action === "favorite") toggleFavorite(id);
+    if (action === "copy") {
+      const text = copyStore[button.dataset.copyKey] || "";
+      if (text) copyText(text, button.dataset.copyKey === "base" ? "Prompt" : "Consistency prompt");
+    }
   });
 
+  /* Selection modal */
   $("selectionContent").addEventListener("click", event => {
     const button = event.target.closest("[data-action]");
     if (!button) return;
@@ -1060,18 +3247,14 @@ function bindEvents() {
 
   $("clearSelectionBtn").addEventListener("click", () => {
     if (!confirm("Clear all selected collections?")) return;
-
-    selectedIds = [];
-
+    selectedRefs = [];
     saveSelection();
     renderLibrary();
     showSelection();
-
     showToast("Selection cleared.");
   });
 
   $("exportSelectionBtn").addEventListener("click", exportSelection);
-
   $("exportBtn").addEventListener("click", exportLibrary);
 
   $("importBtn").addEventListener("click", () => {
@@ -1082,17 +3265,127 @@ function bindEvents() {
     importLibrary(event.target.files[0]);
   });
 
-  document.addEventListener("click", event => {
-    const closeButton = event.target.closest("[data-close]");
+  /* Editor — dynamic fields */
+  $("editorFields").addEventListener("change", event => {
+    if (event.target.id === "f_type") {
+      const keep = {
+        name: $("f_name").value,
+        subcategory: $("f_subcategory").value,
+        description: $("f_description").value,
+        tags: $("f_tags").value,
+        thumbnail: $("f_thumbnail").value,
+        promptBase: $("f_prompt_base").value
+      };
 
-    if (closeButton) {
-      closeModal(closeButton.dataset.close);
+      buildEditorFields(event.target.value, null);
+
+      $("f_name").value = keep.name;
+      $("f_subcategory").value = keep.subcategory;
+      $("f_description").value = keep.description;
+      $("f_tags").value = keep.tags;
+      $("f_thumbnail").value = keep.thumbnail;
+      $("f_prompt_base").value = keep.promptBase;
+      updateThumbPreview();
     }
 
-    const removeButton = event.target.closest(".remove-meta");
+    if (event.target.id === "f_category") {
+      setSubcategoryDatalist();
+    }
 
-    if (removeButton) {
-      removeButton.closest(".metadata-row").remove();
+    if (event.target.id === "f_thumbnail") {
+      updateThumbPreview();
+    }
+  });
+
+  $("editorFields").addEventListener("click", event => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+
+    const action = button.dataset.action;
+
+    if (action === "add-ref") {
+      appendRefRow();
+    }
+
+    if (action === "remove-ref") {
+      button.closest(".ref-row").remove();
+    }
+
+    if (action === "add-scene") {
+      $("sceneList").insertAdjacentHTML("beforeend", sceneRowHTML());
+    }
+
+    if (action === "remove-scene") {
+      button.closest(".scene-row").remove();
+    }
+
+    if (action === "upload-thumb") {
+      uploadTarget = { kind: "thumb" };
+      $("fileInput").click();
+    }
+
+    if (action === "upload-ref") {
+      const rows = [...document.querySelectorAll(".ref-row")];
+      uploadTarget = { kind: "ref", index: rows.indexOf(button.closest(".ref-row")) };
+      $("fileInput").click();
+    }
+
+    if (action === "gen-base" || action === "gen-consistency") {
+      const type = $("f_type").value;
+      const id = $("itemId").value;
+      const existing = id ? getItem(id) : null;
+
+      const draft = normalizeItem({
+        id: existing?.id || "draft",
+        type,
+        name: $("f_name").value.trim() || "This character",
+        category: $("f_category").value,
+        subcategory: $("f_subcategory").value.trim(),
+        description: $("f_description").value.trim(),
+        tags: splitList($("f_tags").value),
+        prompt: {
+          base: $("f_prompt_base").value.trim(),
+          consistency: type === "characters"
+            ? $("f_prompt_consistency").value.trim()
+            : ""
+        },
+        data: readTypeData(type, existing),
+        source: existing?.source || "custom"
+      });
+
+      if (action === "gen-base") {
+        const text = generateBasePrompt(draft);
+        if (text) {
+          $("f_prompt_base").value = text;
+          showToast("Prompt generated — review and adjust it.");
+        } else {
+          showToast("Fill in the profile fields first.");
+        }
+      } else {
+        const text = generateConsistencyPrompt(draft);
+        if (text) {
+          $("f_prompt_consistency").value = text;
+          showToast("Consistency prompt generated — review and adjust it.");
+        } else {
+          showToast("Add fixed features in Visual Identity first.");
+        }
+      }
+    }
+  });
+
+  $("fileInput").addEventListener("change", event => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    processImageFile(file, handleUploadedFile);
+    event.target.value = "";
+  });
+
+  /* Generic modal handling */
+  document.addEventListener("click", event => {
+    const closeButton = event.target.closest("[data-close]");
+    if (closeButton) {
+      closeModal(closeButton.dataset.close);
     }
   });
 
@@ -1111,7 +3404,9 @@ function bindEvents() {
   });
 }
 
-/* INITIALIZATION */
+/* =========================================================
+   INITIALIZATION
+   ========================================================= */
 
 function initializeLibrary() {
   loadData();
@@ -1120,24 +3415,55 @@ function initializeLibrary() {
   updateStats();
   renderLibrary();
 
-  console.log("WOKAI Creative Library v1.1 initialized.");
+  console.log("WOKAI Creative Library v2.0 initialized.");
 }
 
-/* PUBLIC API FOR OTHER WOKAI MODULES */
+/* =========================================================
+   PUBLIC API FOR OTHER WOKAI MODULES
+   Shared selection API — Phase 6 (Cross-Library Selection)
+   and Phase 7 (AI Director) consume this interface.
+   ========================================================= */
 
 window.WOKAILibrary = {
-  getAll: () => [...libraryData],
+  getAll: () => JSON.parse(JSON.stringify(libraryData)),
 
   getByType: type =>
-    libraryData.filter(item => item.type === type),
+    JSON.parse(JSON.stringify(
+      libraryData.filter(item => item.type === type)
+    )),
 
-  getById: id =>
-    getItem(id),
+  getById: id => {
+    const item = getItem(id);
+    return item ? JSON.parse(JSON.stringify(item)) : null;
+  },
 
+  /* Flat list of selected items (all types). */
   getSelected: () =>
-    selectedIds.map(id => getItem(id)).filter(Boolean),
+    selectedRefs.map(ref => getItem(ref.id)).filter(Boolean)
+      .map(item => JSON.parse(JSON.stringify(item))),
+
+  /* Selection references with pinned versions (project snapshots). */
+  getSelectedRefs: () => [...selectedRefs],
+
+  /* Grouped Creative Configuration:
+     multiple characters and environments, main story + visual. */
+  getCreativeConfig: () => {
+    const items = selectedRefs
+      .map(ref => getItem(ref.id)).filter(Boolean);
+
+    return {
+      characters: items.filter(item => item.type === "characters"),
+      environments: items.filter(item => item.type === "environments"),
+      story: items.find(item => item.type === "stories") || null,
+      visual: items.find(item => item.type === "visual-templates") || null
+    };
+  },
 
   select: toggleSelection,
+
+  generateBasePrompt,
+
+  generateConsistencyPrompt,
 
   refresh: renderLibrary
 };
