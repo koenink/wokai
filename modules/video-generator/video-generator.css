@@ -826,3 +826,401 @@
   border-color: #c5f36a;
   outline: none;
 }
+
+/* =========================================
+   CREATIVE CONFIGURATION (Phase 6)
+   ========================================= */
+
+.config-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.config-slot {
+  border: 1px solid #354039;
+  background: #131814;
+  border-radius: 10px;
+  padding: 13px;
+}
+
+.slot-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slot-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #24350f;
+  border: 1px solid #3f5c1d;
+  color: #c5f36a;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.slot-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.slot-head strong {
+  display: block;
+  font-size: 12px;
+}
+
+.slot-head small {
+  display: block;
+  color: #8fa391;
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+.slot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 11px;
+  min-height: 26px;
+}
+
+.config-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #26301c;
+  border: 1px solid #39482a;
+  border-radius: 999px;
+  padding: 5px 8px 5px 11px;
+  font-size: 11px;
+  color: #cfe3a9;
+}
+
+.config-chip small {
+  color: #8fa391;
+}
+
+.config-chip button {
+  border: 0;
+  background: transparent;
+  color: #d88c7d;
+  font-size: 13px;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.slot-empty {
+  color: #6e7d6f;
+  font-size: 11px;
+  font-style: italic;
+}
+
+.config-note {
+  display: block;
+  color: #8fa391;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.config-note a {
+  color: #c5f36a;
+  font-weight: 700;
+}
+
+/* ---------- Modals (picker + player) ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  padding: 25px;
+  background: rgba(4, 8, 5, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  width: min(620px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  position: relative;
+  background: #131814;
+  border: 1px solid #354039;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.modal-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.modal-head-row h3 {
+  font-size: 16px;
+}
+
+.modal-close {
+  border: 0;
+  background: none;
+  color: #aab5ac;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.picker-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.picker-toolbar input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #354039;
+  background: #0f1411;
+  color: white;
+  border-radius: 7px;
+  padding: 9px;
+  font-size: 12px;
+}
+
+.picker-toolbar select {
+  border: 1px solid #354039;
+  background: #0f1411;
+  color: white;
+  border-radius: 7px;
+  padding: 9px;
+  font-size: 11px;
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.picker-empty {
+  color: #8fa391;
+  font-size: 12px;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.picker-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  border: 1px solid #354039;
+  background: #0f1411;
+  border-radius: 9px;
+  padding: 11px 13px;
+  color: white;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.picker-card:hover {
+  border-color: #6a8a4a;
+}
+
+.picker-card.selected {
+  border-color: #c5f36a;
+  background: #1b2413;
+}
+
+.picker-symbol {
+  font-size: 18px;
+  color: #c5f36a;
+}
+
+.picker-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.picker-info strong {
+  display: block;
+  font-size: 13px;
+}
+
+.picker-info small {
+  display: block;
+  color: #8fa391;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.picker-check {
+  color: #c5f36a;
+  font-size: 15px;
+  opacity: 0;
+}
+
+.picker-card.selected .picker-check {
+  opacity: 1;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.player-modal {
+  width: min(460px, 100%);
+  text-align: center;
+}
+
+.player-modal video {
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 10px;
+  background: #000;
+}
+
+.player-status {
+  margin-top: 12px;
+  color: #c5f36a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- Project Timeline (Phase 7) ---------- */
+
+.timeline-strip {
+  display: flex;
+  gap: 3px;
+  margin: 12px 0 14px;
+}
+
+.tl-block {
+  height: 34px;
+  min-width: 18px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  border: 1px solid #354039;
+  background: #1a201b;
+  color: #7d8c7d;
+}
+
+.tl-block.ready {
+  background: #26351a;
+  border-color: #527a2e;
+  color: #c5f36a;
+}
+
+.tl-block.missing {
+  border-style: dashed;
+}
+
+.tl-clip {
+  border: 1px solid #354039;
+  background: #131814;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+.tl-clip-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tl-clip-head strong {
+  color: #c5f36a;
+  font-size: 11px;
+}
+
+.tl-clip-head > span {
+  color: #aab5ac;
+  font-size: 11px;
+}
+
+.tl-status {
+  margin-left: auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.tl-status.ready {
+  background: #26351a;
+  color: #c5f36a;
+}
+
+.tl-status.missing {
+  background: #2a2118;
+  color: #d8a97d;
+}
+
+.tl-clip-body video {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 8px;
+  background: #000;
+}
+
+.attach-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px;
+  border: 1px dashed #4a5a48;
+  border-radius: 8px;
+  color: #aab5ac;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.attach-btn:hover {
+  border-color: #c5f36a;
+  color: #c5f36a;
+}
+
+.tl-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tl-filename {
+  color: #8fa391;
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1050px) {
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+}
