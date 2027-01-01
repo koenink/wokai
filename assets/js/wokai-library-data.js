@@ -27,6 +27,20 @@
   function readItems() {
     if (cache) return cache;
 
+    /* Isi koleksi bawaan walau halaman Library belum pernah dibuka. */
+    try {
+      var old = localStorage.getItem(STORAGE_KEY);
+      var st = old ? WOKAIStore.parse(old) : { formatVersion: 2, items: [], seededIds: [] };
+      if (!Array.isArray(st) && !localStorage.getItem("wokai_creative_library_v1")) {
+        var seen = new Set(st.seededIds || []), have = new Set(st.items.map(function (i) { return i.id; })), n = 0;
+        SEED_DATA.forEach(function (s) {
+          if (seen.has(s.id) || have.has(s.id)) return;
+          st.items.push(s); seen.add(s.id); n++;
+        });
+        if (n) { st.seededIds = Array.from(seen); WOKAIStore.save(STORAGE_KEY, st); }
+      }
+    } catch (error) { console.warn(error); }
+
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
@@ -34,7 +48,7 @@
         return cache;
       }
 
-      var parsed = JSON.parse(raw);
+      var parsed = WOKAIStore.parse(raw);
       var items = Array.isArray(parsed) ? parsed : parsed.items;
       cache = Array.isArray(items) ? items : [];
     } catch (error) {
@@ -48,18 +62,18 @@
   function writeItems(items) {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      var parsed = raw ? JSON.parse(raw) : {};
+      var parsed = raw ? WOKAIStore.parse(raw) : {};
 
       if (Array.isArray(parsed)) {
         /* Storage written as a bare array (very old format). */
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        WOKAIStore.save(STORAGE_KEY, {
           formatVersion: 2,
           items: items,
           seededIds: parsed.seededIds || []
-        }));
+        });
       } else {
         parsed.items = items;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        WOKAIStore.save(STORAGE_KEY, parsed);
       }
     } catch (error) {
       console.warn("WOKAIData: library storage could not be written.", error);
@@ -175,7 +189,10 @@
     return line;
   }
 
+  WOKAIStore.ready.then(function () { cache = null; });
+
   window.WOKAIData = {
+    promptFor: function (id) { var i = byId(id); return i ? WOKAIStore.prompts(i) : null; },
     getCharacters: function () { return byType("characters"); },
     getEnvironments: function () { return byType("environments"); },
     getStories: function () { return byType("stories"); },
