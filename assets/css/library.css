@@ -399,6 +399,8 @@ button {
 }
 
 .card-preview img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1346,4 +1348,17 @@ button {
   .metadata-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* Preview image overlays the fallback symbol */
+.detail-hero {
+  position: relative;
+}
+
+.detail-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

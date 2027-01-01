@@ -34,6 +34,14 @@ document.addEventListener("DOMContentLoaded", () => {
     return clean.length > max ? clean.slice(0, max - 1).trimEnd() + "…" : clean;
   }
 
+  /* Library thumbnails are stored relative to the project root;
+     this module lives two levels down. */
+  function assetUrl(pathname) {
+    if (!pathname) return "";
+    if (/^(https?:|data:|blob:)/.test(pathname)) return pathname;
+    return "../../" + pathname.replace(/^\.?\//, "");
+  }
+
   function getDuration() {
     if (getValue("duration") === "custom") {
       return Math.max(5, Math.min(600, Number(getValue("customDuration")) || 30));
@@ -161,13 +169,16 @@ document.addEventListener("DOMContentLoaded", () => {
       wrap.innerHTML = items.length
         ? items.map(item => `
             <span class="config-chip">
+              ${item.thumbnail
+                ? `<img class="chip-thumb" src="${escapeHTML(assetUrl(item.thumbnail))}" alt="" loading="lazy">`
+                : ""}
               <span>${escapeHTML(item.name)}</span>
               <small>v${escapeHTML(item.version)}</small>
               <button type="button" title="Hapus"
                 data-remove-config="${escapeHTML(item.id)}">×</button>
             </span>
           `).join("")
-        : `<span class="slot-empty">Belum ada pilihan</span>`;
+        : `<span class="slot-empty">Belum ada pilihan — klik Select atau ✨ Auto-Configure</span>`;
     });
   }
 
@@ -216,6 +227,135 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   window.addEventListener("pageshow", refreshCreativeUI);
+
+  /* ---------- Auto-Configure ----------
+     Deterministic mapping from what the user already filled in
+     (product, objective, presenter, visual style) to library assets.
+     No AI, no API — same inputs always give the same configuration. */
+
+  const AUTO_STORY = {
+    "Product Showcase": "story-004",
+    "Problem to Solution": "story-006",
+    "Product Review": "story-007",
+    "Unboxing": "story-010",
+    "UGC Testimonial": "story-028",
+    "Soft Selling": "story-026",
+    "Direct Selling": "story-027"
+  };
+
+  const AUTO_ENV_RULES = [
+    { env: "env-001", words: ["dapur", "masak", "kopi", "minuman", "makanan", "kuliner", "tumbler", "botol", "blender", "juicer", "kitchen", "coffee", "drink", "food", "thermos"] },
+    { env: "env-006", words: ["gadget", "smartphone", "handphone", "ponsel", "elektronik", "laptop", "kamera", "teknologi", "digital", "aplikasi", "charger", "earbud", "speaker", "headphone", "tech", "android", "tablet"] },
+    { env: "env-009", words: ["fashion", "baju", "pakaian", "busana", "outfit", "sepatu", "tas ", "dress", "hijab", "kemeja", "kaos", "jam tangan", "aksesoris"] },
+    { env: "env-020", words: ["skincare", "kosmetik", "kecantikan", "beauty", "serum", "makeup", "parfum", "perawatan", "cream", "lotion"] },
+    { env: "env-012", words: ["travel", "outdoor", "olahraga", "sport", "adventure", "petualangan", "liburan", "pantai", "kemping", "camping", "hiking", "sepeda", "yoga", "trekking"] }
+  ];
+
+  const AUTO_VISUAL = {
+    "UGC Natural": "visual-002",
+    "Cinematic": "visual-001",
+    "Minimalist": "visual-003",
+    "Luxury Product Advertisement": "visual-001"
+  };
+
+  function autoConfigure() {
+    if (!window.WOKAIData) {
+      alert("Creative Library belum tersedia. Buka halaman Creative Library sekali, lalu kembali ke sini.");
+      return false;
+    }
+
+    const data = getProjectData();
+    const text = `${data.productName} ${data.description}`.toLowerCase();
+    const picks = [];
+
+    const add = id => {
+      if (id && WOKAIData.getById(id)) picks.push(id);
+    };
+
+    /* Character — from presenter choice + product category */
+    const isTech = AUTO_ENV_RULES[1].words.some(word => text.includes(word));
+
+    if (data.presenterFallback === "Professional Presenter") {
+      add("char-001");
+    } else if (data.presenterFallback === "AI Avatar") {
+      add("char-017");
+    } else if (data.presenterFallback !== "No presenter — product only") {
+      add(isTech ? "char-005" : "char-002");
+    }
+
+    /* Environment — first matching keyword group, else the safe studio */
+    const matchedEnv = AUTO_ENV_RULES.find(rule =>
+      rule.words.some(word => text.includes(word))
+    );
+    add(matchedEnv ? matchedEnv.env : "env-020");
+
+    /* Story — from objective */
+    add(AUTO_STORY[data.objective] || "story-004");
+
+    /* Visual — from fallback visual style */
+    add(AUTO_VISUAL[data.visualStyle] || "visual-001");
+
+    /* Replace the four configuration slots with the picks. */
+    WOKAIData.getSelectionRefs().forEach(ref => {
+      WOKAIData.removeFromSelection(ref.id);
+    });
+    picks.forEach(id => WOKAIData.toggleSelection(id));
+
+    refreshCreativeUI();
+
+    const button = $("autoConfigureBtn");
+    button.textContent = "✨ Tersimpan!";
+    setTimeout(() => {
+      button.textContent = "✨ Auto-Configure";
+    }, 1600);
+
+    return true;
+  }
+
+  $("autoConfigureBtn").addEventListener("click", autoConfigure);
+
+  /* ---------- Sample Project ----------
+     One click: a complete example product + auto configuration +
+     generated plan, so a first-time user sees the full result. */
+
+  const SAMPLE_PROJECT = {
+    productName: "HydroJug Traveler Tumbler",
+    productDescription: "Tumbler stainless 500ml dengan lapisan pendingin ganda, menjaga minuman tetap dingin hingga 12 jam. Tutup magnetik anti-tumpah dan desain ringan untuk dibawa ke mana saja.",
+    objective: "Problem to Solution",
+    visualStyle: "UGC Natural",
+    presenterFallback: "UGC Presenter",
+    creativeNotes: "Suasana pagi yang cerah di dapur rumahan; presenter berbicara santai ke kamera.",
+    voStyle: "Friendly and conversational",
+    musicStyle: "Upbeat commercial"
+  };
+
+  function loadSampleProject() {
+    $("productName").value = SAMPLE_PROJECT.productName;
+    $("productDescription").value = SAMPLE_PROJECT.productDescription;
+    $("productUrl").value = "";
+
+    const objective = document.querySelector(
+      `input[name="objective"][value="${SAMPLE_PROJECT.objective}"]`
+    );
+    if (objective) objective.checked = true;
+
+    $("visualStyle").value = SAMPLE_PROJECT.visualStyle;
+    $("presenterFallback").value = SAMPLE_PROJECT.presenterFallback;
+    $("creativeNotes").value = SAMPLE_PROJECT.creativeNotes;
+    $("voStyle").value = SAMPLE_PROJECT.voStyle;
+    $("musicStyle").value = SAMPLE_PROJECT.musicStyle;
+
+    /* Fresh sample: drop any previous metadata so it regenerates. */
+    projectStore.metadata = null;
+    ["metaTitle", "metaAlt", "metaDesc", "metaHashtags", "metaTags"].forEach(id => {
+      $(id).value = "";
+    });
+
+    autoConfigure();
+    form.requestSubmit();
+  }
+
+  $("loadSampleBtn").addEventListener("click", loadSampleProject);
 
   /* ---------- Library picker modal ---------- */
 
@@ -287,7 +427,9 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.innerHTML = items.map(item => `
       <button type="button" class="picker-card ${selectedIds.has(item.id) ? "selected" : ""}"
         data-picker-id="${escapeHTML(item.id)}">
-        <span class="picker-symbol">${info.symbol}</span>
+        <span class="picker-thumb">${info.symbol}${item.thumbnail
+          ? `<img src="${escapeHTML(assetUrl(item.thumbnail))}" alt="" loading="lazy" onerror="this.remove()">`
+          : ""}</span>
         <span class="picker-info">
           <strong>${escapeHTML(item.name)}</strong>
           <small>${escapeHTML(item.subcategory || "—")} · v${escapeHTML(item.version)}</small>

@@ -169,6 +169,9 @@ WOKAILibrary.generateConsistencyPrompt(item)
 - [x] Cross-Library Selection — Creative Configuration UI (Phase 6): pilih Characters (multi) + Environments (multi) + Story Template (satu) + Visual Template (satu) dari library via picker modal; selection tersinkron dua arah dengan halaman Library (project snapshot dengan versi terkunci); Story Template membangun Storyboard, Environment bergilir per scene di prompt klip, Visual Template menambah style/lighting/palette
 - [x] Metadata & SEO generator — judul + alternatif, deskripsi, hashtag, tags per platform; bisa diedit; tersimpan di project
 - [x] Project Editor — Project Timeline (Phase 7 lite): lampirkan file hasil generate per klip, pratinjau inline, Play All, status klip, Export Project JSON (config + metadata + scenes + prompt per klip)
+- [x] Visual-first — gambar preview untuk seluruh 73 aset built-in (`assets/library/<type>/<id>.jpg`), dipakai di kartu library, detail, picker, dan chip konfigurasi; otomatis diadopsi untuk pengguna lama yang belum punya thumbnail
+- [x] Auto-Configure — isi Creative Configuration otomatis dari produk, tujuan, presenter, dan gaya visual (deterministik, tanpa AI); tombol **Muat Proyek Contoh** untuk melihat hasil lengkap dalam satu klik
+- [x] Perbaikan penyimpanan — data koleksi kini disimpan *setelah* dimuat (sebelumnya jalur upgrade v2.0→v2.1 bisa menimpa koleksi dengan daftar kosong), plus self-heal bila storage ditemukan kosong
 - [ ] AI Director / Chat AI Bridge integration (Phase 7 penuh)
 - [ ] Cloud & membership (database, user-owned library, tenant isolation)
 

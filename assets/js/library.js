@@ -258,7 +258,7 @@ function seedCharacter(id, name, category, subcategory, description, tags, data,
     category,
     subcategory,
     description,
-    thumbnail: "",
+    thumbnail: `assets/library/characters/${id}.jpg`,
     referenceAssets: [],
     tags,
     prompt,
@@ -1093,7 +1093,7 @@ function seedItem(type, id, name, category, subcategory, description, tags, data
     category,
     subcategory,
     description,
-    thumbnail: "",
+    thumbnail: `assets/library/${type}/${id}.jpg`,
     referenceAssets: [],
     tags,
     prompt: { base: prompt, consistency: "" },
@@ -2466,6 +2466,8 @@ function offerSeedItems(items) {
   return added;
 }
 
+/* Returns { items, needsSave }. Never persists directly: libraryData is
+   only assigned by the caller, so saving here would write an empty list. */
 function loadStoredLibrary() {
   /* 1. Current v2 storage */
   try {
@@ -2481,12 +2483,34 @@ function loadStoredLibrary() {
           Array.isArray(parsed.seededIds) ? parsed.seededIds : BASE_SEED_IDS
         );
 
-        if (offerSeedItems(normalized)) {
-          console.info("WOKAI Library: new built-in collections added.");
-          saveData();
+        /* Self-heal: an empty collection with a recorded offer-list means the
+           storage was corrupted — restore the built-in library. */
+        if (!normalized.length && seededIds.size) {
+          console.warn("WOKAI Library: stored collection was empty — restoring built-in collections.");
+          seededIds = new Set(SEED_DATA.map(seed => seed.id));
+          return { items: JSON.parse(JSON.stringify(SEED_DATA)), needsSave: true };
         }
 
-        return normalized;
+        /* Adopt built-in preview images for items that never received a
+           thumbnail of their own. */
+        const seedThumbs = new Map(SEED_DATA.map(seed => [seed.id, seed.thumbnail]));
+        let adopted = false;
+
+        normalized.forEach(item => {
+          const thumb = seedThumbs.get(item.id);
+          if (!item.thumbnail && thumb) {
+            item.thumbnail = thumb;
+            adopted = true;
+          }
+        });
+
+        const added = offerSeedItems(normalized);
+
+        if (added) {
+          console.info("WOKAI Library: new built-in collections added.");
+        }
+
+        return { items: normalized, needsSave: Boolean(added || adopted) };
       }
     }
   } catch (error) {
@@ -2512,7 +2536,7 @@ function loadStoredLibrary() {
         });
 
         console.info("WOKAI Library: migrated v1 data to the universal structure.");
-        return [...map.values()];
+        return { items: [...map.values()], needsSave: true };
       }
     }
   } catch (error) {
@@ -2521,7 +2545,7 @@ function loadStoredLibrary() {
 
   /* 3. Fresh install — full seed collection */
   seededIds = new Set(SEED_DATA.map(seed => seed.id));
-  return JSON.parse(JSON.stringify(SEED_DATA));
+  return { items: JSON.parse(JSON.stringify(SEED_DATA)), needsSave: true };
 }
 
 function loadSelection() {
@@ -2562,15 +2586,18 @@ function loadSelection() {
 }
 
 function loadData() {
-  const hadStorage = Boolean(localStorage.getItem(STORAGE_KEY));
-  libraryData = loadStoredLibrary();
+  const loaded = loadStoredLibrary();
+
+  libraryData = loaded.items;
   loadSelection();
   selectedRefs = selectedRefs.filter(ref =>
     libraryData.some(item => item.id === ref.id)
   );
   saveSelection();
-  /* Persist fresh seeds or migrated data on first run. */
-  if (!hadStorage) saveData();
+
+  /* Persist only after libraryData is assigned: fresh seeds, migrated
+     data, newly offered collections, or adopted preview images. */
+  if (loaded.needsSave) saveData();
 }
 
 function getItem(id) {
@@ -2725,10 +2752,12 @@ function renderLibrary() {
     card.dataset.id = item.id;
 
     const thumb = itemThumb(item);
-    const preview = thumb
-      ? `<img src="${escapeHTML(thumb)}" alt="${escapeHTML(item.name)}"
-          loading="lazy" onerror="this.style.display='none'">`
-      : `<span class="preview-symbol">${TYPE_SYMBOLS[item.type] || "✦"}</span>`;
+    /* The symbol always renders underneath; the image covers it when loaded. */
+    const preview = `<span class="preview-symbol">${TYPE_SYMBOLS[item.type] || "✦"}</span>` +
+      (thumb
+        ? `<img src="${escapeHTML(thumb)}" alt="${escapeHTML(item.name)}"
+            loading="lazy" onerror="this.remove()">`
+        : "");
 
     const tags = getTags(item).slice(0, 3).map(tag =>
       `<span class="tag">${escapeHTML(tag)}</span>`
@@ -3068,9 +3097,10 @@ function showDetail(id) {
   copyStore = {};
 
   const thumb = itemThumb(item);
-  const hero = thumb
-    ? `<img src="${escapeHTML(thumb)}" alt="${escapeHTML(item.name)}" onerror="this.style.display='none'">`
-    : `<span>${TYPE_SYMBOLS[item.type] || "✦"}</span>`;
+  const hero = `<span>${TYPE_SYMBOLS[item.type] || "✦"}</span>` +
+    (thumb
+      ? `<img src="${escapeHTML(thumb)}" alt="${escapeHTML(item.name)}" onerror="this.remove()">`
+      : "");
 
   const promptTitle = {
     characters: "Character Prompt",

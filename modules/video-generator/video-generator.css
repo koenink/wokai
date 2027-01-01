@@ -1224,3 +1224,68 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   AUTO-CONFIGURE, SAMPLE PROJECT, THUMBNAILS
+   ========================================= */
+
+.form-section-title .auto-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.config-chip .chip-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #0f1411;
+}
+
+.picker-thumb {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #1b2413;
+  border: 1px solid #354039;
+  font-size: 18px;
+  color: #c5f36a;
+}
+
+.picker-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sample-btn {
+  margin: 18px auto 0;
+  display: inline-flex;
+}
+
+.sample-hint {
+  display: block;
+  margin: 10px auto 0;
+  max-width: 260px;
+  color: #8fa391;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.picker-thumb {
+  position: relative;
+}
+
+.picker-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
