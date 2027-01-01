@@ -751,3 +751,78 @@
     white-space: nowrap;
   }
 }
+
+/* =========================================
+   VIDEO MODEL PROMPTS (clip cards)
+   ========================================= */
+
+.result-heading-row .clip-model-tag {
+  padding: 4px 9px;
+  background: #24350f;
+  border: 1px solid #3f5c1d;
+  color: #c5f36a;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  white-space: nowrap;
+}
+
+.result-section h3 .brief-hint {
+  font-size: 10px;
+  font-weight: 400;
+  color: #8fa391;
+  letter-spacing: .3px;
+}
+
+.section-intro {
+  margin: 8px 0 4px;
+  color: #a9b5ab;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.clip-card {
+  border: 1px solid #354039;
+  background: #131814;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+.clip-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.clip-card-header strong {
+  color: #c5f36a;
+  font-size: 11px;
+}
+
+.clip-card-header span {
+  color: #8fa391;
+  font-size: 10px;
+}
+
+.clip-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #354039;
+  background: #0f1411;
+  color: white;
+  border-radius: 6px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.clip-card textarea:focus {
+  border-color: #c5f36a;
+  outline: none;
+}

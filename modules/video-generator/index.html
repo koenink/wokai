@@ -289,7 +289,9 @@
                 <option value="Professional Presenter">Professional Presenter</option>
                 <option value="Custom Character">Custom Character</option>
                 <option value="AI Avatar">AI Avatar</option>
+                <optgroup label="Creative Library" id="libraryCharacters"></optgroup>
               </select>
+              <small id="characterHint">Pilih karakter dari Creative Library untuk konsistensi otomatis.</small>
             </div>
 
             <div class="field">
@@ -468,7 +470,23 @@
           </div>
 
           <div class="result-section">
-            <h3>Final Generation Prompt</h3>
+            <div class="result-heading-row">
+              <h3>Video Model Prompts</h3>
+              <span class="clip-model-tag">Gemini / Veo ready</span>
+            </div>
+            <p class="section-intro">
+              Model video seperti Veo menghasilkan klip pendek (sekitar 8 detik)
+              satu shot per generasi. Prompt di bawah sudah dipecah per klip dan
+              siap tempel — buat klip satu per satu, lalu gabungkan di editor.
+            </p>
+            <div id="clipPrompts"></div>
+            <div class="output-actions">
+              <button type="button" class="btn-secondary" id="copyAllClipsBtn">Copy All Clips</button>
+            </div>
+          </div>
+
+          <div class="result-section">
+            <h3>AI Director Brief <span class="brief-hint">(untuk Chat AI / LLM, bukan langsung ke model video)</span></h3>
             <textarea id="finalPrompt" rows="12" readonly></textarea>
             <div class="output-actions">
               <button type="button" class="btn-secondary" id="copyPromptBtn">Copy Prompt</button>
@@ -487,6 +505,7 @@
   </main>
 </div>
 
+<script src="../../assets/js/wokai-library-data.js"></script>
 <script src="video-generator.js"></script>
 </body>
 </html>
