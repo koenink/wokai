@@ -166,10 +166,8 @@ WOKAILibrary.generateConsistencyPrompt(item)
 - [x] Creative Library — Story Template Library (30 template awal, mencakup 10 kategori)
 - [x] Creative Library — Visual Template Library (struktur data lengkap; koleksi awal 3 template)
 - [x] Video Generator — AI Director Brief + Video Model Prompts per klip (siap Gemini/Veo) + integrasi karakter dari Creative Library
-- [x] Cross-Library Selection — Creative Configuration UI (Phase 6): pilih Characters (multi) + Environments (multi) + Story Template (satu) + Visual Template (satu) dari library via picker modal; selection tersinkron dua arah dengan halaman Library (project snapshot dengan versi terkunci); Story Template membangun Storyboard, Environment bergilir per scene di prompt klip, Visual Template menambah style/lighting/palette
-- [x] Metadata & SEO generator — judul + alternatif, deskripsi, hashtag, tags per platform; bisa diedit; tersimpan di project
-- [x] Project Editor — Project Timeline (Phase 7 lite): lampirkan file hasil generate per klip, pratinjau inline, Play All, status klip, Export Project JSON (config + metadata + scenes + prompt per klip)
-- [ ] AI Director / Chat AI Bridge integration (Phase 7 penuh)
+- [ ] Cross-Library Selection & Project Snapshot UI (Phase 6)
+- [ ] Integrasi AI Director / Chat AI Bridge (Phase 7)
 - [ ] Cloud & membership (database, user-owned library, tenant isolation)
 
 **Catatan koleksi (v2.1):** koleksi built-in baru ditambahkan otomatis sekali lewat mekanisme `seededIds` di storage — item yang sengaja dihapus pengguna tidak akan muncul kembali.

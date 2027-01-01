@@ -69,7 +69,7 @@
             <span class="eyebrow">PROJECT SETUP</span>
             <h2>Video Configuration</h2>
           </div>
-          <span class="step-count">01 — 07</span>
+          <span class="step-count">01 — 06</span>
         </div>
 
         <form id="videoForm">
@@ -240,111 +240,72 @@
             </div>
           </section>
 
-          <!-- 04 CREATIVE CONFIGURATION -->
+          <!-- 04 CREATIVE DIRECTION -->
           <section class="form-section">
             <div class="form-section-title">
               <span class="number">04</span>
               <div>
-                <h3>Creative Configuration</h3>
-                <p>Kombinasikan aset dari Creative Library — tersimpan sebagai satu konfigurasi proyek.</p>
-              </div>
-            </div>
-
-            <div class="config-grid">
-              <div class="config-slot">
-                <div class="slot-head">
-                  <span class="slot-icon">♙</span>
-                  <div>
-                    <strong>Characters</strong>
-                    <small>Beberapa karakter — siapa yang tampil</small>
-                  </div>
-                  <button type="button" class="small-btn"
-                    data-open-picker="characters">Select</button>
-                </div>
-                <div class="slot-chips" id="chips-characters"></div>
-              </div>
-
-              <div class="config-slot">
-                <div class="slot-head">
-                  <span class="slot-icon">▧</span>
-                  <div>
-                    <strong>Environments</strong>
-                    <small>Beberapa lokasi — di mana adegan berlangsung</small>
-                  </div>
-                  <button type="button" class="small-btn"
-                    data-open-picker="environments">Select</button>
-                </div>
-                <div class="slot-chips" id="chips-environments"></div>
-              </div>
-
-              <div class="config-slot">
-                <div class="slot-head">
-                  <span class="slot-icon">▤</span>
-                  <div>
-                    <strong>Story Template</strong>
-                    <small>Satu template utama — alur cerita</small>
-                  </div>
-                  <button type="button" class="small-btn"
-                    data-open-picker="stories">Select</button>
-                </div>
-                <div class="slot-chips" id="chips-stories"></div>
-              </div>
-
-              <div class="config-slot">
-                <div class="slot-head">
-                  <span class="slot-icon">◈</span>
-                  <div>
-                    <strong>Visual Template</strong>
-                    <small>Satu gaya utama — tampilan visual</small>
-                  </div>
-                  <button type="button" class="small-btn"
-                    data-open-picker="visual-templates">Select</button>
-                </div>
-                <div class="slot-chips" id="chips-visual-templates"></div>
-              </div>
-            </div>
-
-            <small class="config-note">
-              Pilihan tersimpan di project dengan versi terkunci, dan otomatis dipakai
-              di prompt tiap klip. Kelola koleksinya di halaman
-              <a href="../../library.html">Creative Library</a>.
-            </small>
-          </section>
-
-          <!-- 05 CREATIVE DIRECTION -->
-          <section class="form-section">
-            <div class="form-section-title">
-              <span class="number">05</span>
-              <div>
                 <h3>Creative Direction</h3>
-                <p>Fallback saat aset library tidak dipilih.</p>
+                <p>Pilih pendekatan visual dan karakter video.</p>
               </div>
             </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="presenterFallback">Presenter (tanpa karakter library)</label>
-                <select id="presenterFallback">
-                  <option value="No presenter — product only">No Presenter — Product Only</option>
-                  <option value="UGC Presenter" selected>UGC Presenter</option>
-                  <option value="Professional Presenter">Professional Presenter</option>
-                  <option value="AI Avatar">AI Avatar</option>
-                </select>
-              </div>
+            <label class="field-label">Story Template</label>
+            <div class="template-grid">
+              <label class="template-card">
+                <input type="radio" name="template" value="Hero Product" checked>
+                <div class="template-art art-hero"><span>HERO</span></div>
+                <strong>Hero Product</strong>
+                <small>Produk menjadi fokus utama.</small>
+              </label>
 
-              <div class="field">
-                <label for="visualStyle">Visual Style (tanpa Visual Template)</label>
-                <select id="visualStyle">
-                  <option value="Realistic Commercial">Realistic Commercial</option>
-                  <option value="UGC Natural">UGC Natural</option>
-                  <option value="Cinematic">Cinematic</option>
-                  <option value="Minimalist">Minimalist</option>
-                  <option value="Luxury Product Advertisement">Luxury Product Advertisement</option>
-                  <option value="Lifestyle Photography">Lifestyle</option>
-                  <option value="Dynamic Social Media">Dynamic Social Media</option>
-                  <option value="3D Animation">3D Animation</option>
-                </select>
-              </div>
+              <label class="template-card">
+                <input type="radio" name="template" value="UGC Experience">
+                <div class="template-art art-ugc"><span>UGC</span></div>
+                <strong>UGC Experience</strong>
+                <small>Gaya pengalaman pengguna.</small>
+              </label>
+
+              <label class="template-card">
+                <input type="radio" name="template" value="Problem Solver">
+                <div class="template-art art-problem"><span>FIX IT</span></div>
+                <strong>Problem Solver</strong>
+                <small>Masalah menuju solusi.</small>
+              </label>
+
+              <label class="template-card">
+                <input type="radio" name="template" value="Unboxing Story">
+                <div class="template-art art-unboxing"><span>OPEN</span></div>
+                <strong>Unboxing Story</strong>
+                <small>Alur membuka dan mengenal produk.</small>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="character">Character / Presenter</label>
+              <select id="character">
+                <option value="No presenter — product only">No Presenter — Product Only</option>
+                <option value="UGC Presenter">UGC Presenter</option>
+                <option value="Professional Presenter">Professional Presenter</option>
+                <option value="Custom Character">Custom Character</option>
+                <option value="AI Avatar">AI Avatar</option>
+                <optgroup label="Creative Library" id="libraryCharacters"></optgroup>
+              </select>
+              <small id="characterHint">Pilih karakter dari Creative Library untuk konsistensi otomatis.</small>
+            </div>
+
+            <div class="field">
+              <label for="visualStyle">Visual Style</label>
+              <select id="visualStyle">
+                <option value="Realistic Commercial">Realistic Commercial</option>
+                <option value="UGC Natural">UGC Natural</option>
+                <option value="Cinematic">Cinematic</option>
+                <option value="Minimalist">Minimalist</option>
+                <option value="Luxury Product Advertisement">Luxury Product Advertisement</option>
+                <option value="Lifestyle Photography">Lifestyle</option>
+                <option value="Dynamic Social Media">Dynamic Social Media</option>
+                <option value="3D Animation">3D Animation</option>
+              </select>
             </div>
 
             <div class="field">
@@ -354,10 +315,10 @@
             </div>
           </section>
 
-          <!-- 06 AUDIO -->
+          <!-- 05 AUDIO -->
           <section class="form-section">
             <div class="form-section-title">
-              <span class="number">06</span>
+              <span class="number">05</span>
               <div>
                 <h3>Audio & Subtitle</h3>
                 <p>Atur voice-over, musik, dan subtitle.</p>
@@ -414,10 +375,10 @@
             </div>
           </section>
 
-          <!-- 07 PRODUCTION -->
+          <!-- 06 PRODUCTION -->
           <section class="form-section">
             <div class="form-section-title">
-              <span class="number">07</span>
+              <span class="number">06</span>
               <div>
                 <h3>Production Mode</h3>
                 <p>Tentukan cara video akan diproduksi.</p>
@@ -471,12 +432,11 @@
             Rencana produksi akan ditampilkan di area ini.
           </p>
           <div class="empty-checklist">
-            <div>01 <span>Creative Configuration</span></div>
-            <div>02 <span>Concept & Script</span></div>
+            <div>01 <span>Creative Concept</span></div>
+            <div>02 <span>Hook & Script</span></div>
             <div>03 <span>Storyboard & Scenes</span></div>
-            <div>04 <span>Generation Prompts</span></div>
-            <div>05 <span>Metadata & SEO</span></div>
-            <div>06 <span>Project Timeline</span></div>
+            <div>04 <span>Voice-over</span></div>
+            <div>05 <span>Generation Prompts</span></div>
           </div>
         </div>
 
@@ -534,60 +494,6 @@
             </div>
           </div>
 
-          <div class="result-section">
-            <div class="result-heading-row">
-              <h3>Metadata & SEO</h3>
-              <button type="button" class="small-btn" id="generateMetaBtn">⚡ Generate</button>
-            </div>
-            <p class="section-intro">
-              Judul, deskripsi, hashtag, dan tags dari konfigurasi proyek.
-              Bisa diedit — tersimpan di project.
-            </p>
-            <div class="field">
-              <label for="metaTitle">Judul Utama</label>
-              <input id="metaTitle" placeholder="Judul video">
-            </div>
-            <div class="field">
-              <label for="metaAlt">Judul Alternatif</label>
-              <input id="metaAlt" placeholder="Judul cadangan">
-            </div>
-            <div class="field">
-              <label for="metaDesc">Deskripsi Video</label>
-              <textarea id="metaDesc" rows="3" placeholder="Deskripsi SEO / caption postingan"></textarea>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="metaHashtags">Hashtags</label>
-                <input id="metaHashtags" placeholder="#produk #review">
-              </div>
-              <div class="field">
-                <label for="metaTags">Tags / Keywords</label>
-                <input id="metaTags" placeholder="tag, kata kunci">
-              </div>
-            </div>
-            <div class="output-actions">
-              <button type="button" class="btn-secondary" id="copyMetaBtn">Copy All</button>
-            </div>
-          </div>
-
-          <div class="result-section">
-            <div class="result-heading-row">
-              <h3>Project Timeline</h3>
-              <span class="clip-model-tag" id="timelineTotal">0 clips</span>
-            </div>
-            <p class="section-intro">
-              Lampirkan file hasil generate untuk tiap klip — pratinjau langsung
-              atau play all. Nama file tersimpan di project; file dilampirkan
-              ulang tiap sesi.
-            </p>
-            <div class="timeline-strip" id="timelineStrip"></div>
-            <div id="clipAttachList"></div>
-            <div class="output-actions">
-              <button type="button" class="btn-secondary" id="playAllBtn">▶ Play All</button>
-              <button type="button" class="btn-secondary" id="exportProjectBtn">Export Project JSON</button>
-            </div>
-          </div>
-
           <div class="result-note">
             Ini adalah draft lokal berbasis template, bukan hasil AI generatif.
             Periksa seluruh informasi dan klaim produk sebelum digunakan.
@@ -597,39 +503,6 @@
 
     </div>
   </main>
-</div>
-
-<!-- LIBRARY PICKER MODAL -->
-<div class="modal-overlay" id="pickerModal">
-  <div class="modal picker-modal">
-    <div class="modal-head-row">
-      <h3 id="pickerTitle">Select from Library</h3>
-      <button type="button" class="modal-close"
-        data-close-modal="pickerModal">×</button>
-    </div>
-    <div class="picker-toolbar">
-      <input id="pickerSearch" type="search"
-        placeholder="Cari nama, kategori, atau tag...">
-      <select id="pickerCategory">
-        <option value="all">Semua subkategori</option>
-      </select>
-    </div>
-    <div class="picker-grid" id="pickerGrid"></div>
-    <div class="modal-actions">
-      <button type="button" class="btn-secondary"
-        data-close-modal="pickerModal">Selesai</button>
-    </div>
-  </div>
-</div>
-
-<!-- VIDEO PLAYER MODAL -->
-<div class="modal-overlay" id="playerModal">
-  <div class="modal player-modal">
-    <button type="button" class="modal-close"
-      data-close-modal="playerModal">×</button>
-    <video id="playerVideo" controls playsinline></video>
-    <div class="player-status" id="playerStatus"></div>
-  </div>
 </div>
 
 <script src="../../assets/js/wokai-library-data.js"></script>
