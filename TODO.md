@@ -16,11 +16,18 @@ Prinsip pembagian: **A = fokus sekarang (library & assets)** · **B = ditunda sa
   berbeda (micro hard-sell 15s, seamless loop, cliffhanger series, POV,
   reaction review, micro lesson, silent satisfying process, mini brand story,
   relatable fix, first look). Topik per karakter ditulis tangan; pairing via
-  `data.extra.characterId` + tag `for:<charId>`. Sisa: thumbnail 340 file
-  (menyusul); kandidat Pro berikutnya: pack serialisasi & vertikal Indonesia.
-- [ ] **A2 · Wire `wokai-store.js` (IndexedDB).** Upload thumbnail/reference
-  saat ini disimpan data-URL di localStorage (~5 MB) → praktis hanya muat
-  ±30–50 gambar. Prasyarat A3.
+  `data.extra.characterId` + tag `for:<charId>`. Thumbnail SELESAI: 340 kartu
+  SVG prosedural (`tools/gen-story-thumbs.js`, 493 KB; palet per kategori,
+  monogram per format). Kandidat Pro berikutnya: pack serialisasi &
+  vertikal Indonesia.
+- [x] **A2 · SELESAI 2027-01-02 — Wire `wokai-store.js` (IndexedDB).**
+  Dimuat di `library.html` + halaman tool (Video Generator, Character Studio)
+  sebelum konsumennya; init Library menunggu `store.ready`;
+  `saveData()`/`writeItems()` menyimpan lewat store (data-URL gambar →
+  IndexedDB, localStorage hanya pointer `idb:…` — kuota ~5 MB bebas gambar);
+  load & `WOKAIData` menghidupkan pointer saat membaca;
+  `exportLibrary()` menghidupkan pointer jadi data-URL agar ekspor portabel.
+  Terverifikasi roundtrip nyata via shim IndexedDB (save → reload → parse).
 - [ ] **A3 · Isi referenceAssets karakter prioritas** (10–15 karakter; sheet
   front/side/45°/walk-cycle/pose-sheet). UI editor & prompt builder sudah ada;
   yang kurang hanya kontennya. Setelah A2.
@@ -74,6 +81,9 @@ Prinsip pembagian: **A = fokus sekarang (library & assets)** · **B = ditunda sa
 
 ## C. Selesai (log)
 
+- 2027-01-02 · **A1 thumbnail + A2 store wiring** — 340 kartu SVG prosedural
+  (`tools/gen-story-thumbs.js`) + `wokai-store.js` terwire penuh (Library,
+  Video Generator, Character Studio): gambar → IndexedDB, ekspor portabel.
 - 2027-01-02 · **Story Pack 01** `story-pack-01` — 340 story template
   (34 karakter × 10 format; tiap karakter punya 1 template di tiap kategori
   story), generator `tools/gen-story-pack.js` (deterministik), wiring

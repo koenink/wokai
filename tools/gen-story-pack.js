@@ -450,6 +450,7 @@ const fill = (tpl, topic, charName) => tpl
 
 function build() {
   const items = [];
+  const records = [];
   const seenId = new Set(), seenName = new Set();
 
   PERSONAS.forEach((p, pi) => {
@@ -463,6 +464,7 @@ function build() {
       if (seenId.has(id)) throw new Error("ID duplikat: " + id);
       if (seenName.has(name)) throw new Error("Nama duplikat: " + name);
       seenId.add(id); seenName.add(name);
+      records.push({ id, category: f.cat, format: k, characterId: p.id, charShort: p.short, topic });
 
       const hook = f.hooks[pi % f.hooks.length].replace(/\{topic\}/g, topic).replace(/\{char\}/g, p.short);
       const narrative =
@@ -479,7 +481,7 @@ function build() {
         category: f.cat,
         subcategory: f.sub,
         description: f.label + " format tailored to " + p.short + ": " + topic + ".",
-        thumbnail: "assets/library/stories/" + id + ".jpg",
+        thumbnail: "assets/library/stories/" + id + ".svg",
         referenceAssets: [],
         tags: [...f.tags, "for:" + p.id, "persona:" + p.category, "story-pack-01"],
         prompt: {
@@ -510,7 +512,7 @@ function build() {
       });
     });
   });
-  return items;
+  return { items, records };
 }
 
 /* =========================================================
@@ -539,10 +541,10 @@ function emit(items) {
    DOMContentLoaded, seed tetap ikut ditawarkan):
      <script src="assets/js/wokai-seed-story-pack-01.js"></script>
 
-   Mekanisme seededIds library.js tetap berlaku. Thumbnail
-   mengikuti konvensi otomatis:
-   assets/library/stories/<id>.jpg (file menyusul → simbol
-   fallback, seperti Seed Pack Indonesia sebelumnya).
+   Mekanisme seededIds library.js tetap berlaku. Thumbnail =
+   kartu SVG prosedural per item:
+   assets/library/stories/<id>.svg (digenerate oleh
+   tools/gen-story-thumbs.js).
    Pairing karakter tersimpan di data.extra.characterId dan
    tag "for:<charId>" — tidak ada referensi ID di prompt.
    ========================================================= */
@@ -588,8 +590,10 @@ ${body}
 
 /* ---------- main ---------- */
 function main() {
-  const items = build();
+  const { items, records } = build();
   const bytes = emit(items);
+  fs.writeFileSync(path.join(__dirname, "story-pack-data.json"),
+    JSON.stringify(records, null, 1));
 
   /* statistik */
   const perCat = {}, perFmt = {}, perChar = {};
@@ -599,6 +603,7 @@ function main() {
     perChar[it.data.extra.characterId] = (perChar[it.data.extra.characterId] || 0) + 1;
   });
   console.log("Item          : " + items.length);
+  console.log("Sidecar       : tools/story-pack-data.json (" + records.length + " rekaman untuk gen-story-thumbs)");
   console.log("Ukuran output : " + (bytes / 1024).toFixed(0) + " KB -> " + path.relative(process.cwd(), OUT));
   console.log("Per kategori  : " + JSON.stringify(perCat));
   console.log("Per format    : " + JSON.stringify(perFmt));

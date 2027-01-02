@@ -1,0 +1,2722 @@
+[
+ {
+  "id": "story-001-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "a limited-day bundle deal"
+ },
+ {
+  "id": "story-001-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "product swaps that never end"
+ },
+ {
+  "id": "story-001-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "the mystery freebie inside the box"
+ },
+ {
+  "id": "story-001-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "nailing the perfect take in one shot"
+ },
+ {
+  "id": "story-001-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "testing viewer-suggested products"
+ },
+ {
+  "id": "story-001-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "why most unboxing videos flop"
+ },
+ {
+  "id": "story-001-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "a desk-setup organization macro"
+ },
+ {
+  "id": "story-001-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "how this presenter channel started"
+ },
+ {
+  "id": "story-001-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "camera-shy product demos"
+ },
+ {
+  "id": "story-001-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-001",
+  "charShort": "Alex",
+  "topic": "a first look at a mystery gadget"
+ },
+ {
+  "id": "story-002-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "a minimalist skincare duo drop"
+ },
+ {
+  "id": "story-002-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "outfit transitions in one mirror"
+ },
+ {
+  "id": "story-002-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "the missing piece of the look"
+ },
+ {
+  "id": "story-002-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "a slow Sunday reset routine"
+ },
+ {
+  "id": "story-002-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "viral quiet-luxury hacks"
+ },
+ {
+  "id": "story-002-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "building a capsule wardrobe"
+ },
+ {
+  "id": "story-002-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "silk folds and packaging whispers"
+ },
+ {
+  "id": "story-002-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "the story behind the aesthetic"
+ },
+ {
+  "id": "story-002-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "the five-minute morning fix"
+ },
+ {
+  "id": "story-002-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-002",
+  "charShort": "Sophia",
+  "topic": "a designer collab first look"
+ },
+ {
+  "id": "story-003-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "a smart-home starter kit discount"
+ },
+ {
+  "id": "story-003-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "charging cables that self-organize"
+ },
+ {
+  "id": "story-003-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "the unreleased firmware feature"
+ },
+ {
+  "id": "story-003-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "a robot's first day at work"
+ },
+ {
+  "id": "story-003-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "retro tech commercials"
+ },
+ {
+  "id": "story-003-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "how wireless charging actually works"
+ },
+ {
+  "id": "story-003-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "keyboard clicks and servo whirs"
+ },
+ {
+  "id": "story-003-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "the lab that built me"
+ },
+ {
+  "id": "story-003-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "tangled cable chaos"
+ },
+ {
+  "id": "story-003-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-003",
+  "charShort": "Tech Robot",
+  "topic": "a humanoid prototype first look"
+ },
+ {
+  "id": "story-004-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "a flash-sale news bulletin"
+ },
+ {
+  "id": "story-004-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "headlines that rewrite themselves"
+ },
+ {
+  "id": "story-004-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "the studio guest who vanished"
+ },
+ {
+  "id": "story-004-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "reading breaking news live"
+ },
+ {
+  "id": "story-004-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "classic news bloopers"
+ },
+ {
+  "id": "story-004-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "spotting fake news in three checks"
+ },
+ {
+  "id": "story-004-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "studio lights and prompter hum"
+ },
+ {
+  "id": "story-004-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "why this desk matters"
+ },
+ {
+  "id": "story-004-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "stage fright before going live"
+ },
+ {
+  "id": "story-004-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-004",
+  "charShort": "Maya",
+  "topic": "the revamped broadcast set"
+ },
+ {
+  "id": "story-005-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "a flagship-killer phone deal"
+ },
+ {
+  "id": "story-005-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "boxes hidden inside boxes"
+ },
+ {
+  "id": "story-005-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "the benchmark nobody expected"
+ },
+ {
+  "id": "story-005-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "surviving one charger for a day"
+ },
+ {
+  "id": "story-005-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "my very first review video"
+ },
+ {
+  "id": "story-005-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "specs that actually matter"
+ },
+ {
+  "id": "story-005-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "peeling films and key clicks"
+ },
+ {
+  "id": "story-005-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "from bedroom reviews to a studio"
+ },
+ {
+  "id": "story-005-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "the overheating gaming laptop"
+ },
+ {
+  "id": "story-005-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-005",
+  "charShort": "Rian",
+  "topic": "a secret launch unit first look"
+ },
+ {
+  "id": "story-006-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "a 3-in-1 multi-cooker bundle"
+ },
+ {
+  "id": "story-006-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "sambal that never runs out"
+ },
+ {
+  "id": "story-006-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "the secret step in the family recipe"
+ },
+ {
+  "id": "story-006-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "cooking dinner for picky kids"
+ },
+ {
+  "id": "story-006-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "tasting a viral kitchen gadget"
+ },
+ {
+  "id": "story-006-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "why rice turns mushy"
+ },
+ {
+  "id": "story-006-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "slicing, sizzling and simmering macro"
+ },
+ {
+  "id": "story-006-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "recipes from mother's warung"
+ },
+ {
+  "id": "story-006-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "rescuing burnt garlic"
+ },
+ {
+  "id": "story-006-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-006",
+  "charShort": "Fitri",
+  "topic": "a brand-new air fryer first look"
+ },
+ {
+  "id": "story-007-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "a heritage spice gift set"
+ },
+ {
+  "id": "story-007-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "yarn balls that knit forever"
+ },
+ {
+  "id": "story-007-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "the locked recipe book"
+ },
+ {
+  "id": "story-007-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "grandma's morning at the market"
+ },
+ {
+  "id": "story-007-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "kids-these-days trends"
+ },
+ {
+  "id": "story-007-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "jamu secrets for cold mornings"
+ },
+ {
+  "id": "story-007-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "spice grinding on a stone mortar"
+ },
+ {
+  "id": "story-007-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "fifty years of one recipe"
+ },
+ {
+  "id": "story-007-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "leftover rice turned into a feast"
+ },
+ {
+  "id": "story-007-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-007",
+  "charShort": "Nenek Ratna",
+  "topic": "a care-package box first look"
+ },
+ {
+  "id": "story-008-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "a filmmaker's tool bundle"
+ },
+ {
+  "id": "story-008-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "footage that rewinds history"
+ },
+ {
+  "id": "story-008-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "the tape that should not exist"
+ },
+ {
+  "id": "story-008-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "chasing a storm for one shot"
+ },
+ {
+  "id": "story-008-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "classic documentary clips"
+ },
+ {
+  "id": "story-008-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "how narration shapes truth"
+ },
+ {
+  "id": "story-008-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "rain on glass and tape clicks"
+ },
+ {
+  "id": "story-008-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "twenty years behind the lens"
+ },
+ {
+  "id": "story-008-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "the shot that kept failing"
+ },
+ {
+  "id": "story-008-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-008",
+  "charShort": "Danu",
+  "topic": "a restored film archive first look"
+ },
+ {
+  "id": "story-009-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "a 24-hour couture access drop"
+ },
+ {
+  "id": "story-009-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "a runway walk that never ends"
+ },
+ {
+  "id": "story-009-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "the missing runway piece"
+ },
+ {
+  "id": "story-009-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "backstage five minutes before the show"
+ },
+ {
+  "id": "story-009-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "my first campaign footage"
+ },
+ {
+  "id": "story-009-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "angles that photograph well"
+ },
+ {
+  "id": "story-009-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "fabric, heels and studio shutter"
+ },
+ {
+  "id": "story-009-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "the face behind the covers"
+ },
+ {
+  "id": "story-009-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "a wardrobe crisis, saved"
+ },
+ {
+  "id": "story-009-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-009",
+  "charShort": "Zara",
+  "topic": "next season's collection first look"
+ },
+ {
+  "id": "story-010-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "a hand-drawn batik scarf release"
+ },
+ {
+  "id": "story-010-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "canting wax lines that flow forever"
+ },
+ {
+  "id": "story-010-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "the pattern with a hidden meaning"
+ },
+ {
+  "id": "story-010-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "a day at the batik workshop"
+ },
+ {
+  "id": "story-010-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "fast-fashion batik prints"
+ },
+ {
+  "id": "story-010-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "why real batik takes months"
+ },
+ {
+  "id": "story-010-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "canting on cotton and dye baths"
+ },
+ {
+  "id": "story-010-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "three generations of one motif"
+ },
+ {
+  "id": "story-010-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "fixing a cracked wax line"
+ },
+ {
+  "id": "story-010-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-010",
+  "charShort": "Nyai Kartika",
+  "topic": "a revived 1950s design first look"
+ },
+ {
+  "id": "story-011-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "a creative-app anniversary deal"
+ },
+ {
+  "id": "story-011-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "sticky notes that restick themselves"
+ },
+ {
+  "id": "story-011-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "the feature hidden in the beta"
+ },
+ {
+  "id": "story-011-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "a mascot's first day at the office"
+ },
+ {
+  "id": "story-011-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "fan art made of me"
+ },
+ {
+  "id": "story-011-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "brainstorming with sticky notes"
+ },
+ {
+  "id": "story-011-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "marker squeaks and paper flips"
+ },
+ {
+  "id": "story-011-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "born from a single sketch"
+ },
+ {
+  "id": "story-011-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "rescuing a creative block"
+ },
+ {
+  "id": "story-011-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-011",
+  "charShort": "Lumi",
+  "topic": "the studio's new tools first look"
+ },
+ {
+  "id": "story-012-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "a kids' drink bundle drop"
+ },
+ {
+  "id": "story-012-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "waves you can surf forever"
+ },
+ {
+  "id": "story-012-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "the map to sunken treasure"
+ },
+ {
+  "id": "story-012-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "a rescue mission under the sea"
+ },
+ {
+  "id": "story-012-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "kids' drawings of me"
+ },
+ {
+  "id": "story-012-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "why oceans need cleaning"
+ },
+ {
+  "id": "story-012-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "bubbles, splashes and sonar pings"
+ },
+ {
+  "id": "story-012-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "the captain's origin story"
+ },
+ {
+  "id": "story-012-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "the day the tide took my hat"
+ },
+ {
+  "id": "story-012-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-012",
+  "charShort": "Captain Splash",
+  "topic": "a treasure chest first look"
+ },
+ {
+  "id": "story-013-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "a honey snack bundle deal"
+ },
+ {
+  "id": "story-013-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "snacks that refill themselves"
+ },
+ {
+  "id": "story-013-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "who ate the last berry?"
+ },
+ {
+  "id": "story-013-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "a bear trying to diet"
+ },
+ {
+  "id": "story-013-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "epic picnic fails"
+ },
+ {
+  "id": "story-013-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "how bears prepare for winter"
+ },
+ {
+  "id": "story-013-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "crunching, honey drizzle, forest calm"
+ },
+ {
+  "id": "story-013-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "from the woods to your screen"
+ },
+ {
+  "id": "story-013-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "hunger striking before dinner"
+ },
+ {
+  "id": "story-013-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-013",
+  "charShort": "Bram",
+  "topic": "a picnic basket first look"
+ },
+ {
+  "id": "story-014-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "a premium cat-food starter pack"
+ },
+ {
+  "id": "story-014-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "the tail that knocks things forever"
+ },
+ {
+  "id": "story-014-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "the red dot's true origin"
+ },
+ {
+  "id": "story-014-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "a cat ruling the house"
+ },
+ {
+  "id": "story-014-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "cucumber scare videos"
+ },
+ {
+  "id": "story-014-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "why cats knead and purr"
+ },
+ {
+  "id": "story-014-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "purrs, kibble and the scratch post"
+ },
+ {
+  "id": "story-014-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "nine lives, one star"
+ },
+ {
+  "id": "story-014-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "empty-bowl drama"
+ },
+ {
+  "id": "story-014-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-014",
+  "charShort": "Whiskers",
+  "topic": "a new cat tower first look"
+ },
+ {
+  "id": "story-015-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "a spellbook study bundle"
+ },
+ {
+  "id": "story-015-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "candles that relight themselves"
+ },
+ {
+  "id": "story-015-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "the forbidden page"
+ },
+ {
+  "id": "story-015-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "brewing your first potion"
+ },
+ {
+  "id": "story-015-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "street 'magic' tricks"
+ },
+ {
+  "id": "story-015-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "runes explained simply"
+ },
+ {
+  "id": "story-015-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "quill scratches and bubbling cauldrons"
+ },
+ {
+  "id": "story-015-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "the tower's oldest apprentice"
+ },
+ {
+  "id": "story-015-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "a spell gone sideways"
+ },
+ {
+  "id": "story-015-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-015",
+  "charShort": "Elder Rowan",
+  "topic": "an ancient relic first look"
+ },
+ {
+  "id": "story-016-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "an armory gear drop for gamers"
+ },
+ {
+  "id": "story-016-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "sword polishing that never ends"
+ },
+ {
+  "id": "story-016-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "the seal on the northern gate"
+ },
+ {
+  "id": "story-016-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "standing guard at dawn"
+ },
+ {
+  "id": "story-016-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "movie sword fights"
+ },
+ {
+  "id": "story-016-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "real armor versus movie armor"
+ },
+ {
+  "id": "story-016-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "whetstone rings and chainmail"
+ },
+ {
+  "id": "story-016-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "the oath of the northern watch"
+ },
+ {
+  "id": "story-016-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "armor stuck before the battle"
+ },
+ {
+  "id": "story-016-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-016",
+  "charShort": "Sir Callen",
+  "topic": "a freshly forged blade first look"
+ },
+ {
+  "id": "story-017-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "an AI assistant subscription offer"
+ },
+ {
+  "id": "story-017-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "data streams settling into calm order"
+ },
+ {
+  "id": "story-017-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "the memory file that unlocked"
+ },
+ {
+  "id": "story-017-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "learning human kindness"
+ },
+ {
+  "id": "story-017-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "old sci-fi predictions"
+ },
+ {
+  "id": "story-017-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "how I understand human speech"
+ },
+ {
+  "id": "story-017-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "server hums and soft chimes"
+ },
+ {
+  "id": "story-017-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "the first day I woke up"
+ },
+ {
+  "id": "story-017-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "misread human emotions"
+ },
+ {
+  "id": "story-017-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-017",
+  "charShort": "Nova",
+  "topic": "my new chassis first look"
+ },
+ {
+  "id": "story-018-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "a blender bundle blitz"
+ },
+ {
+  "id": "story-018-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "fruit that keeps falling in"
+ },
+ {
+  "id": "story-018-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "the smoothie recipe vault"
+ },
+ {
+  "id": "story-018-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "a blender's fear of forks"
+ },
+ {
+  "id": "story-018-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "blender fail videos"
+ },
+ {
+  "id": "story-018-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "blade angles explained"
+ },
+ {
+  "id": "story-018-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "an ice-crush symphony"
+ },
+ {
+  "id": "story-018-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "blade-forged since day one"
+ },
+ {
+  "id": "story-018-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "chunky smoothie shame"
+ },
+ {
+  "id": "story-018-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-018",
+  "charShort": "Mr. Blender",
+  "topic": "the 1200-watt rival first look"
+ },
+ {
+  "id": "story-019-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "an adventure snack combo"
+ },
+ {
+  "id": "story-019-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "a ball that always bounces back"
+ },
+ {
+  "id": "story-019-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "the map under the floorboard"
+ },
+ {
+  "id": "story-019-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "the first day at a new school"
+ },
+ {
+  "id": "story-019-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "cartoons I grew up with"
+ },
+ {
+  "id": "story-019-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "knots every kid should know"
+ },
+ {
+  "id": "story-019-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "crayons, paper planes and rain"
+ },
+ {
+  "id": "story-019-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "my treehouse origin"
+ },
+ {
+  "id": "story-019-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "the lost bicycle"
+ },
+ {
+  "id": "story-019-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-019",
+  "charShort": "Kiko",
+  "topic": "grandpa's toolbox first look"
+ },
+ {
+  "id": "story-020-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "a study-with-me stationery set"
+ },
+ {
+  "id": "story-020-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "sakura petals that never stop falling"
+ },
+ {
+  "id": "story-020-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "the confession letter mix-up"
+ },
+ {
+  "id": "story-020-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "surviving exam week"
+ },
+ {
+  "id": "story-020-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "anime plot twists"
+ },
+ {
+  "id": "story-020-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "note-taking like a topper"
+ },
+ {
+  "id": "story-020-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "pen clicks and page flips in the rain"
+ },
+ {
+  "id": "story-020-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "from transfer student to class star"
+ },
+ {
+  "id": "story-020-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "oversleeping before finals"
+ },
+ {
+  "id": "story-020-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-020",
+  "charShort": "Aiko",
+  "topic": "the festival stall first look"
+ },
+ {
+  "id": "story-021-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "an explainer-tool plan deal"
+ },
+ {
+  "id": "story-021-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "lines that redraw themselves"
+ },
+ {
+  "id": "story-021-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "the shape that escapes the canvas"
+ },
+ {
+  "id": "story-021-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "life as a stickman"
+ },
+ {
+  "id": "story-021-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "overly complicated diagrams"
+ },
+ {
+  "id": "story-021-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "simplifying any idea in three steps"
+ },
+ {
+  "id": "story-021-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "marker strokes and paper tears"
+ },
+ {
+  "id": "story-021-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "drawn into existence"
+ },
+ {
+  "id": "story-021-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "the diagram that confused everyone"
+ },
+ {
+  "id": "story-021-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-021",
+  "charShort": "Slim",
+  "topic": "a new whiteboard first look"
+ },
+ {
+  "id": "story-022-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "an app-bundle launch deal"
+ },
+ {
+  "id": "story-022-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "a bounce that never lands"
+ },
+ {
+  "id": "story-022-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "the level nobody can beat"
+ },
+ {
+  "id": "story-022-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "inside a physics sandbox"
+ },
+ {
+  "id": "story-022-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "old app tutorials"
+ },
+ {
+  "id": "story-022-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "onboarding in thirty seconds"
+ },
+ {
+  "id": "story-022-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "squishy pops and soft clicks"
+ },
+ {
+  "id": "story-022-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "made from a single cube"
+ },
+ {
+  "id": "story-022-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "the tutorial everyone skips"
+ },
+ {
+  "id": "story-022-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-022",
+  "charShort": "Sticky",
+  "topic": "update 2.0 first look"
+ },
+ {
+  "id": "story-023-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "an eco-travel starter kit"
+ },
+ {
+  "id": "story-023-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "leaves drifting upstream"
+ },
+ {
+  "id": "story-023-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "the light through the hidden valley"
+ },
+ {
+  "id": "story-023-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "missing the last train home"
+ },
+ {
+  "id": "story-023-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "city noise after a forest week"
+ },
+ {
+  "id": "story-023-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "packing light for long walks"
+ },
+ {
+  "id": "story-023-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "streams, wind and brush on paper"
+ },
+ {
+  "id": "story-023-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "painted from real journeys"
+ },
+ {
+  "id": "story-023-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "rain ruining the plan"
+ },
+ {
+  "id": "story-023-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-023",
+  "charShort": "Nara",
+  "topic": "a mountain homestay first look"
+ },
+ {
+  "id": "story-024-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "a jamu herbal bundle"
+ },
+ {
+  "id": "story-024-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "herbs that keep brewing"
+ },
+ {
+  "id": "story-024-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "the recipe from 1962"
+ },
+ {
+  "id": "story-024-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "pushing the jamu cart at dawn"
+ },
+ {
+  "id": "story-024-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "modern detox drink claims"
+ },
+ {
+  "id": "story-024-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "turmeric, tamarind and patience"
+ },
+ {
+  "id": "story-024-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "mortar grinding and glass clinks"
+ },
+ {
+  "id": "story-024-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "forty years, one cart"
+ },
+ {
+  "id": "story-024-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "rain on market day"
+ },
+ {
+  "id": "story-024-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-024",
+  "charShort": "Pak Sarto",
+  "topic": "a bottled batch first look"
+ },
+ {
+  "id": "story-025-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "a data-plan flash bundle"
+ },
+ {
+  "id": "story-025-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "notifications that never sleep"
+ },
+ {
+  "id": "story-025-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "the hidden settings menu"
+ },
+ {
+  "id": "story-025-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "one-percent battery panic"
+ },
+ {
+  "id": "story-025-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "phones from 2010"
+ },
+ {
+  "id": "story-025-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "storage explained without jargon"
+ },
+ {
+  "id": "story-025-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "typing taps and charge clicks"
+ },
+ {
+  "id": "story-025-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "from factory floor to your pocket"
+ },
+ {
+  "id": "story-025-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "a dying battery at the worst time"
+ },
+ {
+  "id": "story-025-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-025",
+  "charShort": "Pixel",
+  "topic": "my new chip first look"
+ },
+ {
+  "id": "story-026-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "a sneaker drop day-one code"
+ },
+ {
+  "id": "story-026-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "laces that retie forever"
+ },
+ {
+  "id": "story-026-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "the sample that never released"
+ },
+ {
+  "id": "story-026-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "game day from the sidelines"
+ },
+ {
+  "id": "story-026-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "walking-on-clouds claims"
+ },
+ {
+  "id": "story-026-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "cushioning tech explained"
+ },
+ {
+  "id": "story-026-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "squeaks, box opens and lace zips"
+ },
+ {
+  "id": "story-026-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "designed on the court"
+ },
+ {
+  "id": "story-026-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "sore feet after long days"
+ },
+ {
+  "id": "story-026-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-026",
+  "charShort": "Blip",
+  "topic": "the prototype pair first look"
+ },
+ {
+  "id": "story-027-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "a morning-brew subscription"
+ },
+ {
+  "id": "story-027-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "refills that never end"
+ },
+ {
+  "id": "story-027-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "the bean from the forbidden shelf"
+ },
+ {
+  "id": "story-027-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "waking up as a coffee mug"
+ },
+ {
+  "id": "story-027-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "decaf emergencies"
+ },
+ {
+  "id": "story-027-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "brew ratios in sixty seconds"
+ },
+ {
+  "id": "story-027-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "pours, slurps and cafe hum"
+ },
+ {
+  "id": "story-027-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "every mug has a first morning"
+ },
+ {
+  "id": "story-027-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "Monday without coffee"
+ },
+ {
+  "id": "story-027-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-027",
+  "charShort": "Kopi",
+  "topic": "single-origin beans first look"
+ },
+ {
+  "id": "story-028-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "a plant-care starter bundle"
+ },
+ {
+  "id": "story-028-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "water drops that keep falling"
+ },
+ {
+  "id": "story-028-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "the leaf that moved at night"
+ },
+ {
+  "id": "story-028-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "a week on the windowsill"
+ },
+ {
+  "id": "story-028-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "plant-parent hack videos"
+ },
+ {
+  "id": "story-028-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "yellow leaves decoded"
+ },
+ {
+  "id": "story-028-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "misting, soil and unpotting"
+ },
+ {
+  "id": "story-028-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "from one cutting to a jungle"
+ },
+ {
+  "id": "story-028-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "the droopy Monday leaves"
+ },
+ {
+  "id": "story-028-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-028",
+  "charShort": "Vera",
+  "topic": "a bigger pot first look"
+ },
+ {
+  "id": "story-029-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "a craft-kit bundle deal"
+ },
+ {
+  "id": "story-029-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "clay that reshapes forever"
+ },
+ {
+  "id": "story-029-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "the missing clay piece"
+ },
+ {
+  "id": "story-029-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "a clumsy day made right"
+ },
+ {
+  "id": "story-029-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "my very first animation"
+ },
+ {
+  "id": "story-029-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "stop-motion in three steps"
+ },
+ {
+  "id": "story-029-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "squishing, tapping and molding"
+ },
+ {
+  "id": "story-029-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "handmade with fingerprints showing"
+ },
+ {
+  "id": "story-029-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "the wobbly table"
+ },
+ {
+  "id": "story-029-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-029",
+  "charShort": "Tano",
+  "topic": "a clay friend first look"
+ },
+ {
+  "id": "story-030-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "a heritage craft patron package"
+ },
+ {
+  "id": "story-030-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "the shadow play that never ends"
+ },
+ {
+  "id": "story-030-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "the untold chapter of the epic"
+ },
+ {
+  "id": "story-030-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "one night behind the kelir screen"
+ },
+ {
+  "id": "story-030-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "modern retellings of the epic"
+ },
+ {
+  "id": "story-030-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "why the dalang voices everyone"
+ },
+ {
+  "id": "story-030-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "kecek taps and distant gamelan"
+ },
+ {
+  "id": "story-030-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "a lineage of shadow storytellers"
+ },
+ {
+  "id": "story-030-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "the lamp that flickered"
+ },
+ {
+  "id": "story-030-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-030",
+  "charShort": "Ki Purwa",
+  "topic": "a restored wayang set first look"
+ },
+ {
+  "id": "story-id-01-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "a local skincare flash deal"
+ },
+ {
+  "id": "story-id-01-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "an outfit mix-and-match that loops"
+ },
+ {
+  "id": "story-id-01-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "the mystery local-brand package"
+ },
+ {
+  "id": "story-id-01-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "a full day of errands in the city"
+ },
+ {
+  "id": "story-id-01-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "viral local-product claims"
+ },
+ {
+  "id": "story-id-01-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "the right skincare order"
+ },
+ {
+  "id": "story-id-01-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "tiny local-brand package sounds"
+ },
+ {
+  "id": "story-id-01-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "from a casual try to a ritual"
+ },
+ {
+  "id": "story-id-01-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "glowing on a tight budget"
+ },
+ {
+  "id": "story-id-01-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-id-01",
+  "charShort": "Mbak Rani",
+  "topic": "a local lipstick haul first look"
+ },
+ {
+  "id": "story-id-02-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "an online-shop mega-sale segment"
+ },
+ {
+  "id": "story-id-02-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "promo banners that cycle forever"
+ },
+ {
+  "id": "story-id-02-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "the guest who never arrived"
+ },
+ {
+  "id": "story-id-02-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "going live with sixty seconds left"
+ },
+ {
+  "id": "story-id-02-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "classic TV commercials"
+ },
+ {
+  "id": "story-id-02-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "speaking clearly on camera"
+ },
+ {
+  "id": "story-id-02-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "studio cues and paper shuffles"
+ },
+ {
+  "id": "story-id-02-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "from radio intern to prime time"
+ },
+ {
+  "id": "story-id-02-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "the script change mid-show"
+ },
+ {
+  "id": "story-id-02-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-id-02",
+  "charShort": "Mas Bayu",
+  "topic": "the revamped studio first look"
+ },
+ {
+  "id": "story-id-03-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "a groceries-app discount day"
+ },
+ {
+  "id": "story-id-03-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "laundry that folds itself"
+ },
+ {
+  "id": "story-id-03-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "grandma's recipe card"
+ },
+ {
+  "id": "story-id-03-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "market morning before the rush"
+ },
+ {
+  "id": "story-id-03-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "price-increase memes"
+ },
+ {
+  "id": "story-id-03-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "meal prep for a whole week"
+ },
+ {
+  "id": "story-id-03-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "washing rice, chopping, kettle hum"
+ },
+ {
+  "id": "story-id-03-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "our little family shop"
+ },
+ {
+  "id": "story-id-03-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "surprise guests in one hour"
+ },
+ {
+  "id": "story-id-03-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-id-03",
+  "charShort": "Bu Sari",
+  "topic": "a new rice cooker first look"
+ },
+ {
+  "id": "story-id-04-hs",
+  "category": "advertising",
+  "format": "hs",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "a student-budget bundle"
+ },
+ {
+  "id": "story-id-04-loop",
+  "category": "entertainment",
+  "format": "loop",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "instant noodles forever"
+ },
+ {
+  "id": "story-id-04-cliff",
+  "category": "mystery",
+  "format": "cliff",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "the group-project betrayal"
+ },
+ {
+  "id": "story-id-04-pov",
+  "category": "emotional",
+  "format": "pov",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "surviving thesis-defense week"
+ },
+ {
+  "id": "story-id-04-react",
+  "category": "review",
+  "format": "react",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "my old exam answers"
+ },
+ {
+  "id": "story-id-04-lesson",
+  "category": "education",
+  "format": "lesson",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "speed-reading that actually works"
+ },
+ {
+  "id": "story-id-04-asmr",
+  "category": "documentary",
+  "format": "asmr",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "keyboard, eraser and dorm rain"
+ },
+ {
+  "id": "story-id-04-brand",
+  "category": "product-story",
+  "format": "brand",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "from dropout fear to dean's list"
+ },
+ {
+  "id": "story-id-04-psolve",
+  "category": "problem-solution",
+  "format": "psolve",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "making the monthly budget last"
+ },
+ {
+  "id": "story-id-04-first",
+  "category": "unboxing",
+  "format": "first",
+  "characterId": "char-id-04",
+  "charShort": "Dika",
+  "topic": "a secondhand laptop first look"
+ }
+]

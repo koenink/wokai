@@ -2591,11 +2591,18 @@ function migrateV1Item(raw) {
    ========================================================= */
 
 function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+  const payload = {
     formatVersion: 2,
     items: libraryData,
     seededIds: [...seededIds]
-  }));
+  };
+  if (window.WOKAIStore && WOKAIStore.save) {
+    /* Data-URL gambar otomatis dipindah ke IndexedDB — localStorage
+       hanya menyimpan pointer "idb:…" (hemat kuota ~5 MB). */
+    WOKAIStore.save(STORAGE_KEY, payload);
+  } else {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  }
   updateStats();
 }
 
@@ -2629,7 +2636,10 @@ function loadStoredLibrary() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
-      const parsed = JSON.parse(stored);
+      /* WOKAIStore menghidupkan pointer "idb:…" menjadi data-URL gambar. */
+      const parsed = (window.WOKAIStore && WOKAIStore.parse)
+        ? WOKAIStore.parse(stored)
+        : JSON.parse(stored);
       const items = Array.isArray(parsed) ? parsed : parsed.items;
 
       if (Array.isArray(items)) {
@@ -4329,12 +4339,18 @@ function handleUploadedFile(dataUrl) {
    ========================================================= */
 
 function exportLibrary() {
+  /* Hidupkan kembali pointer "idb:…" menjadi data-URL agar file ekspor
+     tetap portabel antar perangkat. */
+  const items = (window.WOKAIStore && WOKAIStore.parse)
+    ? WOKAIStore.parse(JSON.stringify(libraryData))
+    : libraryData;
+
   downloadJSON({
     app: "WOKAI",
     formatVersion: 2,
     exportType: "creative-library",
     exportedAt: new Date().toISOString(),
-    items: libraryData
+    items
   }, "wokai-creative-library.json");
 
   showToast("Library exported.");
@@ -4667,16 +4683,26 @@ function bindEvents() {
    ========================================================= */
 
 function initializeLibrary() {
-  /* Perkaya seed (termasuk pack yang menempel saat parse time)
-     sebelum seed ditawarkan/di-backfill ke penyimpanan. */
-  enrichSeedsWithL2();
-  loadData();
-  bindEvents();
-  updateSubcategoryOptions();
-  updateStats();
-  renderLibrary();
+  /* WOKAIStore (IndexedDB) harus siap sebelum data dibaca: pointer
+     "idb:…" hidup di localStorage, isi gambarnya di IndexedDB. */
+  const start = () => {
+    /* Perkaya seed (termasuk pack yang menempel saat parse time)
+       sebelum seed ditawarkan/di-backfill ke penyimpanan. */
+    enrichSeedsWithL2();
+    loadData();
+    bindEvents();
+    updateSubcategoryOptions();
+    updateStats();
+    renderLibrary();
 
-  console.log("WOKAI Creative Library v2.3 (Motion Vocabulary) initialized.");
+    console.log("WOKAI Creative Library v2.3 (Motion Vocabulary) initialized.");
+  };
+  if (window.WOKAIStore && window.WOKAIStore.ready &&
+      typeof window.WOKAIStore.ready.then === "function") {
+    window.WOKAIStore.ready.then(start, start);
+  } else {
+    start();
+  }
 }
 
 /* =========================================================

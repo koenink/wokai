@@ -106,7 +106,7 @@ Semua seed hidup di **satu array** `window.WOKAI_SEED_DATA` (library.js). Seed p
 
 - `wokai-seed-pack-02.js` — 10 karakter (stickman 2D/3D, painted anime, talking objects, claymation, wayang-inspired) + 6 visual template animation
 - `wokai-seed-id.js` — koleksi Indonesia: 4 karakter (Mbak Rani, Mas Bayu, Bu Sari, Dika) + 6 lingkungan + 12 visual template
-- `wokai-seed-story-pack-01.js` — **Story Pack 01: 340 story template** = 34 karakter × 10 format (micro hard-sell 15s, seamless loop, cliffhanger series, POV, reaction review, micro lesson, silent satisfying process, mini brand story, relatable fix, first look) — setiap karakter dapat satu template di tiap kategori story; topik per karakter ditulis tangan di `tools/gen-story-pack.js`, pairing tersimpan di `data.extra.characterId` + tag `for:<charId>`
+- `wokai-seed-story-pack-01.js` — **Story Pack 01: 340 story template** = 34 karakter × 10 format (micro hard-sell 15s, seamless loop, cliffhanger series, POV, reaction review, micro lesson, silent satisfying process, mini brand story, relatable fix, first look) — setiap karakter dapat satu template di tiap kategori story; topik per karakter ditulis tangan di `tools/gen-story-pack.js`, pairing tersimpan di `data.extra.characterId` + tag `for:<charId>`, thumbnail kartu SVG prosedural via `tools/gen-story-thumbs.js`
 
 Mekanisme `seededIds`: item built-in baru ditambahkan otomatis sekali; yang sengaja dihapus pengguna tidak muncul kembali.
 
@@ -142,7 +142,9 @@ WOKAI_MOTION.prompt(family, value) / promptLine(family, list)
 WOKAI_SEED.all() / byId(id) / formTypes() / motionVocab() / enrichL2()
 
 // Penyimpanan gambar besar + prompt standar lintas modul
-// ⚠ belum di-wire: wokai-store.js belum dimuat halaman mana pun
+// ⚠ TERWIRE (2027-01-02): dimuat di library.html + halaman tool
+//    (Video Generator, Character Studio); ekspor menghidupkan pointer
+//    "idb:…" menjadi data-URL agar file ekspor tetap portabel
 WOKAIStore.save(key, value) / parse(raw)           // gambar → IndexedDB otomatis
 WOKAIStore.prompts(item)                           // { image, video, voice } prompt per item
 ```
@@ -203,7 +205,7 @@ assets/js/wokai-seed-id.js    — seed pack koleksi Indonesia
 assets/js/wokai-seed-story-pack-01.js — Story Pack 01: 340 story template per karakter (34×10 format)
 tools/gen-story-pack.js       — generator Story Pack 01 (blueprint 10 format + persona 34 karakter; node tools/gen-story-pack.js)
 assets/js/wokai-library-data.js — kontrak data ringan untuk modul tool (read + write API)
-assets/js/wokai-store.js      — IndexedDB untuk gambar besar + prompt standar lintas modul (belum di-wire)
+assets/js/wokai-store.js      — IndexedDB untuk gambar besar + prompt standar lintas modul (TERWIRE: Library + Video Generator + Character Studio; gambar pindah ke IndexedDB, localStorage hanya pointer "idb:…")
 assets/js/wokai-assets.js     — 2.320 SVG ikon + stiker untuk Asset Studio
 assets/audio/sfx/             — 36 SFX WAV (pack sfx-starter-01)
 assets/audio/sfx-index.js     — index SFX (window.WOKAI_SFX; digenerate tools/gen-sfx.js)
@@ -224,8 +226,8 @@ Library dan asset discanning ulang terhadap visi lintas-domain (bukan hanya vide
 | Domain | Kesiapan | Yang sudah ada | Yang belum |
 |---|---|---|---|
 | **Video** | ✅ Penuh | `getCreativeConfig()` → prompt per klip; karakter + environment bergilir per scene; visual template style/lighting/palette/camera | AI Director / Chat AI Bridge (Phase 7 penuh) |
-| **Image** | ✅ Data siap | `formType` + `colorPalette` + `fixedFeatures` = jangkar identitas gambar; `WOKAIStore.prompts(item).image` sudah menghasilkan prompt image per item (store belum di-wire); reference views (front/side/45°) untuk konsistensi sudut | modul tool Image Generator |
-| **Audio** | 🔶 Sebagian | profil voice per karakter (quality/accent/tempo/intonation); `WOKAIStore.prompts(item).voice` siap untuk TTS (modul store belum di-wire) | belum ada tipe koleksi *voice preset* mandiri — keputusan: tambah tipe library ke-5 (`audio-templates`) saat modul audio mulai, karena voice preset = generation directive |
+| **Image** | ✅ Data siap | `formType` + `colorPalette` + `fixedFeatures` = jangkar identitas gambar; `WOKAIStore.prompts(item).image` sudah menghasilkan prompt image per item (store sudah terwire); reference views (front/side/45°) untuk konsistensi sudut | modul tool Image Generator |
+| **Audio** | 🔶 Sebagian | profil voice per karakter (quality/accent/tempo/intonation); `WOKAIStore.prompts(item).voice` siap untuk TTS (store sudah terwire) | belum ada tipe koleksi *voice preset* mandiri — keputusan: tambah tipe library ke-5 (`audio-templates`) saat modul audio mulai, karena voice preset = generation directive |
 | **Post-production** | ✅ Data siap | referenceAssets (character sheet: front/side/45°/rear/walk-cycle/pose-sheet) untuk Character Consistency; visual template `colorPalette`/`lighting` untuk Color Grading; kosakata `transition` untuk editing | modul tool Editing |
 | **Content Intelligence** | ✅ Data siap | story templates (hook/narrative/scene sequence) sebagai korpus analisis; `WOKAIData` read API untuk semua analyzer | modul tool Content Intelligence |
 | **Automation** | ✅ Data siap | semua API stateless dan berbasis LocalStorage — batch/bulk tinggal iterasi `getCreativeConfig()` + `WOKAIStore.prompts()` | modul tool Automation; bulk queue |
@@ -237,7 +239,7 @@ Kesimpulan scan: **model data tidak menjadi penghambat** untuk kelima domain ber
 - [x] Struktur 6 modul utama + daftar 54 submodul
 - [x] Dashboard workspace
 - [x] Creative Library — Library Core (universal data structure, reference assets, versioning, import/export, self-heal storage)
-- [x] Seed lengkap 451 item: 34 characters + 26 environments + 370 stories + 21 visual templates (base + Seed Pack 02 + Seed Pack Indonesia + **Story Pack 01**); thumbnail untuk item lama lengkap — 340 item Story Pack 01 memakai konvensi thumbnail (file menyusul → simbol fallback)
+- [x] Seed lengkap 451 item: 34 characters + 26 environments + 370 stories + 21 visual templates (base + Seed Pack 02 + Seed Pack Indonesia + **Story Pack 01**); thumbnail item lama lengkap — 340 item Story Pack 01 memakai kartu SVG prosedural (`tools/gen-story-thumbs.js`, palet per kategori + monogram per format)
 - [x] L2 Consistency (v2.2) — formType/colorPalette/motionRange + Walk-Cycle & Pose-Sheet prompt + keluarga varian tergrup + backfill otomatis
 - [x] Motion Vocabulary (v2.3) — satu sumber kosakata gerak 4 keluarga, datalist editor, kompatibel data lama
 - [x] Satu sumber seed `window.WOKAI_SEED_DATA` — seed pack menempel, duplikat `wokai-seed.js` dihapus
@@ -246,7 +248,7 @@ Kesimpulan scan: **model data tidak menjadi penghambat** untuk kelima domain ber
 - [x] Asset Studio — 2.420 material built-in (gaya teks, font, overlay, ikon, stiker, SFX) dengan preview canvas & ekspor PNG
 - [x] Pack registry + tier — `WOKAIPacks` (free/pro), `tier`+`packId` selamat di storage (normalizeItem), badge PRO + filter tier di Library, manifest `assets/packs.json`, spec `assets/PACK-SPEC.md`
 - [x] SFX Starter Pack (`sfx-starter-01`, free) — 36 efek suara prosedural WAV 44.1 kHz + tab Audio SFX di Asset Studio (preview & unduh)
-- [~] WOKAIStore — IndexedDB untuk gambar besar + prompt standar image/video/voice lintas modul (kode tersedia, **belum di-wire** ke halaman mana pun — calon jembatan modul Image/Audio)
+- [x] WOKAIStore — **TERWIRE (2027-01-02)**: dimuat di library.html + halaman tool; upload gambar otomatis dipindah ke IndexedDB (localStorage hanya pointer "idb:…", kuota ~5 MB tidak lagi terpakai gambar), init menunggu `store.ready`, `exportLibrary` menghidupkan pointer jadi data-URL agar ekspor portabel; prompt standar image/video/voice via `WOKAIStore.prompts()`
 - [ ] Asset Studio v2 — impor asset sendiri, preset animasi elemen, pack split, ID stabil + project refs
 - [ ] L3 — pipeline konsistensi via reference assets (sheet sebagai referensi generasi)
 - [ ] Modul Image Generator (10 submodul)

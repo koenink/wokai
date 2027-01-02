@@ -34,7 +34,10 @@
         return cache;
       }
 
-      var parsed = JSON.parse(raw);
+      /* WOKAIStore menghidupkan pointer "idb:…" menjadi data-URL gambar. */
+      var parsed = (window.WOKAIStore && window.WOKAIStore.parse)
+        ? window.WOKAIStore.parse(raw)
+        : JSON.parse(raw);
       var items = Array.isArray(parsed) ? parsed : parsed.items;
       cache = Array.isArray(items) ? items : [];
     } catch (error) {
@@ -48,21 +51,33 @@
   function writeItems(items) {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      var parsed = raw ? JSON.parse(raw) : {};
+      var parsed = raw
+        ? ((window.WOKAIStore && window.WOKAIStore.parse)
+          ? window.WOKAIStore.parse(raw)
+          : JSON.parse(raw))
+        : {};
 
+      var payload;
       if (Array.isArray(parsed)) {
         /* Storage written as a bare array (very old format). */
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        payload = {
           formatVersion: 2,
           items: items,
           seededIds: parsed.seededIds || []
-        }));
+        };
       } else {
         if (!parsed) parsed = {};
         parsed.items = items;
         if (!parsed.formatVersion) parsed.formatVersion = 2;
         if (!Array.isArray(parsed.seededIds)) parsed.seededIds = [];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        payload = parsed;
+      }
+
+      /* Data-URL gambar otomatis dipindah ke IndexedDB bila store ada. */
+      if (window.WOKAIStore && window.WOKAIStore.save) {
+        window.WOKAIStore.save(STORAGE_KEY, payload);
+      } else {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       }
     } catch (error) {
       console.warn("WOKAIData: library storage could not be written.", error);
@@ -296,6 +311,12 @@
       }
     }
     return null;
+  }
+
+  /* IndexedDB siap → buang cache agar pointer "idb:…" ikut dihidupkan
+     pada pembacaan berikutnya (modul memuat wokai-store.js lebih dulu). */
+  if (typeof window !== "undefined" && window.WOKAIStore && window.WOKAIStore.ready) {
+    window.WOKAIStore.ready.then(function () { cache = null; });
   }
 
   window.WOKAIData = {
