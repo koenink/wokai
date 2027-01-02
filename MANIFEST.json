@@ -1,0 +1,162 @@
+{
+  "pack": "Seed Pack Indonesia",
+  "thumbnail_count": 22,
+  "format": "JPEG",
+  "dimensions": "512x512",
+  "items": [
+    {
+      "id": "char-id-01",
+      "type": "characters",
+      "path": "assets/library/characters/char-id-01.jpg",
+      "source_tile": 1,
+      "size": "512x512"
+    },
+    {
+      "id": "char-id-02",
+      "type": "characters",
+      "path": "assets/library/characters/char-id-02.jpg",
+      "source_tile": 2,
+      "size": "512x512"
+    },
+    {
+      "id": "char-id-03",
+      "type": "characters",
+      "path": "assets/library/characters/char-id-03.jpg",
+      "source_tile": 3,
+      "size": "512x512"
+    },
+    {
+      "id": "char-id-04",
+      "type": "characters",
+      "path": "assets/library/characters/char-id-04.jpg",
+      "source_tile": 4,
+      "size": "512x512"
+    },
+    {
+      "id": "env-id-01",
+      "type": "environments",
+      "path": "assets/library/environments/env-id-01.jpg",
+      "source_tile": 5,
+      "size": "512x512"
+    },
+    {
+      "id": "env-id-02",
+      "type": "environments",
+      "path": "assets/library/environments/env-id-02.jpg",
+      "source_tile": 6,
+      "size": "512x512"
+    },
+    {
+      "id": "env-id-03",
+      "type": "environments",
+      "path": "assets/library/environments/env-id-03.jpg",
+      "source_tile": 7,
+      "size": "512x512"
+    },
+    {
+      "id": "env-id-04",
+      "type": "environments",
+      "path": "assets/library/environments/env-id-04.jpg",
+      "source_tile": 8,
+      "size": "512x512"
+    },
+    {
+      "id": "env-id-05",
+      "type": "environments",
+      "path": "assets/library/environments/env-id-05.jpg",
+      "source_tile": 9,
+      "size": "512x512"
+    },
+    {
+      "id": "env-id-06",
+      "type": "environments",
+      "path": "assets/library/environments/env-id-06.jpg",
+      "source_tile": 10,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-01",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-01.jpg",
+      "source_tile": 11,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-02",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-02.jpg",
+      "source_tile": 12,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-03",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-03.jpg",
+      "source_tile": 13,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-04",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-04.jpg",
+      "source_tile": 14,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-05",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-05.jpg",
+      "source_tile": 15,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-06",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-06.jpg",
+      "source_tile": 16,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-07",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-07.jpg",
+      "source_tile": 17,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-08",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-08.jpg",
+      "source_tile": 18,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-09",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-09.jpg",
+      "source_tile": 19,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-10",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-10.jpg",
+      "source_tile": 20,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-11",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-11.jpg",
+      "source_tile": 21,
+      "size": "512x512"
+    },
+    {
+      "id": "visual-id-12",
+      "type": "visual-templates",
+      "path": "assets/library/visual-templates/visual-id-12.jpg",
+      "source_tile": 22,
+      "size": "512x512"
+    }
+  ]
+}
