@@ -62,7 +62,7 @@ Parameter fields adalah blok reusable, bukan modul tambahan. Tiap submodul mengo
 
 ## Creative Library (Library Core v2.3)
 
-Pusat koleksi *generation directives* yang dipakai ulang oleh seluruh modul. **111 item built-in**.
+Pusat koleksi *generation directives* yang dipakai ulang oleh seluruh modul. **451 item built-in**.
 
 ### Empat tipe koleksi
 
@@ -70,7 +70,7 @@ Pusat koleksi *generation directives* yang dipakai ulang oleh seluruh modul. **1
 |---|---|---|---|
 | **Characters** | siapa yang tampil | 34 | Human, Presenter, UGC Creator, Mascot, Animal, Fantasy, Robot, Talking Object, Animation, Historical |
 | **Environments** | di mana adegan berlangsung | 26 | Home & Interior, Office & Business, Studio, Commercial, City & Urban, Nature, Historical, Fantasy, Futuristic, Product Backdrop |
-| **Story Templates** | bagaimana cerita berkembang | 30 | Product Story, Problem & Solution, Review, Unboxing, Emotional, Mystery, Education, Documentary, Entertainment, Advertising |
+| **Story Templates** | bagaimana cerita berkembang | 370 | Product Story, Problem & Solution, Review, Unboxing, Emotional, Mystery, Education, Documentary, Entertainment, Advertising |
 | **Visual Templates** | bagaimana tampilannya | 21 | Commercial, UGC, Cinematic, Minimalist, Social Media, Documentary, Explainer, Animation, Fashion, Experimental |
 
 ### L2 — field konsistensi (v2.2)
@@ -106,6 +106,7 @@ Semua seed hidup di **satu array** `window.WOKAI_SEED_DATA` (library.js). Seed p
 
 - `wokai-seed-pack-02.js` — 10 karakter (stickman 2D/3D, painted anime, talking objects, claymation, wayang-inspired) + 6 visual template animation
 - `wokai-seed-id.js` — koleksi Indonesia: 4 karakter (Mbak Rani, Mas Bayu, Bu Sari, Dika) + 6 lingkungan + 12 visual template
+- `wokai-seed-story-pack-01.js` — **Story Pack 01: 340 story template** = 34 karakter × 10 format (micro hard-sell 15s, seamless loop, cliffhanger series, POV, reaction review, micro lesson, silent satisfying process, mini brand story, relatable fix, first look) — setiap karakter dapat satu template di tiap kategori story; topik per karakter ditulis tangan di `tools/gen-story-pack.js`, pairing tersimpan di `data.extra.characterId` + tag `for:<charId>`
 
 Mekanisme `seededIds`: item built-in baru ditambahkan otomatis sekali; yang sengaja dihapus pengguna tidak muncul kembali.
 
@@ -199,6 +200,8 @@ assets/js/library.js          — engine Library v2.3
 assets/js/wokai-motion.js     — kosakata gerak (4 keluarga)
 assets/js/wokai-seed-pack-02.js — seed pack ekspansi (menempel ke WOKAI_SEED_DATA)
 assets/js/wokai-seed-id.js    — seed pack koleksi Indonesia
+assets/js/wokai-seed-story-pack-01.js — Story Pack 01: 340 story template per karakter (34×10 format)
+tools/gen-story-pack.js       — generator Story Pack 01 (blueprint 10 format + persona 34 karakter; node tools/gen-story-pack.js)
 assets/js/wokai-library-data.js — kontrak data ringan untuk modul tool (read + write API)
 assets/js/wokai-store.js      — IndexedDB untuk gambar besar + prompt standar lintas modul (belum di-wire)
 assets/js/wokai-assets.js     — 2.320 SVG ikon + stiker untuk Asset Studio
@@ -234,7 +237,7 @@ Kesimpulan scan: **model data tidak menjadi penghambat** untuk kelima domain ber
 - [x] Struktur 6 modul utama + daftar 54 submodul
 - [x] Dashboard workspace
 - [x] Creative Library — Library Core (universal data structure, reference assets, versioning, import/export, self-heal storage)
-- [x] Seed lengkap 111 item: 34 characters + 26 environments + 30 stories + 21 visual templates (base + Seed Pack 02 + Seed Pack Indonesia); thumbnail 800×458 untuk 89 item — 22 item Seed Pack Indonesia masih memakai simbol fallback (thumbnail menyusul)
+- [x] Seed lengkap 451 item: 34 characters + 26 environments + 370 stories + 21 visual templates (base + Seed Pack 02 + Seed Pack Indonesia + **Story Pack 01**); thumbnail untuk item lama lengkap — 340 item Story Pack 01 memakai konvensi thumbnail (file menyusul → simbol fallback)
 - [x] L2 Consistency (v2.2) — formType/colorPalette/motionRange + Walk-Cycle & Pose-Sheet prompt + keluarga varian tergrup + backfill otomatis
 - [x] Motion Vocabulary (v2.3) — satu sumber kosakata gerak 4 keluarga, datalist editor, kompatibel data lama
 - [x] Satu sumber seed `window.WOKAI_SEED_DATA` — seed pack menempel, duplikat `wokai-seed.js` dihapus

@@ -49,6 +49,18 @@
       "dir": "assets/audio/sfx/",
       "format": "WAV 44.1 kHz 16-bit mono",
       "totalSize": "~1.5 MB"
+    },
+    {
+      "id": "story-pack-01",
+      "name": "Story Pack 01 — Per-Character Collection",
+      "kind": "library",
+      "tier": "free",
+      "version": "1.0.0",
+      "license": "WOKAI built-in",
+      "itemCount": 340,
+      "source": "generated",
+      "entry": "assets/js/wokai-seed-story-pack-01.js",
+      "note": "34 karakter x 10 format; satu template per karakter di tiap kategori story; topik per karakter tulisan tangan di tools/gen-story-pack.js"
     }
   ]
 }
