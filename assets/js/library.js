@@ -2124,11 +2124,13 @@ const FORM_TYPES = [
 const FORM_TYPE_LABEL = value =>
   FORM_TYPES.find(f => f.value === value)?.label || value;
 
-/* Kosakata gerak terkendali — saran pengisian motionRange. */
-const MOTION_VOCAB = [
-  "idle", "walk", "run", "jump", "wave", "point",
-  "sit", "turn", "dance", "emote", "hop", "gesture"
-];
+/* Kosakata gerak terkendali — saran pengisian motionRange.
+   Sumber tunggal: assets/js/wokai-motion.js (muat sebelum
+   library.js). Fallback mandiri bila modul tidak dimuat. */
+const MOTION_VOCAB = (typeof window !== "undefined" && window.WOKAI_MOTION)
+  ? window.WOKAI_MOTION.values("actor")
+  : ["idle", "walk", "run", "jump", "wave", "point",
+     "sit", "turn", "dance", "emote", "hop", "gesture"];
 
 /* Pengayaan L2 untuk seed bawaan (char-001..020) dan Seed
    Pack 02 (char-021..030). Diterapkan sekali ke seed saat
@@ -3842,7 +3844,8 @@ function buildEditorFields(type, item = null) {
     html += fieldHTML("Color Palette",
       `<input id="f_char_palette" value="${escapeHTML(d.colorPalette || "")}" placeholder="e.g. Sage, cream, warm brown">`);
     html += fieldHTML("Motion Range",
-      `<input id="f_motion_range" value="${escapeHTML((d.motionRange || []).join(", "))}"
+      `<input id="f_motion_range" list="motionActorOptions"
+        value="${escapeHTML((d.motionRange || []).join(", "))}"
         placeholder="idle, walk, wave, point">`,
       `Controlled motion vocabulary, e.g. ${MOTION_VOCAB.slice(0, 6).join(", ")}. Drives walk-cycle & pose-sheet prompts.`);
     html += close();
@@ -3927,12 +3930,16 @@ function buildEditorFields(type, item = null) {
   } else {
     html += open(sectionNames[type]);
     html += fieldHTML("Composition", `<input id="f_composition_v" value="${escapeHTML(d.composition || "")}" placeholder="e.g. Hero product framing">`);
-    html += fieldHTML("Camera", `<input id="f_camera_v" value="${escapeHTML(d.camera || "")}" placeholder="e.g. Slow dolly-in, macro close-ups">`);
+    html += fieldHTML("Camera",
+      `<input id="f_camera_v" list="motionCameraOptions" value="${escapeHTML(d.camera || "")}" placeholder="e.g. Slow dolly-in, macro close-ups">`,
+      "Suggestions follow the WOKAI motion vocabulary (zoom, pan, tilt, orbit, handheld…).");
     html += fieldHTML("Lighting", `<input id="f_lighting_v" value="${escapeHTML(d.lighting || "")}" placeholder="e.g. Dramatic studio lighting">`);
     html += fieldHTML("Color Palette", `<input id="f_palette" value="${escapeHTML(d.colorPalette || "")}" placeholder="e.g. Deep neutrals with warm highlights">`);
     html += fieldHTML("Motion", `<input id="f_motion" value="${escapeHTML(d.motion || "")}" placeholder="e.g. Smooth and deliberate">`);
     html += fieldHTML("Typography", `<input id="f_typography" value="${escapeHTML(d.typography || "")}" placeholder="e.g. Clean sans-serif">`);
-    html += fieldHTML("Transition", `<input id="f_transition" value="${escapeHTML(d.transition || "")}" placeholder="e.g. Slow cross-dissolves">`);
+    html += fieldHTML("Transition",
+      `<input id="f_transition" list="motionTransitionOptions" value="${escapeHTML(d.transition || "")}" placeholder="e.g. Slow cross-dissolves">`,
+      "Suggestions follow the WOKAI motion vocabulary (hard cut, flash, zoom blur…).");
     html += fieldHTML("Editing Rhythm", `<input id="f_rhythm" value="${escapeHTML(d.editingRhythm || "")}" placeholder="e.g. Unhurried, one hero moment per scene">`);
     html += `<div class="full-width">${fieldHTML("Aspect Ratios",
       `<input id="f_ratios" value="${escapeHTML((d.aspectRatios || []).join(", "))}"
@@ -4003,7 +4010,37 @@ function buildEditorFields(type, item = null) {
 
   $("editorFields").innerHTML = html;
   setSubcategoryDatalist();
+  setMotionDatalists();
   updateThumbPreview();
+}
+
+/* Datalist saran kosakata gerak (assets/js/wokai-motion.js)
+   untuk field Motion Range (karakter), Camera & Transition
+   (visual template). Field tetap teks bebas — saran hanya
+   menjaga konsistensi kosakata antar proyek. */
+function setMotionDatalists() {
+  const specs = [
+    /* [datalist id, family, pakaiValue] — motionRange menyimpan
+       value kosakata; camera/transition menyimpan frasa bebas
+       (saran = frasa prompt Inggris). */
+    ["motionActorOptions", "actor", true],
+    ["motionCameraOptions", "camera", false],
+    ["motionTransitionOptions", "transition", false]
+  ];
+
+  specs.forEach(([id, family, useValue]) => {
+    let list = $(id);
+    if (!list) {
+      list = document.createElement("datalist");
+      list.id = id;
+      $("collectionForm").appendChild(list);
+    }
+
+    const verbs = window.WOKAI_MOTION ? window.WOKAI_MOTION.verbs(family) : [];
+    list.innerHTML = verbs.map(verb =>
+      `<option value="${escapeHTML(useValue ? verb.value : verb.prompt)}">${escapeHTML(verb.label)}</option>`
+    ).join("");
+  });
 }
 
 function setSubcategoryDatalist() {
@@ -4614,7 +4651,7 @@ function initializeLibrary() {
   updateStats();
   renderLibrary();
 
-  console.log("WOKAI Creative Library v2.2 (L2 Consistency) initialized.");
+  console.log("WOKAI Creative Library v2.3 (Motion Vocabulary) initialized.");
 }
 
 /* =========================================================
