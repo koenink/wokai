@@ -248,6 +248,18 @@
   }
 
   /* Character description used by generation prompts. */
+  var FORM_TYPE_LABELS = {
+    "live-action": "live-action human",
+    "2d-flat-vector": "2D flat vector",
+    "2d-anime": "2D anime / painterly",
+    "3d-stylized": "3D stylized render",
+    "claymation": "claymation",
+    "cutout-puppet": "cutout / jointed puppet",
+    "paper-craft": "paper craft",
+    "watercolor": "watercolor illustration",
+    "pixel-art": "pixel art"
+  };
+
   function characterPromptLine(id) {
     var item = byId(id);
     if (!item) return "";
@@ -260,7 +272,30 @@
       line += " " + item.prompt.consistency;
     }
 
+    /* Jangkar konsistensi L2 — hanya jika belum tersirat di prompt. */
+    var data = item.data || {};
+    if (data.formType && line.toLowerCase().indexOf(FORM_TYPE_LABELS[data.formType] || data.formType) < 0) {
+      line += " Rendered as " + (FORM_TYPE_LABELS[data.formType] || data.formType) + ".";
+    }
+    if (data.colorPalette && line.toLowerCase().indexOf(data.colorPalette.toLowerCase()) < 0) {
+      line += " Color palette: " + data.colorPalette + ".";
+    }
+
     return line;
+  }
+
+  /* Akses read-only ke satu sumber seed (window.WOKAI_SEED_DATA
+     dari library.js — seed pack menempel di sana). */
+  function getSeedById(id) {
+    var seeds = (typeof window !== "undefined" && Array.isArray(window.WOKAI_SEED_DATA))
+      ? window.WOKAI_SEED_DATA
+      : [];
+    for (var i = 0; i < seeds.length; i++) {
+      if (seeds[i] && seeds[i].id === id) {
+        try { return JSON.parse(JSON.stringify(seeds[i])); } catch (e) { return null; }
+      }
+    }
+    return null;
   }
 
   window.WOKAIData = {
@@ -270,6 +305,7 @@
     getVisualTemplates: function () { return byType("visual-templates"); },
     getById: byId,
     characterPromptLine: characterPromptLine,
+    getSeedById: getSeedById,
 
     /* Shared selection (kept in sync with the Library page). */
     getSelectionRefs: getSelectionRefs,

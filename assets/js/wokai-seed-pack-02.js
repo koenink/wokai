@@ -7,12 +7,13 @@
 
    Integrasi (pilih salah satu):
    A. Tempel isi array PACK ke dalam `const SEED_DATA = [`
-      di assets/js/library.js (dan sinkronkan salinan
-      assets/js/wokai-seed.js bila dipakai).
+      di assets/js/library.js.
    B. Muat sebagai script SETELAH library.js (init library
       berjalan pada DOMContentLoaded, jadi seed tetap ikut):
         <script src="assets/js/library.js"></script>
         <script src="assets/js/wokai-seed-pack-02.js"></script>
+      Pack menempel ke window.WOKAI_SEED_DATA — satu sumber
+      seed bersama (wokai-seed.js yang lama sudah dihapus).
 
    Mekanisme seededIds di library.js tetap berlaku: item yang
    dihapus pengguna tidak akan muncul kembali.
@@ -583,15 +584,21 @@
   ];
 
   /* ---------- Wiring ---------- */
+  /* Satu sumber seed: window.WOKAI_SEED_DATA (array hidup dari
+     library.js). Fallback SEED_DATA global hanya untuk setup lama. */
   try {
-    if (typeof SEED_DATA !== "undefined" && Array.isArray(SEED_DATA)) {
+    var target = (typeof window !== "undefined" && Array.isArray(window.WOKAI_SEED_DATA))
+      ? window.WOKAI_SEED_DATA
+      : (typeof SEED_DATA !== "undefined" ? SEED_DATA : null);
+
+    if (target) {
       PACK.forEach(function (item) {
-        if (!SEED_DATA.some(function (existing) { return existing.id === item.id; })) {
-          SEED_DATA.push(item);
+        if (!target.some(function (existing) { return existing.id === item.id; })) {
+          target.push(item);
         }
       });
     } else if (typeof console !== "undefined") {
-      console.warn("WOKAI Seed Pack 02: SEED_DATA not found — load after library.js, or paste PACK into the SEED_DATA array.");
+      console.warn("WOKAI Seed Pack 02: seed source not found — load after library.js.");
     }
   } catch (error) {
     if (typeof console !== "undefined") console.warn("WOKAI Seed Pack 02: could not attach.", error);

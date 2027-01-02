@@ -164,6 +164,8 @@ const VIEW_TYPES = {
     { value: "expression", label: "Expression Sheet" },
     { value: "outfit", label: "Outfit Variation" },
     { value: "pose", label: "Action Pose" },
+    { value: "walk-cycle", label: "Walk Cycle" },
+    { value: "pose-sheet", label: "Pose Sheet" },
     { value: "closeup", label: "Close-Up" },
     { value: "other", label: "Other" }
   ],
@@ -2097,6 +2099,132 @@ const SEED_DATA = [
   ...SEED_VISUALS
 ];
 
+/* =========================================================
+   L2 CONSISTENCY FIELDS — formType / colorPalette / motionRange
+   ---------------------------------------------------------
+   Bentuk render, palet warna identitas, dan kosakata gerak
+   adalah jangkar konsistensi level-2 untuk produksi animasi.
+   Satu sumber data seed: window.WOKAI_SEED_DATA (array hidup).
+   Seed pack (pack-02, seed-id) menempel ke array ini saat
+   script pack dieksekusi, sebelum DOMContentLoaded.
+   ========================================================= */
+
+const FORM_TYPES = [
+  { value: "live-action", label: "Live-action human" },
+  { value: "2d-flat-vector", label: "2D flat vector" },
+  { value: "2d-anime", label: "2D anime / painterly" },
+  { value: "3d-stylized", label: "3D stylized render" },
+  { value: "claymation", label: "Claymation" },
+  { value: "cutout-puppet", label: "Cutout / jointed puppet" },
+  { value: "paper-craft", label: "Paper craft" },
+  { value: "watercolor", label: "Watercolor illustration" },
+  { value: "pixel-art", label: "Pixel art" }
+];
+
+const FORM_TYPE_LABEL = value =>
+  FORM_TYPES.find(f => f.value === value)?.label || value;
+
+/* Kosakata gerak terkendali — saran pengisian motionRange. */
+const MOTION_VOCAB = [
+  "idle", "walk", "run", "jump", "wave", "point",
+  "sit", "turn", "dance", "emote", "hop", "gesture"
+];
+
+/* Pengayaan L2 untuk seed bawaan (char-001..020) dan Seed
+   Pack 02 (char-021..030). Diterapkan sekali ke seed saat
+   startup dan sebagai backfill untuk item yang sudah tersimpan
+   di LocalStorage — hanya mengisi field yang masih kosong,
+   tidak pernah menimpa suntingan pengguna. */
+const L2_SEED_FIELDS = {
+  "char-001": { formType: "live-action", colorPalette: "Navy, white, warm neutrals", motionRange: ["idle", "walk", "gesture", "point", "emote"] },
+  "char-002": { formType: "live-action", colorPalette: "Cream, sage, soft gold", motionRange: ["idle", "walk", "wave", "emote", "sit"] },
+  "char-003": { formType: "3d-stylized", colorPalette: "Graphite, electric blue, silver", motionRange: ["idle", "turn", "gesture", "point", "emote"] },
+  "char-004": { formType: "live-action", colorPalette: "Charcoal, burgundy, pearl", motionRange: ["idle", "gesture", "emote", "turn"] },
+  "char-005": { formType: "live-action", colorPalette: "Black, teal, gunmetal", motionRange: ["idle", "walk", "point", "gesture", "emote"] },
+  "char-006": { formType: "live-action", colorPalette: "Batik earth tones, terracotta, cream", motionRange: ["idle", "gesture", "point", "emote", "walk"] },
+  "char-007": { formType: "live-action", colorPalette: "Muted florals, warm gray, soft brown", motionRange: ["idle", "sit", "gesture", "emote"] },
+  "char-008": { formType: "live-action", colorPalette: "Forest green, denim, dusk orange", motionRange: ["idle", "walk", "turn", "gesture"] },
+  "char-009": { formType: "live-action", colorPalette: "Monochrome with one bold accent", motionRange: ["idle", "walk", "turn", "dance"] },
+  "char-010": { formType: "live-action", colorPalette: "Deep batik browns, ivory, antique gold", motionRange: ["idle", "gesture", "turn", "emote"] },
+  "char-011": { formType: "3d-stylized", colorPalette: "Lime, violet, white", motionRange: ["idle", "hop", "wave", "jump", "dance", "emote"] },
+  "char-012": { formType: "3d-stylized", colorPalette: "Aqua, coral, sunbeam yellow", motionRange: ["idle", "run", "jump", "wave", "dance", "emote"] },
+  "char-013": { formType: "3d-stylized", colorPalette: "Honey brown, moss, denim blue", motionRange: ["idle", "walk", "wave", "jump", "emote"] },
+  "char-014": { formType: "live-action", colorPalette: "Tabby ginger, charcoal, warm gray", motionRange: ["idle", "walk", "run", "sit", "turn"] },
+  "char-015": { formType: "2d-flat-vector", colorPalette: "Midnight blue, moon silver, ember orange", motionRange: ["idle", "gesture", "point", "turn", "emote"] },
+  "char-016": { formType: "3d-stylized", colorPalette: "Steel, royal blue, brass", motionRange: ["idle", "walk", "point", "turn", "gesture"] },
+  "char-017": { formType: "3d-stylized", colorPalette: "Pearl white, cyan glow, graphite", motionRange: ["idle", "walk", "turn", "point", "gesture"] },
+  "char-018": { formType: "3d-stylized", colorPalette: "Brushed steel, berry red, cream", motionRange: ["idle", "hop", "emote", "gesture"] },
+  "char-019": { formType: "2d-flat-vector", colorPalette: "Sky blue, sunshine yellow, coral", motionRange: ["idle", "walk", "run", "jump", "wave", "dance", "emote"] },
+  "char-020": { formType: "2d-anime", colorPalette: "Sakura pink, twilight indigo, cream", motionRange: ["idle", "walk", "run", "turn", "emote"] },
+  "char-021": { formType: "2d-flat-vector", colorPalette: "Pure black line on white", motionRange: ["idle", "walk", "run", "jump", "wave", "point", "dance", "emote"] },
+  "char-022": { formType: "3d-stylized", colorPalette: "Matte gray, mustard scarf, mint", motionRange: ["idle", "walk", "run", "jump", "wave", "point"] },
+  "char-023": { formType: "2d-anime", colorPalette: "Meadow green, butter yellow, sky blue", motionRange: ["idle", "walk", "run", "turn", "emote"] },
+  "char-024": { formType: "watercolor", colorPalette: "Ochre, jungle green, dusty rose", motionRange: ["idle", "walk", "sit", "wave", "point"] },
+  "char-025": { formType: "3d-stylized", colorPalette: "Slate blue, glossy black, soft gray", motionRange: ["idle", "hop", "turn", "emote", "gesture"] },
+  "char-026": { formType: "3d-stylized", colorPalette: "Mint knit, white sole, neon tag", motionRange: ["idle", "hop", "turn", "emote", "jump"] },
+  "char-027": { formType: "claymation", colorPalette: "Cream ceramic, caramel brown, sage", motionRange: ["idle", "emote", "gesture", "hop"] },
+  "char-028": { formType: "3d-stylized", colorPalette: "Terracotta, glossy leaf green, cream", motionRange: ["idle", "emote", "gesture", "hop"] },
+  "char-029": { formType: "claymation", colorPalette: "Copper red, denim, forest green", motionRange: ["idle", "walk", "run", "jump", "wave", "point"] },
+  "char-030": { formType: "cutout-puppet", colorPalette: "Ochre, deep red, warm white", motionRange: ["idle", "gesture", "turn", "sway"] }
+};
+
+/* Terapkan pengayaan L2 ke semua seed (termasuk pack yang
+   sudah menempel ke window.WOKAI_SEED_DATA saat parse time).
+   Hanya mengisi field yang kosong — id tanpa peta dilewati. */
+function enrichSeedsWithL2() {
+  SEED_DATA.forEach(seed => {
+    const l2 = L2_SEED_FIELDS[seed.id];
+    if (!l2 || seed.type !== "characters") return;
+
+    if (!seed.data) seed.data = {};
+    if (!seed.data.formType) seed.data.formType = l2.formType;
+    if (!seed.data.colorPalette) seed.data.colorPalette = l2.colorPalette;
+    if (!Array.isArray(seed.data.motionRange) || !seed.data.motionRange.length) {
+      seed.data.motionRange = [...l2.motionRange];
+    }
+  });
+}
+
+/* Backfill L2 untuk item yang sudah tersimpan (instalasi lama).
+   Mengembalikan jumlah item yang berubah agar pemanggil bisa
+   menandai needsSave. Tidak menimpa nilai yang sudah ada. */
+function backfillL2Fields(items) {
+  let changed = 0;
+
+  items.forEach(item => {
+    if (!item || item.type !== "characters") return;
+    const l2 = L2_SEED_FIELDS[item.id];
+    if (!l2 || !item.data) return;
+
+    let touched = false;
+    if (!item.data.formType) { item.data.formType = l2.formType; touched = true; }
+    if (!item.data.colorPalette) { item.data.colorPalette = l2.colorPalette; touched = true; }
+    if (!Array.isArray(item.data.motionRange) || !item.data.motionRange.length) {
+      item.data.motionRange = [...l2.motionRange];
+      touched = true;
+    }
+    if (touched) changed += 1;
+  });
+
+  return changed;
+}
+
+/* SATU SUMBER SEED untuk seluruh aplikasi. Seed pack memakai
+   array ini (jangan lagi mendefinisikan SEED_DATA sendiri). */
+window.WOKAI_SEED_DATA = SEED_DATA;
+window.WOKAI_SEED = {
+  /* Salinan aman untuk dibaca modul lain. */
+  all: () => JSON.parse(JSON.stringify(SEED_DATA)),
+  byId: id => {
+    const seed = SEED_DATA.find(s => s.id === id);
+    return seed ? JSON.parse(JSON.stringify(seed)) : null;
+  },
+  formTypes: () => FORM_TYPES.map(f => ({ ...f })),
+  motionVocab: () => [...MOTION_VOCAB],
+  /* Terapkan pengayaan L2 secara manual (testing/tooling). */
+  enrichL2: enrichSeedsWithL2
+};
+
 /* IDs that already existed in the v1 prototype seed set.
    They are never re-added during migration so user edits and
    deletions on the old prototype are respected. */
@@ -2239,6 +2367,10 @@ function createEmptyData(type) {
       appearance: { hair: "", eyes: "", face: "", body: "", outfit: "", accessories: "" },
       voice: { quality: "", accent: "", tempo: "medium", intonation: "" },
       visualIdentity: { fixedFeatures: [], notes: "" },
+      /* L2 consistency anchors */
+      formType: "",
+      colorPalette: "",
+      motionRange: [],
       extra: {}
     };
   }
@@ -2509,11 +2641,18 @@ function loadStoredLibrary() {
 
         const added = offerSeedItems(normalized);
 
+        /* Backfill field L2 untuk seed yang sudah tersimpan
+           sebelum upgrade — hanya field yang masih kosong. */
+        const backfilled = backfillL2Fields(normalized);
+        if (backfilled) {
+          console.info(`WOKAI Library: L2 consistency fields backfilled on ${backfilled} item(s).`);
+        }
+
         if (added) {
           console.info("WOKAI Library: new built-in collections added.");
         }
 
-        return { items: normalized, needsSave: Boolean(added || adopted) };
+        return { items: normalized, needsSave: Boolean(added || adopted || backfilled) };
       }
     }
   } catch (error) {
@@ -2539,7 +2678,9 @@ function loadStoredLibrary() {
         });
 
         console.info("WOKAI Library: migrated v1 data to the universal structure.");
-        return { items: [...map.values()], needsSave: true };
+        const migratedItems = [...map.values()];
+        backfillL2Fields(migratedItems);
+        return { items: migratedItems, needsSave: true };
       }
     }
   } catch (error) {
@@ -2735,6 +2876,23 @@ function renderLibrary() {
 
   if (sort === "name") {
     items.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sort === "family") {
+    /* Keluarga varian berkelompok: anak mengikuti induknya. */
+    const byId = new Map(libraryData.map(item => [item.id, item]));
+    const rootOf = item => {
+      let cur = item, guard = 0;
+      while (cur && cur.parent && byId.has(cur.parent) && guard++ < 10) {
+        cur = byId.get(cur.parent);
+      }
+      return cur || item;
+    };
+    items.sort((a, b) => {
+      const c = rootOf(a).name.localeCompare(rootOf(b).name);
+      if (c) return c;
+      const aChild = a.parent ? 1 : 0, bChild = b.parent ? 1 : 0;
+      if (aChild !== bChild) return aChild - bChild; /* induk dulu */
+      return a.name.localeCompare(b.name);
+    });
   } else if (sort === "newest") {
     items.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
   } else if (sort === "oldest") {
@@ -2771,6 +2929,18 @@ function renderLibrary() {
       ? `<span class="status-badge ${item.status}">${escapeHTML(STATUS_LABELS[item.status])}</span>`
       : "";
 
+    /* Lineage varian: anak menunjuk induk, induk menghitung anak. */
+    let variantBadge = "";
+    if (item.parent) {
+      const parent = libraryData.find(entry => entry.id === item.parent);
+      variantBadge = parent
+        ? `<span class="variant-chip" title="Varian dari ${escapeHTML(parent.name)}">◇ varian dari ${escapeHTML(parent.name)}</span>`
+        : `<span class="variant-chip">◇ varian</span>`;
+    } else {
+      const childCount = libraryData.filter(entry => entry.parent === item.id).length;
+      if (childCount) variantBadge = `<span class="variant-chip">◇ ${childCount} varian</span>`;
+    }
+
     const meta = item.subcategory
       ? `${escapeHTML(categoryLabel(item.type, item.category))} · ${escapeHTML(item.subcategory)}`
       : escapeHTML(categoryLabel(item.type, item.category));
@@ -2789,6 +2959,7 @@ function renderLibrary() {
       <div class="card-body">
         <div class="card-meta">${meta}</div>
         <h3 class="card-title">${escapeHTML(item.name)}</h3>
+        ${variantBadge ? `<div style="margin-bottom:6px">${variantBadge}</div>` : ""}
         <p class="card-description">${escapeHTML(item.description)}</p>
         <div class="tag-list">${tags}</div>
 
@@ -2879,7 +3050,7 @@ function promptBlock(title, text, key) {
 function refGallery(item) {
   if (!item.referenceAssets.length) {
     if (item.type === "characters") {
-      const slots = ["Front", "Side", "45°", "Rear", "Full Body", "Expressions"];
+      const slots = ["Front", "Side", "45°", "Rear", "Full Body", "Expressions", "Walk Cycle", "Pose Sheet"];
       return `
         <div class="sheet-grid">
           ${slots.map(label => `
@@ -2958,7 +3129,9 @@ function typeProfileSection(item) {
         ${profileTable([
           ["Age", d.age],
           ["Gender", d.gender],
-          ["Origin", d.origin]
+          ["Origin", d.origin],
+          ["Form / Render", d.formType ? FORM_TYPE_LABEL(d.formType) : ""],
+          ["Color Palette", d.colorPalette]
         ])}
       </div>
 
@@ -2995,6 +3168,16 @@ function typeProfileSection(item) {
         ${d.visualIdentity?.notes
           ? `<p class="section-note">${escapeHTML(d.visualIdentity.notes)}</p>`
           : ""}
+      </div>
+
+      <div class="detail-section">
+        <h3>Motion & Performance</h3>
+        ${chipsHTML(d.motionRange)}
+        ${d.motionRange?.length
+          ? ""
+          : `<p class="section-note">No motion range yet — add motion verbs via Edit so walk-cycle and pose-sheet prompts can be generated.</p>`}
+        ${promptBlock("Walk-Cycle Prompt", buildWalkCyclePrompt(item), "walkCycle")}
+        ${promptBlock("Pose-Sheet Prompt", buildPoseSheetPrompt(item), "poseSheet")}
       </div>
 
       <div class="detail-section">
@@ -3093,6 +3276,34 @@ function typeProfileSection(item) {
   `;
 }
 
+/* Garis keturunan varian (dibuat di Character Studio):
+   tautan dua arah induk ⇄ anak dalam modal detail. */
+function lineageSection(item) {
+  const children = libraryData.filter(entry => entry.parent === item.id);
+  const parent = item.parent ? getItem(item.parent) : null;
+  if (!children.length && !parent) return "";
+
+  const link = entry => `
+    <button class="lineage-link" data-action="detail" data-id="${escapeHTML(entry.id)}">
+      ${escapeHTML(entry.name)}${entry.source === "derived" ? " ◇" : ""}
+    </button>`;
+
+  return `
+    <div class="detail-section">
+      <h3>Variant Family</h3>
+      ${parent
+        ? `<p class="section-note">Variant of ${link(parent)}</p>`
+        : ""}
+      ${children.length
+        ? `<div class="lineage-list">
+            <span class="section-note">${children.length} variant(s):</span>
+            ${children.map(link).join("")}
+          </div>`
+        : ""}
+    </div>
+  `;
+}
+
 function showDetail(id) {
   const item = getItem(id);
   if (!item) return;
@@ -3131,6 +3342,7 @@ function showDetail(id) {
       ${getTags(item).map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}
     </div>
 
+    ${lineageSection(item)}
     ${typeProfileSection(item)}
 
     <div class="detail-section">
@@ -3335,6 +3547,62 @@ function exportSelection() {
    PROMPT GENERATORS
    ========================================================= */
 
+/* =========================================================
+   L2 MOTION PROMPTS — walk cycle & pose sheet
+   Dibangun dari jangkar identitas (fixedFeatures, formType,
+   colorPalette) + kosakata gerak (motionRange).
+   ========================================================= */
+
+function buildWalkCyclePrompt(item) {
+  const d = item.data || {};
+  const fixed = (d.visualIdentity?.fixedFeatures || []).slice(0, 5);
+  const form = d.formType ? FORM_TYPE_LABEL(d.formType) : "";
+  const motion = (Array.isArray(d.motionRange) ? d.motionRange : [])
+    .filter(Boolean).slice(0, 6);
+
+  const lines = [];
+  lines.push(
+    `Full-body walk cycle of ${item.name}, clean side view, complete contact-pass-up-down cycle, ` +
+    "loopable 8-12 frame animation on a neutral background."
+  );
+  if (form) lines.push(`Rendered as ${form}.`);
+  if (d.colorPalette) lines.push(`Color palette: ${d.colorPalette}.`);
+  fixed.forEach(feature => lines.push(`— ${feature}`));
+  if (motion.length) {
+    lines.push(`Stay within this character's motion range: ${motion.join(", ")}.`);
+  }
+  lines.push(
+    `Keep proportions, silhouette, and outfit exactly the same as the official character sheet of ${item.name}.`
+  );
+
+  return lines.join("\n");
+}
+
+function buildPoseSheetPrompt(item) {
+  const d = item.data || {};
+  const fixed = (d.visualIdentity?.fixedFeatures || []).slice(0, 5);
+  const form = d.formType ? FORM_TYPE_LABEL(d.formType) : "";
+  const motion = (Array.isArray(d.motionRange) ? d.motionRange : [])
+    .filter(Boolean).slice(0, 6);
+  const poses = motion.length
+    ? motion
+    : ["idle", "wave", "point", "turn"];
+
+  const lines = [];
+  lines.push(
+    `Pose sheet of ${item.name}: front, side, 45-degree, and rear turnaround plus ${poses.length} signature poses ` +
+    `(${poses.join(", ")}), evenly arranged on one neutral sheet.`
+  );
+  if (form) lines.push(`Rendered as ${form}.`);
+  if (d.colorPalette) lines.push(`Color palette: ${d.colorPalette}.`);
+  fixed.forEach(feature => lines.push(`— ${feature}`));
+  lines.push(
+    "Identical face, proportions, and outfit in every pose — same character as the official reference sheet."
+  );
+
+  return lines.join("\n");
+}
+
 function generateBasePrompt(item) {
   const d = item.data || {};
 
@@ -3356,6 +3624,8 @@ function generateBasePrompt(item) {
     }
 
     if (d.origin) parts.push(`origin: ${d.origin}`);
+    if (d.formType) parts.push(`form: ${FORM_TYPE_LABEL(d.formType)}`);
+    if (d.colorPalette) parts.push(`color palette: ${d.colorPalette}`);
 
     return parts.length
       ? `${parts.join("; ")}. Consistent character design, same identity across scenes.`
@@ -3420,6 +3690,11 @@ function generateConsistencyPrompt(item) {
   fixed.forEach(feature => lines.push(`— ${feature}`));
   if (a.hair) lines.push(`Keep the hairstyle (${a.hair}) unchanged.`);
   if (a.outfit) lines.push(`Keep the outfit (${a.outfit}) unless the scene explicitly requires a wardrobe change.`);
+  if (d.formType) lines.push(`Always rendered as ${FORM_TYPE_LABEL(d.formType)} — never switch art form.`);
+  if (d.colorPalette) lines.push(`Keep the color palette (${d.colorPalette}) unchanged.`);
+  if (Array.isArray(d.motionRange) && d.motionRange.length) {
+    lines.push(`Keep motion within this character's range: ${d.motionRange.join(", ")}.`);
+  }
   if (d.visualIdentity?.notes) lines.push(d.visualIdentity.notes);
   lines.push("Do not alter facial structure, age, or proportions between scenes.");
 
@@ -3556,6 +3831,20 @@ function buildEditorFields(type, item = null) {
     html += fieldHTML("Character Age", `<input id="f_age" value="${escapeHTML(d.age || "")}" placeholder="e.g. 28 or Ageless">`);
     html += fieldHTML("Gender Presentation", `<input id="f_gender" value="${escapeHTML(d.gender || "")}" placeholder="e.g. Female, None (machine)">`);
     html += `<div class="full-width">${fieldHTML("Fictional Origin", `<input id="f_origin" value="${escapeHTML(d.origin || "")}" placeholder="e.g. Jakarta, Emberfall Realm">`)}</div>`;
+    html += close();
+
+    html += open("Form, Palette & Motion (L2)");
+    html += fieldHTML("Form / Render Type",
+      `<select id="f_formType">
+        ${selectOptions([{ value: "", label: "— none —" }, ...FORM_TYPES], d.formType || "")}
+      </select>`,
+      "Art form of the character — a level-2 consistency anchor.");
+    html += fieldHTML("Color Palette",
+      `<input id="f_char_palette" value="${escapeHTML(d.colorPalette || "")}" placeholder="e.g. Sage, cream, warm brown">`);
+    html += fieldHTML("Motion Range",
+      `<input id="f_motion_range" value="${escapeHTML((d.motionRange || []).join(", "))}"
+        placeholder="idle, walk, wave, point">`,
+      `Controlled motion vocabulary, e.g. ${MOTION_VOCAB.slice(0, 6).join(", ")}. Drives walk-cycle & pose-sheet prompts.`);
     html += close();
 
     html += open("Personality");
@@ -3781,6 +4070,9 @@ function readTypeData(type, existing) {
       fixedFeatures: splitLines($("f_fixed_features").value),
       notes: $("f_vi_notes").value.trim()
     };
+    data.formType = $("f_formType").value || "";
+    data.colorPalette = $("f_char_palette").value.trim();
+    data.motionRange = splitList($("f_motion_range").value);
   } else if (type === "environments") {
     data.visualStyle = $("f_visual_style").value.trim();
     data.atmosphere = {
@@ -4123,9 +4415,16 @@ function bindEvents() {
     if (action === "delete") deleteItem(id);
     if (action === "select") toggleSelection(id);
     if (action === "favorite") toggleFavorite(id);
+    if (action === "detail") showDetail(id);
     if (action === "copy") {
+      const copyLabels = {
+        base: "Prompt",
+        consistency: "Consistency prompt",
+        walkCycle: "Walk-cycle prompt",
+        poseSheet: "Pose-sheet prompt"
+      };
       const text = copyStore[button.dataset.copyKey] || "";
-      if (text) copyText(text, button.dataset.copyKey === "base" ? "Prompt" : "Consistency prompt");
+      if (text) copyText(text, copyLabels[button.dataset.copyKey] || "Prompt");
     }
   });
 
@@ -4306,13 +4605,16 @@ function bindEvents() {
    ========================================================= */
 
 function initializeLibrary() {
+  /* Perkaya seed (termasuk pack yang menempel saat parse time)
+     sebelum seed ditawarkan/di-backfill ke penyimpanan. */
+  enrichSeedsWithL2();
   loadData();
   bindEvents();
   updateSubcategoryOptions();
   updateStats();
   renderLibrary();
 
-  console.log("WOKAI Creative Library v2.1 initialized.");
+  console.log("WOKAI Creative Library v2.2 (L2 Consistency) initialized.");
 }
 
 /* =========================================================
@@ -4361,6 +4663,11 @@ window.WOKAILibrary = {
   generateBasePrompt,
 
   generateConsistencyPrompt,
+
+  /* L2 motion prompt builders (walk cycle / pose sheet). */
+  buildWalkCyclePrompt,
+
+  buildPoseSheetPrompt,
 
   refresh: renderLibrary
 };
