@@ -1,198 +1,237 @@
 # WOKAI — AI Creative Studio
 
-WOKAI adalah workspace AI Creative Studio dengan enam modul utama dan 54 submodul. Saat ini repository berisi dashboard workspace, Creative Library, dan modul pertama Video Generator.
+WOKAI adalah workspace AI Creative Studio dengan **6 modul utama dan 54 submodul** — mencakup video, image, audio, post-production, content intelligence, dan content automation.
 
-## Struktur modul
+Status saat ini: dashboard workspace, **Creative Library (v2.3)**, **Asset Studio**, **Character Studio**, dan modul pertama **Video Generator** sudah berjalan. Lima modul lainnya masih placeholder di dashboard.
 
-### 1. Video Generator — 14 submodul
-1. Video Affiliate & Product Promotion
-2. Video Advertising & Commercial
-3. Video Storytelling & Drama
-4. Video Animation
-5. Video Cinematic & Action
-6. Video Podcast & Interview
-7. Video Education & Explainer
-8. Video News & Documentary
-9. Video ASMR & Timelapse
-10. Video Fashion & Lifestyle
-11. Video Avatar & Talking Object
-12. Video Music & Visualizer
-13. Video Special Effects & Transformation
-14. Video Virtual Tour & Interactive
+## Prinsip arsitektur
 
-### 2. Image Generator — 10 submodul
-1. Character & Model Generator
-2. Product Image & Mockup
-3. Fashion & Virtual Try-On
-4. Studio & Lifestyle Photography
-5. Poster & Thumbnail
-6. Infographic & Social Media Design
-7. 3D Image & Illustration
-8. Logo & Brand Identity
-9. Presentation & Carousel
-10. Photo Restoration & Enhancement
+WOKAI dibangun di atas pemisahan peran yang tegas:
 
-### 3. Audio Generator — 6 submodul
-1. Voice Over & Text-to-Speech
-2. Voice Cloning & Voice Acting
-3. Music & Song Generator
-4. Sound Effect Generator
-5. Audio Dubbing & Translation
-6. Audio Enhancement
+| Lapisan | Peran | Penyimpanan |
+|---|---|---|
+| **Creative Library** | *Generation directives* — apa yang **dikatakan ke AI** (prompt, identitas, konsistensi) | `wokai_creative_library_v2` (LocalStorage) |
+| **Assets** | *Material compositing* — apa yang **ditempel ke hasil** (font, stiker, overlay, ikon) | `wokai_asset_favs` (favorit) + pack built-in |
+| **Motion Vocabulary** | *Kosakata gerak bersama* — memberi makan field library & preset animasi, bukan koleksi tersendiri | tanpa state (modul murni) |
+| **Modul tool** | Konsumen kedua lapisan di atas via API (`WOKAILibrary`, `WOKAIData`, `WOKAI_MOTION`) | per modul |
 
-### 4. Video Editing & Post-Production — 10 submodul
-1. AI Video Editing Assistant
-2. Video Cutter & Reframing
-3. Subtitle & Translation
-4. Lip Sync & Audio Synchronization
-5. Background Replacement & Green Screen
-6. Character Consistency
-7. Upscale & Video Enhancement
-8. Color Grading & Stabilization
-9. Slow Motion & Interpolation
-10. Watermark & Branding
+Aturan turunan yang dijaga:
 
-### 5. Content Intelligence — 8 submodul
-1. Viral Trend & Prompt Finder
-2. Content Idea & Calendar
-3. Hook & Script Generator
-4. Competitor Analyzer
-5. Video & Image Reference Analyzer
-6. Reverse Prompt Engineering
-7. Content Repurposing
-8. Content Performance Analyzer
-
-### 6. Content Automation — 6 submodul
-1. Bulk Prompt Generator
-2. Batch Image & Video Generator
-3. Multi-Platform Content Planner
-4. Multi-Account Content Manager
-5. Auto Caption & Hashtag
-6. AI Workflow Automation
-
-## Universal Parameter System
-
-Parameter fields are reusable building blocks, not additional modules. Each submodule can combine shared fields with its own specialized and conditional fields.
-
-| Group | Example fields |
-|---|---|
-| Basic | Title, objective, description |
-| Content | Theme, niche, genre, topic |
-| Audience | Target audience, age, language |
-| Subject | Character, product, object |
-| Visual | Style, color, lighting |
-| Camera | Angle, shot, movement |
-| Audio | Voice, music, sound effect |
-| Script | Hook, narration, dialogue, CTA |
-| Scene | Scene count, duration, sequence |
-| Platform | TikTok, Instagram, YouTube |
-| Output | Aspect ratio, resolution, format, duration |
-| Advanced | Negative prompt, reference, seed |
-
-### Prinsip arsitektur
-- Modul ditentukan oleh proses produksi dan jenis output, bukan genre, platform, atau gaya.
-- Genre, platform, fashion type, voice mode, visual style, dan content type adalah parameter/field.
-- Universal Parameter System menyediakan field reusable.
-- Setiap submodul tetap memiliki parameter khusus dan conditional fields.
+- **Karakter = SIAPA** (identitas), **Visual Template = TAMPILAN BAGAIMANA** (gaya render). Gaya seperti "ghibli" hanya deskriptor atribut, bukan nama studio.
+- **Varian = salinan material + garis keturunan** (`parent`, `source: "derived"`), bukan pewarisan runtime.
+- **Library ↔ Project terpisah** — project menyimpan ID + versi (snapshot); perubahan library tidak mengubah proyek lama.
+- **Modul ditentukan oleh proses produksi dan jenis output**, bukan genre, platform, atau gaya — itu semua jadi parameter (Universal Parameter System).
 - Landing page tidak mengunci pilihan teknologi AI atau provider.
 
-## Creative Library
+## Struktur modul & status
 
-Creative Library adalah pusat koleksi aset kreatif yang dapat digunakan berulang kali oleh seluruh modul WOKAI (Video Generator, Image Generator, Audio Generator, Editing, Content Intelligence, Content Automation).
+| # | Modul | Submodul | Status |
+|---|---|---|---|
+| 1 | **Video Generator** | 14 | ✅ Berjalan (AI Director Brief + Video Model Prompts per klip, integrasi Creative Library, storyboard, metadata & SEO, project timeline) |
+| 2 | Image Generator | 10 | ⬜ Placeholder (kartu dashboard) |
+| 3 | Audio Generator | 6 | ⬜ Placeholder |
+| 4 | Video Editing & Post-Production | 10 | ⬜ Placeholder |
+| 5 | Content Intelligence | 8 | ⬜ Placeholder |
+| 6 | Content Automation | 6 | ⬜ Placeholder |
 
-Empat kategori:
+<details>
+<summary>Daftar lengkap 54 submodul</summary>
 
-1. **Character Library** — siapa yang tampil. Kategori: Human, Presenter, UGC Creator, Mascot, Animal, Fantasy, Robot, Talking Object, Animation, Historical. Koleksi awal: 20 karakter.
-2. **Environment Library** — di mana adegan berlangsung. Kategori: Home & Interior, Office & Business, Studio, Commercial, City & Urban, Nature, Historical, Fantasy, Futuristic, Product Backdrop.
-3. **Story Template Library** — bagaimana cerita berkembang. Kategori: Product Story, Problem & Solution, Review, Unboxing, Emotional, Mystery, Education, Documentary, Entertainment, Advertising.
-4. **Visual Template Library** — bagaimana tampilannya. Kategori: Commercial, UGC, Cinematic, Minimalist, Social Media, Documentary, Explainer, Animation, Fashion, Experimental.
+### 1. Video Generator — 14 submodul
+1. Video Affiliate & Product Promotion · 2. Video Advertising & Commercial · 3. Video Storytelling & Drama · 4. Video Animation · 5. Video Cinematic & Action · 6. Video Podcast & Interview · 7. Video Education & Explainer · 8. Video News & Documentary · 9. Video ASMR & Timelapse · 10. Video Fashion & Lifestyle · 11. Video Avatar & Talking Object · 12. Video Music & Visualizer · 13. Video Special Effects & Transformation · 14. Video Virtual Tour & Interactive
 
-### Universal data structure (v2)
+### 2. Image Generator — 10 submodul
+1. Character & Model Generator · 2. Product Image & Mockup · 3. Fashion & Virtual Try-On · 4. Studio & Lifestyle Photography · 5. Poster & Thumbnail · 6. Infographic & Social Media Design · 7. 3D Image & Illustration · 8. Logo & Brand Identity · 9. Presentation & Carousel · 10. Photo Restoration & Enhancement
 
-Semua item, apa pun jenisnya, memiliki common fields:
+### 3. Audio Generator — 6 submodul
+1. Voice Over & Text-to-Speech · 2. Voice Cloning & Voice Acting · 3. Music & Song Generator · 4. Sound Effect Generator · 5. Audio Dubbing & Translation · 6. Audio Enhancement
 
-| Field | Fungsi |
-|---|---|
-| id, type, name | Identitas |
-| category, subcategory, description | Klasifikasi |
-| thumbnail, referenceAssets | Preview dan referensi (typed view: front, side, 45°, rear, full body, expression, dst.) |
-| prompt { base, consistency } | Prompt utama dan consistency prompt |
-| status | active / draft / archived |
-| source | built-in / custom / imported |
-| isFavorite, usageCount, lastUsedAt | Favorit dan riwayat penggunaan |
-| version, createdAt, updatedAt | Versioning dan audit |
-| data | Field khusus per jenis (profil karakter, atmosfer environment, scene sequence story, visual direction) |
+### 4. Video Editing & Post-Production — 10 submodul
+1. AI Video Editing Assistant · 2. Video Cutter & Reframing · 3. Subtitle & Translation · 4. Lip Sync & Audio Synchronization · 5. Background Replacement & Green Screen · 6. Character Consistency · 7. Upscale & Video Enhancement · 8. Color Grading & Stabilization · 9. Slow Motion & Interpolation · 10. Watermark & Branding
 
-Prinsip yang dijaga:
+### 5. Content Intelligence — 8 submodul
+1. Viral Trend & Prompt Finder · 2. Content Idea & Calendar · 3. Hook & Script Generator · 4. Competitor Analyzer · 5. Video & Image Reference Analyzer · 6. Reverse Prompt Engineering · 7. Content Repurposing · 8. Content Performance Analyzer
 
-- Visual-first — pengguna melihat preview sebelum memilih.
-- Reusable dan composable — empat library bisa dikombinasikan menjadi satu Creative Configuration.
-- Library dan Project terpisah — project menyimpan ID + versi (snapshot), sehingga perubahan library tidak otomatis mengubah proyek lama.
-- AI-ready — data tersusun agar bisa diteruskan ke AI Director atau Chat AI Bridge.
+### 6. Content Automation — 6 submodul
+1. Bulk Prompt Generator · 2. Batch Image & Video Generator · 3. Multi-Platform Content Planner · 4. Multi-Account Content Manager · 5. Auto Caption & Hashtag · 6. AI Workflow Automation
+</details>
+
+### Universal Parameter System
+
+Parameter fields adalah blok reusable, bukan modul tambahan. Tiap submodul mengombinasikan field bersama dengan field khusus dan conditional fields: Basic (title, objective) · Content (theme, niche, genre) · Audience · Subject (character, product) · Visual (style, color, lighting) · Camera · Audio · Script (hook, narration, CTA) · Scene · Platform · Output (aspect ratio, resolution) · Advanced (negative prompt, reference, seed).
+
+## Creative Library (Library Core v2.3)
+
+Pusat koleksi *generation directives* yang dipakai ulang oleh seluruh modul. **111 item built-in**.
+
+### Empat tipe koleksi
+
+| Tipe | Fungsi | Seed | Kategori |
+|---|---|---|---|
+| **Characters** | siapa yang tampil | 34 | Human, Presenter, UGC Creator, Mascot, Animal, Fantasy, Robot, Talking Object, Animation, Historical |
+| **Environments** | di mana adegan berlangsung | 26 | Home & Interior, Office & Business, Studio, Commercial, City & Urban, Nature, Historical, Fantasy, Futuristic, Product Backdrop |
+| **Story Templates** | bagaimana cerita berkembang | 30 | Product Story, Problem & Solution, Review, Unboxing, Emotional, Mystery, Education, Documentary, Entertainment, Advertising |
+| **Visual Templates** | bagaimana tampilannya | 21 | Commercial, UGC, Cinematic, Minimalist, Social Media, Documentary, Explainer, Animation, Fashion, Experimental |
+
+### L2 — field konsistensi (v2.2)
+
+Karakter membawa tiga jangkar konsistensi level-2:
+
+- **`formType`** — bentuk render (9 pilihan: live-action, 2D flat vector, 2D anime, 3D stylized, claymation, cutout puppet, paper craft, watercolor, pixel art)
+- **`colorPalette`** — palet warna identitas
+- **`motionRange`** — kosakata gerak terkendali (dari `WOKAI_MOTION` family `actor`)
+
+Dari field ini, detail karakter men-generate otomatis **Walk-Cycle Prompt** dan **Pose-Sheet Prompt** (bisa dicopy, juga via API). Backfill otomatis untuk instalasi lama — hanya mengisi field kosong, tidak pernah menimpa suntingan pengguna.
+
+### Keluarga varian (v2.2)
+
+Varian buatan Character Studio tergrup: sortir **"Variant families grouped"**, badge `◇ varian dari X` / `◇ N varian` di kartu, dan bagian **Variant Family** bertaut dua arah di modal detail.
+
+### Motion Vocabulary (v2.3)
+
+`assets/js/wokai-motion.js` → `window.WOKAI_MOTION` — satu sumber kosakata gerak, **bukan koleksi tersendiri**:
+
+| Family | Jumlah | Mengisi |
+|---|---|---|
+| `camera` | 12 | field `camera` Visual Template → prompt Video Generator |
+| `transition` | 10 | field `transition` / `editingRhythm` Visual Template |
+| `actor` | 16 | field `motionRange` karakter (L2) — termasuk kata kerja produk: hold-product, rotate-product, unbox, present-to-camera |
+| `element` | 12 | preset animasi Asset Studio (pop, slide, bounce, typing…) |
+
+Tiap verb: `value` (ID stabil) · `label` (UI Indonesia) · `prompt` (frasa Inggris untuk AI). Field library tetap teks bebas — editor hanya menyarankan lewat datalist.
+
+### Sistem seed — satu sumber
+
+Semua seed hidup di **satu array** `window.WOKAI_SEED_DATA` (library.js). Seed pack adalah script mandiri yang menempel ke array itu:
+
+- `wokai-seed-pack-02.js` — 10 karakter (stickman 2D/3D, painted anime, talking objects, claymation, wayang-inspired) + 6 visual template animation
+- `wokai-seed-id.js` — koleksi Indonesia: 4 karakter (Mbak Rani, Mas Bayu, Bu Sari, Dika) + 6 lingkungan + 12 visual template
+
+Mekanisme `seededIds`: item built-in baru ditambahkan otomatis sekali; yang sengaja dihapus pengguna tidak muncul kembali.
+
+### Struktur data universal (v2)
+
+Semua item punya common fields: `id, type, name` · `category, subcategory, description` · `thumbnail, referenceAssets` (typed views: front, side, 45°, rear, full body, expression, **walk cycle, pose sheet**, dst.) · `prompt { base, consistency }` · `status` (active/draft/archived) · `source` (builtin/custom/imported) · `parent` (garis keturunan varian) · `isFavorite, usageCount, lastUsedAt` · `version, createdAt, updatedAt` · `data` (field khusus per tipe).
 
 ### API untuk modul lain
 
 ```js
-WOKAILibrary.getAll()               // seluruh koleksi
-WOKAILibrary.getByType("characters")
-WOKAILibrary.getById("char-001")
-WOKAILibrary.getSelected()           // item terpilih untuk project
-WOKAILibrary.getSelectedRefs()      // { id, version } snapshot
-WOKAILibrary.getCreativeConfig()    // { characters, environments, story, visual }
+// Halaman Library (engine penuh)
+WOKAILibrary.getAll() / getByType(t) / getById(id)
+WOKAILibrary.getSelected() / getSelectedRefs()     // snapshot { id, version }
+WOKAILibrary.getCreativeConfig()                   // { characters, environments, story, visual }
 WOKAILibrary.select(id)
 WOKAILibrary.generateBasePrompt(item)
 WOKAILibrary.generateConsistencyPrompt(item)
+WOKAILibrary.buildWalkCyclePrompt(item)            // v2.2
+WOKAILibrary.buildPoseSheetPrompt(item)            // v2.2
+
+// Halaman tool (kontrak ringan, tanpa engine Library)
+WOKAIData.getCharacters() / getEnvironments() / getStories() / getVisualTemplates()
+WOKAIData.getById(id) / characterPromptLine(id)    // base + consistency + jangkar L2
+WOKAIData.getSeedById(id)                          // akses read-only seed source
+WOKAIData.getCreativeConfig() / toggleSelection(id) / removeFromSelection(id)
+WOKAIData.createItem(item) / updateItem(id, patch) / deleteItem(id) / getAllItems()
+
+// Kosakata gerak (dimuat sebelum library.js)
+WOKAI_MOTION.verbs(family) / values(family) / verb(family, value)
+WOKAI_MOTION.prompt(family, value) / promptLine(family, list)
+
+// Seed source
+WOKAI_SEED.all() / byId(id) / formTypes() / motionVocab() / enrichL2()
+
+// Penyimpanan gambar besar + prompt standar lintas modul
+// ⚠ belum di-wire: wokai-store.js belum dimuat halaman mana pun
+WOKAIStore.save(key, value) / parse(raw)           // gambar → IndexedDB otomatis
+WOKAIStore.prompts(item)                           // { image, video, voice } prompt per item
 ```
 
-## File saat ini
+## Asset Studio
 
-- `index.html` — halaman login.
-- `home.html` — dashboard workspace.
-- `library.html` — Creative Library (dashboard statistik, kartu koleksi, search & filter, detail modal, editor profil per jenis, reference assets, prompt generator, import/export JSON, project selection).
-- `assets/js/library.js` — engine Creative Library v2.0 (LocalStorage, migrasi otomatis dari data prototype v1).
-- `assets/js/wokai-seed-pack-02.js` — pack ekspansi seed (10 karakter + 6 visual template kategori animation; dimuat setelah library.js).
-- `assets/js/wokai-library-data.js` — kontrak data bersama untuk modul tool (kini termasuk write API: createItem/updateItem/deleteItem/getAllItems).
-- `assets/css/main.css`, `assets/css/library.css` — styling.
-- `assets/library/{characters,environments,stories,visual-templates}/` — folder media koleksi.
-- `modules/video-generator/` — modul Video Generator (AI Director flow).
-- `modules/character-studio/` — Character Studio (variant tool; lihat bagian bawah).
-- `landing.htm` — tidak dipakai (arsip landing page lama).
+Koleksi **material compositing** — dirender canvas, diekspor PNG, ditempel di editing. Terpisah dari library by design (lihat prinsip arsitektur).
+
+Isi saat ini — **2.384 asset built-in**:
+
+| Tab | Jumlah | Sumber |
+|---|---|---|
+| Gaya teks | 20 preset (font + efek) | definisi inline |
+| Font | 24 (Google Fonts, dimuat daring) | definisi inline |
+| Overlay | 20 resep prosedural (vignette, grain, polaroid, bokeh…) | definisi inline |
+| Ikon | 2.237 SVG (Lucide, warna kustom) | `assets/js/wokai-assets.js` |
+| Stiker | 83 (Fluent Emoji) | `assets/js/wokai-assets.js` |
+
+Fitur: preview live di canvas dengan teks/warna/ukuran kustom, favorit (LocalStorage), ekspor PNG transparan. Lisensi tercatat di `assets/ASSET-LICENSES.md`.
+
+**Rencana Asset Studio v2:** impor asset sendiri (font/stiker PNG/overlay), kontrak storage sendiri (`wokai_assets_v1`), preset animasi elemen dari `WOKAI_MOTION.element`, pecah `wokai-assets.js` (792KB) menjadi pack per kategori (pola seed pack), ID stabil + project refs campuran.
 
 ## Character Studio — Variant Tool
 
-Tool untuk membuat varian karakter tanpa menyentuh kode: pilih karakter dasar dari library, ubah aksesoris kepala, pakaian, warna kulit, atau ganti objek untuk benda berbicara, lalu simpan sebagai **sub-karakter (varian)** atau **karakter baru mandiri**.
+Tool membuat varian karakter tanpa menyentuh kode: pilih karakter dasar, ubah aksesoris kepala, pakaian, warna kulit, atau ganti objek (benda berbicara), lalu simpan sebagai **sub-karakter (varian)** atau **karakter baru mandiri**.
 
-Prinsip desain:
+- **Varian = salinan material penuh + garis keturunan** (`parent`, `source: "derived"`) — snapshot proyek dan `seededIds` tidak tersentuh.
+- **Slot = kosakata terkendali** — prompt base dan jangkar konsistensi disusun ulang otomatis dari slot aktif; tetap bisa diedit manual.
+- **Jangkar konsistensi regenerated** — jangkar induk yang bentrok dengan slot otomatis dibuang, diganti jangkar slot baru.
+- **Skema ganda** — slot ditulis ke field terstruktur (kompatibel editor Library) *dan* `data.studio` (bisa dibuka ulang di studio).
+- **Status draft** — varian tanpa thumbnail bisa disimpan draft; tidak tampil di picker modul lain sampai aktif.
+- Gaya render tetap milik Visual Template — studio hanya mengubah identitas.
 
-- **Varian = salinan material penuh + garis keturunan** (`parent`, `source: "derived"`) — bukan pewarisan runtime, sehingga snapshot proyek dan mekanisme `seededIds` tidak tersentuh.
-- **Slot = kosakata terkendali** (bukan teks bebas) — prompt base dan jangkar konsistensi disusun ulang otomatis dari slot aktif; keduanya tetap bisa diedit manual sebelum disimpan.
-- **Jangkar konsistensi regenerated** — jangkar induk yang bertentangan dengan slot (mis. pita rambut saat varian berhijab) otomatis dibuang dan diganti jangkar slot baru.
-- **Skema ganda** — slot ditulis ke field terstruktur (kompatibel editor Library) *dan* ke `data.studio` (karakter buatan studio bisa dibuka ulang di studio).
-- **Status draft** — varian tanpa thumbnail sendiri dapat disimpan sebagai draft; item draft tidak tampil di picker modul lain sampai diaktifkan.
-- Gaya render tetap milik Visual Template — studio hanya mengubah identitas, bukan style.
+API: `window.WOKAIStudioCore` (composeBasePrompt, composeConsistencyPrompt, buildVariantItem, SLOT_DEFS, dst.).
 
-API: `window.WOKAIStudioCore` (composeBasePrompt, composeConsistencyPrompt, buildVariantItem, SLOT_DEFS, dst.) — dapat dipakai modul lain atau diuji terpisah.
+## File saat ini
 
-## Status tahap awal
+```
+index.html                    — login
+home.html                     — dashboard workspace (6 kartu modul; 5 placeholder)
+library.html                  — Creative Library v2.3
+landing.htm                   — arsip landing page lama (tidak dipakai)
+assets/js/library.js          — engine Library v2.3
+assets/js/wokai-motion.js     — kosakata gerak (4 keluarga)
+assets/js/wokai-seed-pack-02.js — seed pack ekspansi (menempel ke WOKAI_SEED_DATA)
+assets/js/wokai-seed-id.js    — seed pack koleksi Indonesia
+assets/js/wokai-library-data.js — kontrak data ringan untuk modul tool (read + write API)
+assets/js/wokai-store.js      — IndexedDB untuk gambar besar + prompt standar lintas modul (belum di-wire)
+assets/js/wokai-assets.js     — 2.320 SVG ikon + stiker untuk Asset Studio
+assets/css/                   — main.css, library.css
+assets/library/<tipe>/        — media koleksi (thumbnail 800×458 per item)
+modules/video-generator/      — modul Video Generator (AI Director flow)
+modules/character-studio/     — Character Studio (variant tool)
+modules/asset-studio/         — Asset Studio (material compositing)
+```
 
-- [x] Struktur 6 modul utama
-- [x] Daftar 54 submodul
+## Kesiapan data untuk 6 domain
+
+Library dan asset discanning ulang terhadap visi lintas-domain (bukan hanya video):
+
+| Domain | Kesiapan | Yang sudah ada | Yang belum |
+|---|---|---|---|
+| **Video** | ✅ Penuh | `getCreativeConfig()` → prompt per klip; karakter + environment bergilir per scene; visual template style/lighting/palette/camera | AI Director / Chat AI Bridge (Phase 7 penuh) |
+| **Image** | ✅ Data siap | `formType` + `colorPalette` + `fixedFeatures` = jangkar identitas gambar; `WOKAIStore.prompts(item).image` sudah menghasilkan prompt image per item (store belum di-wire); reference views (front/side/45°) untuk konsistensi sudut | modul tool Image Generator |
+| **Audio** | 🔶 Sebagian | profil voice per karakter (quality/accent/tempo/intonation); `WOKAIStore.prompts(item).voice` siap untuk TTS (modul store belum di-wire) | belum ada tipe koleksi *voice preset* mandiri — keputusan: tambah tipe library ke-5 (`audio-templates`) saat modul audio mulai, karena voice preset = generation directive |
+| **Post-production** | ✅ Data siap | referenceAssets (character sheet: front/side/45°/rear/walk-cycle/pose-sheet) untuk Character Consistency; visual template `colorPalette`/`lighting` untuk Color Grading; kosakata `transition` untuk editing | modul tool Editing |
+| **Content Intelligence** | ✅ Data siap | story templates (hook/narrative/scene sequence) sebagai korpus analisis; `WOKAIData` read API untuk semua analyzer | modul tool Content Intelligence |
+| **Automation** | ✅ Data siap | semua API stateless dan berbasis LocalStorage — batch/bulk tinggal iterasi `getCreativeConfig()` + `WOKAIStore.prompts()` | modul tool Automation; bulk queue |
+
+Kesimpulan scan: **model data tidak menjadi penghambat** untuk kelima domain berikutnya — jangkar identitas (L2), kosakata gerak, prompt standar lintas modul, dan API konsumsi sudah ada. Yang tersisa adalah membangun modul tool-nya.
+
+## Status
+
+- [x] Struktur 6 modul utama + daftar 54 submodul
 - [x] Dashboard workspace
-- [x] Creative Library — Library Core (universal data structure, reference assets, versioning, import/export)
-- [x] Creative Library — Character Library (profil lengkap, 20 karakter awal)
-- [x] Creative Library — Environment Library (20 environment awal, mencakup 10 kategori)
-- [x] Creative Library — Story Template Library (30 template awal, mencakup 10 kategori)
-- [x] Creative Library — Visual Template Library (struktur data lengkap; koleksi awal 3 template)
-- [x] Video Generator — AI Director Brief + Video Model Prompts per klip (siap Gemini/Veo) + integrasi karakter dari Creative Library
-- [x] Cross-Library Selection — Creative Configuration UI (Phase 6): pilih Characters (multi) + Environments (multi) + Story Template (satu) + Visual Template (satu) dari library via picker modal; selection tersinkron dua arah dengan halaman Library (project snapshot dengan versi terkunci); Story Template membangun Storyboard, Environment bergilir per scene di prompt klip, Visual Template menambah style/lighting/palette
-- [x] Metadata & SEO generator — judul + alternatif, deskripsi, hashtag, tags per platform; bisa diedit; tersimpan di project
-- [x] Project Editor — Project Timeline (Phase 7 lite): lampirkan file hasil generate per klip, pratinjau inline, Play All, status klip, Export Project JSON (config + metadata + scenes + prompt per klip)
-- [x] Visual-first — gambar preview untuk seluruh 73 aset built-in (`assets/library/<type>/<id>.jpg`), dipakai di kartu library, detail, picker, dan chip konfigurasi; otomatis diadopsi untuk pengguna lama yang belum punya thumbnail
-- [x] Seed Pack 02 — 10 karakter baru (stickman 2D/3D, painted nature anime, benda berbicara, claymation, wayang-inspired) + 6 visual template kategori animation, lengkap dengan thumbnail
-- [x] Character Studio — variant tool (slot terkendali, prompt & jangkar konsistensi regenerated, sub-karakter/karakter baru, status draft, tulis lewat WOKAIData write API)
-- [x] Auto-Configure — isi Creative Configuration otomatis dari produk, tujuan, presenter, dan gaya visual (deterministik, tanpa AI); tombol **Muat Proyek Contoh** untuk melihat hasil lengkap dalam satu klik
-- [x] Perbaikan penyimpanan — data koleksi kini disimpan *setelah* dimuat (sebelumnya jalur upgrade v2.0→v2.1 bisa menimpa koleksi dengan daftar kosong), plus self-heal bila storage ditemukan kosong
+- [x] Creative Library — Library Core (universal data structure, reference assets, versioning, import/export, self-heal storage)
+- [x] Seed lengkap 111 item: 34 characters + 26 environments + 30 stories + 21 visual templates (base + Seed Pack 02 + Seed Pack Indonesia); thumbnail 800×458 untuk 89 item — 22 item Seed Pack Indonesia masih memakai simbol fallback (thumbnail menyusul)
+- [x] L2 Consistency (v2.2) — formType/colorPalette/motionRange + Walk-Cycle & Pose-Sheet prompt + keluarga varian tergrup + backfill otomatis
+- [x] Motion Vocabulary (v2.3) — satu sumber kosakata gerak 4 keluarga, datalist editor, kompatibel data lama
+- [x] Satu sumber seed `window.WOKAI_SEED_DATA` — seed pack menempel, duplikat `wokai-seed.js` dihapus
+- [x] Character Studio — variant tool (slot terkendali, prompt regenerated, sub-karakter/karakter baru, draft)
+- [x] Video Generator — AI Director Brief + Video Model Prompts per klip + integrasi Creative Library + metadata & SEO + project timeline
+- [x] Asset Studio — 2.384 material built-in (gaya teks, font, overlay, ikon, stiker) dengan preview canvas & ekspor PNG
+- [~] WOKAIStore — IndexedDB untuk gambar besar + prompt standar image/video/voice lintas modul (kode tersedia, **belum di-wire** ke halaman mana pun — calon jembatan modul Image/Audio)
+- [ ] Asset Studio v2 — impor asset sendiri, preset animasi elemen, pack split, ID stabil + project refs
+- [ ] L3 — pipeline konsistensi via reference assets (sheet sebagai referensi generasi)
+- [ ] Modul Image Generator (10 submodul)
+- [ ] Modul Audio Generator + keputusan tipe `audio-templates`
+- [ ] Modul Video Editing & Post-Production
+- [ ] Modul Content Intelligence
+- [ ] Modul Content Automation
 - [ ] AI Director / Chat AI Bridge integration (Phase 7 penuh)
 - [ ] Cloud & membership (database, user-owned library, tenant isolation)
-
-**Catatan koleksi (v2.1):** koleksi built-in baru ditambahkan otomatis sekali lewat mekanisme `seededIds` di storage — item yang sengaja dihapus pengguna tidak akan muncul kembali.
