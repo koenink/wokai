@@ -153,15 +153,17 @@ WOKAIStore.prompts(item)                           // { image, video, voice } pr
 
 Koleksi **material compositing** — dirender canvas, diekspor PNG, ditempel di editing. Terpisah dari library by design (lihat prinsip arsitektur).
 
-Isi saat ini — **2.420 asset built-in**:
+Isi saat ini — **2.468 asset built-in**:
 
 | Tab | Jumlah | Sumber |
 |---|---|---|
 | Gaya teks | 20 preset (font + efek) | definisi inline |
 | Font | 24 (Google Fonts, dimuat daring) | definisi inline |
 | Overlay | 20 resep prosedural (vignette, grain, polaroid, bokeh…) | definisi inline |
-| Ikon | 2.237 SVG (Lucide, warna kustom) | `assets/js/wokai-assets.js` |
-| Stiker | 83 (Fluent Emoji) | `assets/js/wokai-assets.js` |
+| Caption | 10 preset gaya subtitle/karaoke (ekspor full-frame 9:16/1:1/2:3) | definisi inline |
+| Anotasi & Badge | 19 (panah, lingkaran sorot, sensor, progress; DISKON/GRATIS/COD/BEST SELLER/FLASH SALE) | definisi inline |
+| Ikon | 2.256 SVG (2.237 Lucide + 19 brand Simple Icons CC0) — kategori otomatis + alias pencarian Indonesia | `assets/js/wokai-assets.js` + `wokai-assets-brands.js` |
+| Stiker | 83 (Fluent Emoji) — alias pencarian Indonesia | `assets/js/wokai-assets.js` |
 | Audio SFX | 36 WAV prosedural — transisi · UI · penekanan · suasana | `tools/gen-sfx.js` → `assets/audio/sfx/` |
 
 Fitur: preview live di canvas dengan teks/warna/ukuran kustom, favorit (LocalStorage), ekspor PNG transparan; tab Audio SFX memutar preview (`<audio>`) dan mengunduh WAV. Lisensi tercatat di `assets/ASSET-LICENSES.md`.
@@ -207,6 +209,8 @@ tools/gen-story-pack.js       — generator Story Pack 01 (blueprint 10 format +
 assets/js/wokai-library-data.js — kontrak data ringan untuk modul tool (read + write API)
 assets/js/wokai-store.js      — IndexedDB untuk gambar besar + prompt standar lintas modul (TERWIRE: Library + Video Generator + Character Studio; gambar pindah ke IndexedDB, localStorage hanya pointer "idb:…")
 assets/js/wokai-assets.js     — 2.320 SVG ikon + stiker untuk Asset Studio
+assets/js/wokai-assets-brands.js — 19 logo brand Simple Icons CC0 (digenerate tools/fetch-brands.js)
+tools/fetch-brands.js         — pengambil logo brand dari Simple Icons CDN (butuh internet)
 assets/audio/sfx/             — 36 SFX WAV (pack sfx-starter-01)
 assets/audio/sfx-index.js     — index SFX (window.WOKAI_SFX; digenerate tools/gen-sfx.js)
 assets/packs.json             — manifest deklaratif seluruh pack

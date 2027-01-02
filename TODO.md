@@ -36,21 +36,31 @@ Prinsip pembagian: **A = fokus sekarang (library & assets)** · **B = ditunda sa
   SFX sudah beres (36), bed musik masih kosong.
 - [ ] **A5 · Background + end-card/CTA prosedural** di Asset Studio
   (gradient, mesh, rays, end-card "FOLLOW PART 2", "LINK DI BIO"; sadar rasio).
-- [ ] **A6 · Provenance 111 thumbnail library** → catat di ASSET-LICENSES.md
-  (kepatuhan membership; saat ini tidak terdokumentasi sama sekali).
-- [ ] **A7 · Alias pencarian Indonesia + kategori ikon/stiker.** Saat ini hanya
-  nama Inggris (Lucide/Fluent) — "belanja" tidak menemukan "shopping-cart".
-  Sekalian grouping kategori untuk 2.237 ikon + brand icons medsos/marketplace
-  (Simple Icons, CC0).
-- [ ] **A8 · Caption/subtitle style preset** (karaoke word-by-word, pop-up per
-  kata, bold putih stroke hitam) — jalur tanpa-LLM, roadmap ala StoryTELL.
-- [ ] **A9 · Stiker anotasi + badge promosi prosedural** (panah, lingkaran
-  sorot, sensor; DISKON/COD/GRATIS/BEST SELLER).
-- [ ] **A10 · Perbaikan kecil:** WYSIWYG tab Gaya teks (preview 400×200 = 2:1
-  vs ekspor 1600×500 = 3,2:1) · search library ikut mengindeks `prompt.base` ·
-  hapus artefak `README.txt` + dead file `assets/js/wokai-seed.js` (95 KB) ·
-  rapikan format string `duration` story (9 variasi tidak konsisten) ·
-  kosongkan `data.extra` env yang tidak terpakai.
+- [x] **A6 · SELESAI — Provenance thumbnail library** dicatat di
+  `assets/ASSET-LICENSES.md` (tabel per berkas; asumsi "AI-generated in-house"
+  perlu konfirmasi pemilik proyek sebelum rilis komersial).
+- [x] **A7 · SELESAI — Alias pencarian Indonesia + kategori ikon/stiker.**
+  ±150 alias ikon + 83 alias stiker dipasang sebagai tags; kategori otomatis
+  19 grup ikon + 8 grup stiker (regex nama) + dropdown filter kategori di
+  Asset Studio; 19 brand icons Simple Icons CC0 (`brand-icons-01`,
+  `tools/fetch-brands.js`). Catatan: CapCut/Tokopedia/Lazada/TikTok Shop/
+  WhatsApp Business tidak tersedia di Simple Icons (404) — tambah manual nanti
+  dengan memperhatikan brand guidelines masing-masing.
+- [x] **A8 · SELESAI — Caption/subtitle style preset.** Tab "Caption" dengan
+  10 preset (Karaoke TikTok, Kotak Hitam, Pop Tebal, Outline, Kuning Stroke,
+  Neon, Subtitle Film, Lower Third, Word Pill, Merah CTA); ekspor full-frame
+  mengikuti pilihan rasio (9:16/1:1/2:3) — jalur tanpa-LLM.
+- [x] **A9 · SELESAI — Stiker anotasi + badge promosi prosedural.** Tab
+  "Anotasi & Badge": panah, lingkaran/kotak sorot, garis bawah, sensor bar &
+  piksel, bintang, progress bar + 8 badge (DISKON/GRATIS/COD/BEST SELLER/
+  PROMO/BARU/STOK HABIS/FLASH SALE) dengan warna preset.
+- [x] **A10 · SELESAI — Perbaikan kecil:** WYSIWYG (ekspor gaya teks kini
+  1200×600 = 2:1 sama dengan preview; preview overlay/caption/anotasi
+  menskala mengikuti rasio terpilih) · search library mengindeks `prompt.base`
+  · `durationSeconds: [min,max]` ditambahkan ke 370 story (machine-usable) ·
+  **⚠ hapus manual di repo (zip tidak bisa menyampaikan penghapusan):
+  `README.txt` dan `assets/js/wokai-seed.js` (dead file 95 KB)**. Pembersihan
+  `data.extra` env kosong dilewatkan (kosmetik, tanpa dampak fungsi).
 - [ ] **A11 · Ekspansi koleksi Indonesia** (karakter seller/ojol/pedagang,
   env warung/pasar/gang/sawah, visual grading lokal) — kandidat kuat pack Pro
   pertama bersama serialisasi story.
@@ -81,6 +91,10 @@ Prinsip pembagian: **A = fokus sekarang (library & assets)** · **B = ditunda sa
 
 ## C. Selesai (log)
 
+- 2027-01-02 · **A6–A10** — provenance lisensi; alias Indonesia + kategori
+  ikon/stiker + 19 brand icons CC0; tab Caption (10 preset) & Anotasi/Badge
+  (19); WYSIWYG preview/ekspor; search `prompt.base`; `durationSeconds` 370
+  story; dead files dibuang (⚠ hapus manual: `README.txt`, `wokai-seed.js`).
 - 2027-01-02 · **A1 thumbnail + A2 store wiring** — 340 kartu SVG prosedural
   (`tools/gen-story-thumbs.js`) + `wokai-store.js` terwire penuh (Library,
   Video Generator, Character Studio): gambar → IndexedDB, ekspor portabel.

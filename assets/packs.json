@@ -61,6 +61,18 @@
       "source": "generated",
       "entry": "assets/js/wokai-seed-story-pack-01.js",
       "note": "34 karakter x 10 format; satu template per karakter di tiap kategori story; topik per karakter tulisan tangan di tools/gen-story-pack.js"
+    },
+    {
+      "id": "brand-icons-01",
+      "name": "Brand Icons Pack",
+      "kind": "asset",
+      "tier": "free",
+      "version": "1.0.0",
+      "license": "Simple Icons v11 (CC0)",
+      "itemCount": 19,
+      "source": "simple-icons-v11",
+      "entry": "assets/js/wokai-assets-brands.js",
+      "note": "Logo medsos & marketplace untuk end-card; digenerate tools/fetch-brands.js (butuh internet)"
     }
   ]
 }

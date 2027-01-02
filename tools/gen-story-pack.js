@@ -507,7 +507,8 @@ function build() {
           ending,
           duration: f.dur,
           platforms: [...f.plats],
-          extra: { characterId: p.id, format: k, personaAngle: p.angle }
+          extra: { characterId: p.id, format: k, personaAngle: p.angle,
+                   durationSeconds: (f.dur.match(/(\d+)–(\d+)/) || []).slice(1).map(Number) }
         }
       });
     });

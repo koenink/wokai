@@ -2213,6 +2213,23 @@ function backfillL2Fields(items) {
 
 /* SATU SUMBER SEED untuk seluruh aplikasi. Seed pack memakai
    array ini (jangan lagi mendefinisikan SEED_DATA sendiri). */
+/* Durasi story dalam detik — dari string "min–max seconds" (untuk tooling). */
+const DURATION_SECS = {
+  "15–30 seconds": [15, 30], "15–45 seconds": [15, 45], "30–60 seconds": [30, 60],
+  "30–90 seconds": [30, 90], "45–90 seconds": [45, 90], "45–120 seconds": [45, 120],
+  "60–120 seconds": [60, 120], "60–180 seconds": [60, 180], "90–300 seconds": [90, 300]
+};
+function enrichStoryDuration() {
+  SEED_DATA.forEach(seed => {
+    if (seed.type !== "stories") return;
+    const secs = DURATION_SECS[seed.data && seed.data.duration];
+    if (secs) {
+      if (!seed.data.extra) seed.data.extra = {};
+      if (!seed.data.extra.durationSeconds) seed.data.extra.durationSeconds = secs;
+    }
+  });
+}
+
 window.WOKAI_SEED_DATA = SEED_DATA;
 
 /* Pack registry: seed inti terdaftar sebagai pack pertama (tier free).
@@ -2239,7 +2256,8 @@ window.WOKAI_SEED = {
   formTypes: () => FORM_TYPES.map(f => ({ ...f })),
   motionVocab: () => [...MOTION_VOCAB],
   /* Terapkan pengayaan L2 secara manual (testing/tooling). */
-  enrichL2: enrichSeedsWithL2
+  enrichL2: enrichSeedsWithL2,
+  enrichDuration: enrichStoryDuration
 };
 
 /* IDs that already existed in the v1 prototype seed set.
@@ -2893,6 +2911,7 @@ function renderLibrary() {
       categoryLabel(item.type, item.category),
       item.subcategory,
       item.description,
+      item.prompt?.base || "",
       ...getTags(item)
     ].join(" ").toLowerCase();
 
@@ -4689,6 +4708,7 @@ function initializeLibrary() {
     /* Perkaya seed (termasuk pack yang menempel saat parse time)
        sebelum seed ditawarkan/di-backfill ke penyimpanan. */
     enrichSeedsWithL2();
+    enrichStoryDuration();
     loadData();
     bindEvents();
     updateSubcategoryOptions();
