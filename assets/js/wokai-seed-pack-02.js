@@ -604,5 +604,20 @@
     if (typeof console !== "undefined") console.warn("WOKAI Seed Pack 02: could not attach.", error);
   }
 
+  /* Registri pack: metadata komersial + stempel tier/packId pada item.
+     Item di-stempel secara referensi — sama dengan objek yang sudah
+     ditempelkan ke window.WOKAI_SEED_DATA. */
+  if (window.WOKAIPacks) {
+    WOKAIPacks.register({
+      id: "seed-pack-02",
+      name: "Seed Pack 02 — Animation Expansion",
+      kind: "library",
+      tier: "free",
+      version: "1.0.0",
+      itemCount: PACK.length
+    });
+    WOKAIPacks.stampFor("seed-pack-02", PACK);
+  }
+
   window.WOKAI_SEED_PACK_02 = PACK;
 })();

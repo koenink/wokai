@@ -2214,6 +2214,21 @@ function backfillL2Fields(items) {
 /* SATU SUMBER SEED untuk seluruh aplikasi. Seed pack memakai
    array ini (jangan lagi mendefinisikan SEED_DATA sendiri). */
 window.WOKAI_SEED_DATA = SEED_DATA;
+
+/* Pack registry: seed inti terdaftar sebagai pack pertama (tier free).
+   Seed pack lain mendaftarkan diri lewat WOKAIPacks.register() di file
+   pack-nya masing-masing. Lihat assets/PACK-SPEC.md. */
+if (window.WOKAIPacks) {
+  WOKAIPacks.register({
+    id: "core-seed",
+    name: "Core Seed Library",
+    kind: "library",
+    tier: "free",
+    version: "2.3.0",
+    itemCount: SEED_DATA.length
+  });
+  WOKAIPacks.stampFor("core-seed", SEED_DATA);
+}
 window.WOKAI_SEED = {
   /* Salinan aman untuk dibaca modul lain. */
   all: () => JSON.parse(JSON.stringify(SEED_DATA)),
@@ -2454,6 +2469,10 @@ function normalizeItem(raw) {
     },
     status: STATUS_LABELS[raw.status] ? raw.status : "active",
     source: SOURCE_LABELS[raw.source] ? raw.source : "custom",
+    /* Tier & pack (registri pack) — default free; hanya "pro" yang istimewa.
+       Field ini harus selamat melewati load dari storage. */
+    tier: raw.tier === "pro" ? "pro" : "free",
+    packId: typeof raw.packId === "string" && raw.packId ? raw.packId : null,
     /* Garis keturunan varian (Character Studio) — null untuk karakter biasa. */
     parent: typeof raw.parent === "string" && raw.parent ? raw.parent : null,
     isFavorite: Boolean(raw.isFavorite),
@@ -2847,6 +2866,7 @@ function renderLibrary() {
   const subcategory = $("subcategoryFilter").value;
   const status = $("statusFilter").value;
   const source = $("sourceFilter").value;
+  const tier = $("tierFilter") ? $("tierFilter").value : "all";
   const sort = $("sortFilter").value;
 
   let items = libraryData.filter(item => {
@@ -2871,9 +2891,12 @@ function renderLibrary() {
       subcategory === "all" || item.subcategory === subcategory;
     const statusMatch = status === "all" || item.status === status;
     const sourceMatch = source === "all" || item.source === source;
+    const tierMatch =
+      tier === "all" ||
+      (tier === "pro" ? item.tier === "pro" : item.tier !== "pro");
 
     return categoryMatch && pillMatch && searchMatch &&
-      subcategoryMatch && statusMatch && sourceMatch;
+      subcategoryMatch && statusMatch && sourceMatch && tierMatch;
   });
 
   if (sort === "name") {
@@ -2960,7 +2983,7 @@ function renderLibrary() {
 
       <div class="card-body">
         <div class="card-meta">${meta}</div>
-        <h3 class="card-title">${escapeHTML(item.name)}</h3>
+        <h3 class="card-title">${escapeHTML(item.name)}${item.tier === "pro" ? ' <span class="tier-badge" title="Pack Pro">PRO</span>' : ""}</h3>
         ${variantBadge ? `<div style="margin-bottom:6px">${variantBadge}</div>` : ""}
         <p class="card-description">${escapeHTML(item.description)}</p>
         <div class="tag-list">${tags}</div>
@@ -3334,7 +3357,7 @@ function showDetail(id) {
   $("detailContent").innerHTML = `
     <div class="detail-hero">${hero}</div>
 
-    <div class="eyebrow">${escapeHTML(TYPE_LABELS[item.type])} · v${escapeHTML(item.version)}</div>
+    <div class="eyebrow">${escapeHTML(TYPE_LABELS[item.type])} · v${escapeHTML(item.version)}${item.tier === "pro" ? " · PRO" : ""}</div>
     <h2 class="detail-title">${escapeHTML(item.name)}</h2>
     <div class="card-meta">${meta}</div>
 
@@ -4397,6 +4420,7 @@ function bindEvents() {
   $("subcategoryFilter").addEventListener("change", renderLibrary);
   $("statusFilter").addEventListener("change", renderLibrary);
   $("sourceFilter").addEventListener("change", renderLibrary);
+  if ($("tierFilter")) $("tierFilter").addEventListener("change", renderLibrary);
   $("sortFilter").addEventListener("change", renderLibrary);
 
   document.querySelectorAll(".pill").forEach(button => {
@@ -4407,6 +4431,7 @@ function bindEvents() {
     $("searchInput").value = "";
     $("sourceFilter").value = "all";
     $("statusFilter").value = "all";
+    if ($("tierFilter")) $("tierFilter").value = "all";
     $("sortFilter").value = "name";
     activePill = "all";
 

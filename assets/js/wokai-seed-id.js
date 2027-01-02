@@ -339,5 +339,20 @@
     if (typeof console !== "undefined") console.warn("WOKAI Seed ID: could not attach.", error);
   }
 
+  /* Registri pack: metadata komersial + stempel tier/packId pada item.
+     Item di-stempel secara referensi — sama dengan objek yang sudah
+     ditempelkan ke window.WOKAI_SEED_DATA. */
+  if (window.WOKAIPacks) {
+    WOKAIPacks.register({
+      id: "seed-pack-id",
+      name: "Seed Pack — Indonesian Collection",
+      kind: "library",
+      tier: "free",
+      version: "1.0.0",
+      itemCount: PACK.length
+    });
+    WOKAIPacks.stampFor("seed-pack-id", PACK);
+  }
+
   window.WOKAI_SEED_PACK_ID = PACK;
 })();

@@ -150,7 +150,7 @@ WOKAIStore.prompts(item)                           // { image, video, voice } pr
 
 Koleksi **material compositing** — dirender canvas, diekspor PNG, ditempel di editing. Terpisah dari library by design (lihat prinsip arsitektur).
 
-Isi saat ini — **2.384 asset built-in**:
+Isi saat ini — **2.420 asset built-in**:
 
 | Tab | Jumlah | Sumber |
 |---|---|---|
@@ -159,8 +159,18 @@ Isi saat ini — **2.384 asset built-in**:
 | Overlay | 20 resep prosedural (vignette, grain, polaroid, bokeh…) | definisi inline |
 | Ikon | 2.237 SVG (Lucide, warna kustom) | `assets/js/wokai-assets.js` |
 | Stiker | 83 (Fluent Emoji) | `assets/js/wokai-assets.js` |
+| Audio SFX | 36 WAV prosedural — transisi · UI · penekanan · suasana | `tools/gen-sfx.js` → `assets/audio/sfx/` |
 
-Fitur: preview live di canvas dengan teks/warna/ukuran kustom, favorit (LocalStorage), ekspor PNG transparan. Lisensi tercatat di `assets/ASSET-LICENSES.md`.
+Fitur: preview live di canvas dengan teks/warna/ukuran kustom, favorit (LocalStorage), ekspor PNG transparan; tab Audio SFX memutar preview (`<audio>`) dan mengunduh WAV. Lisensi tercatat di `assets/ASSET-LICENSES.md`.
+
+### Pack registry & tier
+
+Semua koleksi terdaftar sebagai **pack** — unit komersial + lisensi + versi —
+lewat `assets/js/wokai-packs.js` (`window.WOKAIPacks`). Item membawa
+`tier` (`free`/`pro`, default free) + `packId`; Library menampilkan badge PRO
+dan filter tier; manifest deklaratif ada di `assets/packs.json`, spesifikasi
+di `assets/PACK-SPEC.md`. Saat membership aktif, enforcement ada di server —
+tier di klien hanya label + penyaringan. Semua pack saat ini free.
 
 **Rencana Asset Studio v2:** impor asset sendiri (font/stiker PNG/overlay), kontrak storage sendiri (`wokai_assets_v1`), preset animasi elemen dari `WOKAI_MOTION.element`, pecah `wokai-assets.js` (792KB) menjadi pack per kategori (pola seed pack), ID stabil + project refs campuran.
 
@@ -184,6 +194,7 @@ index.html                    — login
 home.html                     — dashboard workspace (6 kartu modul; 5 placeholder)
 library.html                  — Creative Library v2.3
 landing.htm                   — arsip landing page lama (tidak dipakai)
+assets/js/wokai-packs.js      — pack registry: tier (free/pro) + metadata pack (dimuat paling awal)
 assets/js/library.js          — engine Library v2.3
 assets/js/wokai-motion.js     — kosakata gerak (4 keluarga)
 assets/js/wokai-seed-pack-02.js — seed pack ekspansi (menempel ke WOKAI_SEED_DATA)
@@ -191,11 +202,16 @@ assets/js/wokai-seed-id.js    — seed pack koleksi Indonesia
 assets/js/wokai-library-data.js — kontrak data ringan untuk modul tool (read + write API)
 assets/js/wokai-store.js      — IndexedDB untuk gambar besar + prompt standar lintas modul (belum di-wire)
 assets/js/wokai-assets.js     — 2.320 SVG ikon + stiker untuk Asset Studio
+assets/audio/sfx/             — 36 SFX WAV (pack sfx-starter-01)
+assets/audio/sfx-index.js     — index SFX (window.WOKAI_SFX; digenerate tools/gen-sfx.js)
+assets/packs.json             — manifest deklaratif seluruh pack
+assets/PACK-SPEC.md           — spesifikasi pack (field, tier, lisensi, layout)
+tools/gen-sfx.js              — generator SFX prosedural (deterministik; node tools/gen-sfx.js)
 assets/css/                   — main.css, library.css
 assets/library/<tipe>/        — media koleksi (thumbnail 800×458 per item)
 modules/video-generator/      — modul Video Generator (AI Director flow)
 modules/character-studio/     — Character Studio (variant tool)
-modules/asset-studio/         — Asset Studio (material compositing)
+modules/asset-studio/         — Asset Studio (material compositing + tab Audio SFX)
 ```
 
 ## Kesiapan data untuk 6 domain
@@ -224,7 +240,9 @@ Kesimpulan scan: **model data tidak menjadi penghambat** untuk kelima domain ber
 - [x] Satu sumber seed `window.WOKAI_SEED_DATA` — seed pack menempel, duplikat `wokai-seed.js` dihapus
 - [x] Character Studio — variant tool (slot terkendali, prompt regenerated, sub-karakter/karakter baru, draft)
 - [x] Video Generator — AI Director Brief + Video Model Prompts per klip + integrasi Creative Library + metadata & SEO + project timeline
-- [x] Asset Studio — 2.384 material built-in (gaya teks, font, overlay, ikon, stiker) dengan preview canvas & ekspor PNG
+- [x] Asset Studio — 2.420 material built-in (gaya teks, font, overlay, ikon, stiker, SFX) dengan preview canvas & ekspor PNG
+- [x] Pack registry + tier — `WOKAIPacks` (free/pro), `tier`+`packId` selamat di storage (normalizeItem), badge PRO + filter tier di Library, manifest `assets/packs.json`, spec `assets/PACK-SPEC.md`
+- [x] SFX Starter Pack (`sfx-starter-01`, free) — 36 efek suara prosedural WAV 44.1 kHz + tab Audio SFX di Asset Studio (preview & unduh)
 - [~] WOKAIStore — IndexedDB untuk gambar besar + prompt standar image/video/voice lintas modul (kode tersedia, **belum di-wire** ke halaman mana pun — calon jembatan modul Image/Audio)
 - [ ] Asset Studio v2 — impor asset sendiri, preset animasi elemen, pack split, ID stabil + project refs
 - [ ] L3 — pipeline konsistensi via reference assets (sheet sebagai referensi generasi)
